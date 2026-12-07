@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JuniorVocab 120 — 13歲國中英文單字與搭配詞練習</title>
+<style>
+  :root {
+    --bg: #F2F9F7;
+    --sidebar: #0B2524;
+    --sidebar-hover: #133A38;
+    --card: #FFFFFF;
+    --border: #D8EAE5;
+    --text: #0F2928;
+    --text-muted: #52706E;
+    --primary: #0D9488;
+    --primary-hover: #0F766E;
+    --primary-soft: #CCFBF1;
+    --accent: #0284C7;
+    --success: #16A34A;
+    --success-soft: #F0FDF4;
+    --success-border: #86EFAC;
+    --warn: #D97706;
+    --warn-soft: #FFFBEB;
+    --warn-border: #FCD34D;
+    --danger: #DC2626;
+    --danger-soft: #FEF2F2;
+    --danger-border: #FCA5A5;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(11, 37, 36, 0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", "Microsoft JhengHei UI", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    line-height: 1.5;
+  }
+
+  .sidebar {
+    width: 268px;
+    background: var(--sidebar);
+    color: #F0FDFA;
+    padding: 24px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  .brand-badge {
+    display: inline-block;
+    background: rgba(20, 184, 166, 0.22);
+    color: #5EEAD4;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .brand-title { font-size: 21px; font-weight: 800; letter-spacing: -0.3px; }
+  .brand-sub { font-size: 12px; color: #99F6E4; opacity: 0.8; margin-top: 4px; margin-bottom: 20px; }
+
+  .nav-list { display: flex; flex-direction: column; gap: 6px; }
+  .nav-btn {
+    background: transparent;
+    color: #CCFBF1;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-btn:hover { background: var(--sidebar-hover); color: #FFF; }
+  .nav-btn.active { background: var(--primary); color: #FFF; }
+
+  .switch-link {
+    margin-top: 12px;
+    display: block;
+    text-decoration: none;
+    color: #99F6E4;
+    font-size: 12.5px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px dashed rgba(153, 246, 228, 0.35);
+    text-align: center;
+  }
+  .switch-link:hover { background: var(--sidebar-hover); color: #FFF; }
+
+  .sidebar-spacer { flex: 1; }
+
+  .sb-stats {
+    background: #133A38;
+    border: 1px solid #1F5451;
+    border-radius: 12px;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .sb-stat-label { font-size: 11px; color: #99F6E4; font-weight: 600; }
+  .sb-stat-val { font-size: 17px; color: #FFFFFF; font-weight: 700; margin-top: 2px; }
+
+  .main {
+    flex: 1;
+    padding: 28px 32px;
+    max-width: 1140px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .page { display: none; }
+  .page.active { display: block; animation: fadeIn 0.18s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .page-title { font-size: 24px; font-weight: 800; color: var(--text); }
+  .page-sub { font-size: 13.5px; color: var(--text-muted); margin-top: 3px; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    background: var(--primary-soft);
+    color: var(--primary-hover);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-success { background: #DCFCE7; color: #15803D; }
+  .badge-warn { background: #FEF3C7; color: #B45309; }
+  .badge-neutral { background: #E2E8F0; color: #475569; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+  }
+  .controls .spacer { flex: 1; }
+
+  label.ctrl-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    color: #1E4240;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  select, input[type="text"] {
+    font-family: inherit;
+    font-size: 14px;
+    border: 1.5px solid #B8D8D0;
+    border-radius: 9px;
+    padding: 8px 12px;
+    background: #FFF;
+    color: var(--text);
+    outline: none;
+  }
+  select:focus, input[type="text"]:focus { border-color: var(--primary); }
+
+  .btn {
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    border-radius: 9px;
+    padding: 9px 18px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #FFF; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+  .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-secondary { background: #FFF; color: #1E4240; border-color: #B8D8D0; }
+  .btn-secondary:hover:not(:disabled) { background: #F0FDFA; border-color: var(--primary); }
+  .btn-danger { background: var(--danger-soft); color: #B91C1C; border-color: var(--danger-border); }
+  .btn-danger:hover { background: #FEE2E2; }
+  .btn-icon {
+    background: #E6F7F4;
+    color: #0F766E;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-icon:hover { background: #CCFBF1; }
+
+  .match-headers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 12px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .match-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .match-col { display: flex; flex-direction: column; gap: 10px; }
+
+  .match-card {
+    background: #FFF;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .match-card .zh-sub { font-size: 12px; font-weight: 500; color: var(--text-muted); margin-top: 2px; }
+  .match-card:hover:not(:disabled) { border-color: #2DD4BF; background: #F0FDFA; }
+  .match-card.selected { border-color: var(--primary); background: var(--primary-soft); color: #115E59; }
+  .match-card.matched { border-color: #22C55E; background: var(--success-soft); color: #15803D; cursor: default; }
+  .match-card.error { border-color: #EF4444; background: var(--danger-soft); color: #B91C1C; animation: shake 0.35s ease; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  .feedback {
+    border-radius: 12px;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .feedback.correct { background: var(--success-soft); border-color: var(--success-border); }
+  .feedback.warn { background: var(--warn-soft); border-color: var(--warn-border); }
+  .feedback.wrong { background: var(--danger-soft); border-color: var(--danger-border); }
+  .feedback-title { font-size: 15.5px; font-weight: 700; margin-bottom: 4px; }
+  .feedback-detail { font-size: 13.5px; color: #334155; }
+
+  .progress-track { height: 8px; background: #D8EAE5; border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+  .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.25s ease; }
+
+  .cloze-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .phonetic { font-size: 13.5px; color: var(--text-muted); font-weight: 600; }
+  .cloze-sentence { font-size: 21px; font-weight: 500; line-height: 1.65; margin-bottom: 10px; }
+  .blank-slot {
+    display: inline-block;
+    min-width: 110px;
+    border-bottom: 2.5px solid var(--primary);
+    color: var(--primary-hover);
+    font-weight: 700;
+    text-align: center;
+    padding: 0 8px;
+  }
+  .cloze-zh { font-size: 14.5px; color: var(--text-muted); margin-bottom: 14px; }
+  .hint-box {
+    background: #FEF9C3;
+    color: #854D0E;
+    border-radius: 9px;
+    padding: 9px 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: none;
+  }
+
+  .typing-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .typing-row input[type="text"] { flex: 1; min-width: 220px; font-size: 16px; padding: 11px 14px; }
+
+  .wb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .choice-btn {
+    background: #FFF;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 14px;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .choice-btn.correct { border-color: var(--success); background: #DCFCE7; color: #14532D; }
+  .choice-btn.wrong { border-color: var(--danger); background: #FEE2E2; color: #7F1D1D; }
+
+  .explorer-layout { display: grid; grid-template-columns: 330px 1fr; gap: 18px; align-items: start; }
+  .word-list {
+    background: #FFF;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    max-height: 68vh;
+    overflow-y: auto;
+    padding: 6px;
+  }
+  .word-row { padding: 10px 12px; border-radius: 9px; cursor: pointer; margin-bottom: 2px; }
+  .word-row:hover { background: #F0FDFA; }
+  .word-row.active { background: var(--primary-soft); }
+  .word-row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .word-row-title { font-weight: 700; font-size: 14.5px; }
+  .word-row-zh { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
+  .chip {
+    background: var(--primary-soft);
+    color: #115E59;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+  }
+  .chip:hover { background: #99F6E4; }
+
+  .example-box {
+    background: #F4FBF9;
+    border-left: 3.5px solid var(--primary);
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+  .kpi-card {
+    background: #FFF;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-label { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+  .kpi-val { font-size: 26px; font-weight: 800; margin-top: 4px; }
+
+  .table-wrap { background: #FFF; border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { background: #F4FBF9; color: #1E4240; font-weight: 700; text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  td { padding: 11px 14px; border-bottom: 1px solid #EEF6F4; }
+  tr:last-child td { border-bottom: none; }
+
+  @media (max-width: 900px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: static; padding: 14px 16px; }
+    .brand-sub { margin-bottom: 10px; }
+    .nav-list { flex-direction: row; overflow-x: auto; gap: 6px; }
+    .nav-btn { white-space: nowrap; padding: 9px 12px; font-size: 13px; }
+    .sidebar-spacer, .sb-stats, .switch-link { display: none; }
+    .main { padding: 18px 14px; }
+    .explorer-layout { grid-template-columns: 1fr; }
+    .word-list { max-height: 260px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .wb-grid { grid-template-columns: repeat(2, 1fr); }
+    .match-board, .match-headers { gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <span class="brand-badge">AGE 13 • 國中程度 • CEFR A2–B1</span>
+  <div class="brand-title">JuniorVocab 120</div>
+  <div class="brand-sub">免登入網頁版｜6 大生活主題 × 120 核心單字</div>
+
+  <nav class="nav-list">
+    <button class="nav-btn active" data-page="matching">🔗 搭配字配對</button>
+    <button class="nav-btn" data-page="cloze">✍️ 語境填空練習</button>
+    <button class="nav-btn" data-page="explorer">📚 120 字主題詞庫</button>
+    <button class="nav-btn" data-page="stats">📊 錯題本與統計</button>
+  </nav>
+
+  <a class="switch-link" href="./index.html">↗ 切換到高中進階版 (27字)</a>
+
+  <div class="sidebar-spacer"></div>
+
+  <div class="sb-stats">
+    <div>
+      <div class="sb-stat-label">已精熟</div>
+      <div class="sb-stat-val" id="sb-mastered">0/120</div>
+    </div>
+    <div>
+      <div class="sb-stat-label">正確率</div>
+      <div class="sb-stat-val" id="sb-accuracy">0%</div>
+    </div>
+    <div>
+      <div class="sb-stat-label">目前連勝</div>
+      <div class="sb-stat-val" id="sb-streak">0</div>
+    </div>
+    <div>
+      <div class="sb-stat-label">錯題單字</div>
+      <div class="sb-stat-val" id="sb-mistakes">0</div>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+  <!-- PAGE 1: MATCHING -->
+  <section id="page-matching" class="page active">
+    <div class="page-header">
+      <div>
+        <div class="page-title">搭配字配對練習 (Collocation Matching)</div>
+        <div class="page-sub">選擇主題單元或挑戰全部 120 字！點選左右卡片配出最道地的英文搭配詞。</div>
+      </div>
+      <span class="badge" id="match-badge">已配對 0 / 6</span>
+    </div>
+
+    <div class="card controls">
+      <label class="ctrl-label">主題：
+        <select id="match-unit"></select>
+      </label>
+      <label class="ctrl-label">每輪題數：
+        <select id="match-size">
+          <option value="5">5 組</option>
+          <option value="6" selected>6 組</option>
+          <option value="8">8 組</option>
+        </select>
+      </label>
+      <label class="ctrl-label"><input type="checkbox" id="match-zh-hint" checked /> 右側顯示中文</label>
+      <label class="ctrl-label"><input type="checkbox" id="match-mistakes-only" /> 優先錯題</label>
+      <span class="spacer"></span>
+      <button class="btn btn-secondary" id="match-shuffle-btn">🔄 換一組新題</button>
+    </div>
+
+    <div class="card">
+      <div class="match-headers">
+        <div>左側搭配前段</div>
+        <div>右側搭配後段</div>
+      </div>
+      <div class="match-board">
+        <div class="match-col" id="match-left-col"></div>
+        <div class="match-col" id="match-right-col"></div>
+      </div>
+    </div>
+
+    <div class="feedback" id="match-feedback">
+      <div>
+        <div class="feedback-title" id="match-fb-title">請點選左側與右側卡片進行配對</div>
+        <div class="feedback-detail" id="match-fb-detail">先點任一邊卡片，再點另一邊卡片即可自動判題。</div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button class="btn-icon" id="match-speak-btn" style="display:none;">🔊 朗讀例句</button>
+        <button class="btn btn-primary" id="match-next-round-btn" style="display:none;">開始下一輪 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: CLOZE -->
+  <section id="page-cloze" class="page">
+    <div class="page-header">
+      <div>
+        <div class="page-title">語境填空練習 (Fill-in-the-Blank)</div>
+        <div class="page-sub">在生活化例句中練習單字拼寫與詞形變化，可切換「選詞填空」或「拼字填空」。</div>
+      </div>
+      <span class="badge" id="cloze-badge">第 1 / 20 題</span>
+    </div>
+
+    <div class="card controls">
+      <label class="ctrl-label">主題：
+        <select id="cloze-unit"></select>
+      </label>
+      <label class="ctrl-label">模式：
+        <select id="cloze-mode">
+          <option value="wordbank" selected>選詞填空 (單字庫)</option>
+          <option value="typing">拼字填空 (打字)</option>
+        </select>
+      </label>
+      <label class="ctrl-label"><input type="checkbox" id="cloze-show-zh" checked /> 顯示中文翻譯</label>
+      <label class="ctrl-label"><input type="checkbox" id="cloze-mistakes-only" /> 只練錯題</label>
+      <span class="spacer"></span>
+      <button class="btn btn-secondary" id="cloze-restart-btn">🔄 重新出題</button>
+    </div>
+
+    <div class="progress-track"><div class="progress-fill" id="cloze-progress-fill"></div></div>
+
+    <div class="card">
+      <div class="cloze-meta">
+        <span class="badge" id="cloze-pos">n.</span>
+        <span class="phonetic" id="cloze-phonetic"></span>
+        <span style="flex:1"></span>
+        <button class="btn btn-secondary" id="cloze-hint-btn">💡 取得提示</button>
+      </div>
+
+      <div class="cloze-sentence" id="cloze-sentence"></div>
+      <div class="cloze-zh" id="cloze-zh"></div>
+      <div class="hint-box" id="cloze-hint-box"></div>
+
+      <div id="cloze-typing-area" class="typing-row" style="display:none;">
+        <input type="text" id="cloze-input" autocomplete="off" placeholder="請輸入空格英文單字..." />
+        <button class="btn btn-primary" id="cloze-submit-btn">檢查答案</button>
+        <button class="btn btn-secondary" id="cloze-reveal-btn">看答案</button>
+      </div>
+
+      <div id="cloze-wb-area" class="wb-grid"></div>
+    </div>
+
+    <div class="feedback" id="cloze-feedback" style="display:none;">
+      <div style="flex:1; min-width:240px;">
+        <div class="feedback-title" id="cloze-fb-title"></div>
+        <div class="feedback-detail" id="cloze-fb-sentence" style="margin-bottom:4px;"></div>
+        <div class="feedback-detail" id="cloze-fb-explain"></div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button class="btn-icon" id="cloze-speak-btn">🔊 朗讀例句</button>
+        <button class="btn btn-primary" id="cloze-next-btn">下一題 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: EXPLORER -->
+  <section id="page-explorer" class="page">
+    <div class="page-header">
+      <div>
+        <div class="page-title">120 字主題單字庫 (Vocabulary Explorer)</div>
+        <div class="page-sub">6 大國中常考生活主題共 120 字，點 🔊 立即聽標準美式發音。</div>
+      </div>
+    </div>
+
+    <div class="card controls">
+      <input type="text" id="exp-search" style="flex:1; min-width:200px;" placeholder="搜尋英文單字、中文或搭配詞（例：library、颱風、healthy）..." />
+      <select id="exp-unit"></select>
+      <select id="exp-status">
+        <option value="ALL">全部狀態</option>
+        <option value="未練習">未練習</option>
+        <option value="練習中">練習中</option>
+        <option value="需複習">需複習</option>
+        <option value="已精熟">已精熟</option>
+      </select>
+    </div>
+
+    <div class="explorer-layout">
+      <div class="word-list" id="exp-list"></div>
+      <div class="card" id="exp-detail" style="margin-bottom:0;"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: STATS -->
+  <section id="page-stats" class="page">
+    <div class="page-header">
+      <div>
+        <div class="page-title">錯題本與學習統計 (Progress &amp; Mistakes)</div>
+        <div class="page-sub">自動紀錄你的 120 字精熟進度，免登入即可隨時針對弱點複習！</div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">已精熟單字</div><div class="kpi-val" id="kpi-mastered" style="color:#0D9488">0 / 120</div></div>
+      <div class="kpi-card"><div class="kpi-label">整體正確率</div><div class="kpi-val" id="kpi-accuracy" style="color:#16A34A">0%</div></div>
+      <div class="kpi-card"><div class="kpi-label">累計作答題數</div><div class="kpi-val" id="kpi-attempts" style="color:#0284C7">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">最高連勝紀錄</div><div class="kpi-val" id="kpi-streak" style="color:#D97706">0</div></div>
+    </div>
+
+    <div class="card controls">
+      <button class="btn btn-primary" id="drill-match-btn">🔗 針對錯題進行搭配配對</button>
+      <button class="btn btn-primary" id="drill-cloze-btn">✍️ 針對錯題進行語境填空</button>
+      <span class="spacer"></span>
+      <button class="btn btn-danger" id="reset-stats-btn">🗑️ 重設學習紀錄</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>主題</th>
+            <th>單字</th>
+            <th>中文解釋</th>
+            <th>重點搭配詞</th>
+            <th>答對 / 答錯</th>
+            <th>目前狀態</th>
+          </tr>
+        </thead>
+        <tbody id="mistakes-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+const DATA = {"units": [{"id": "school", "label": "🏫 校園與學習"}, {"id": "daily", "label": "🏠 日常生活與家庭"}, {"id": "food", "label": "🍜 飲食與健康"}, {"id": "travel", "label": "✈️ 旅遊、交通與城市"}, {"id": "nature", "label": "🌿 自然、天氣與動物"}, {"id": "social", "label": "💬 情緒、人際與科技"}], "vocab": [{"id": 1, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "assignment", "pos": "n.", "phonetic": "[ə`saɪnmənt]", "zh_def": "作業；指定任務", "collocations": ["finish an assignment"], "col_zh": "完成作業", "examples": [["Please finish your math assignment before Friday.", "請在星期五之前完成你的數學作業。"]]}, {"id": 2, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "library", "pos": "n.", "phonetic": "[`laɪ͵brɛrɪ]", "zh_def": "圖書館", "collocations": ["school library"], "col_zh": "學校圖書館", "examples": [["I often borrow comic books from the school library.", "我常常從學校圖書館借漫畫書。"]]}, {"id": 3, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "schedule", "pos": "n.", "phonetic": "[`skɛdʒʊl]", "zh_def": "時間表；課表", "collocations": ["class schedule"], "col_zh": "課表", "examples": [["Our new class schedule has two PE classes every week.", "我們的新課表每週有兩堂體育課。"]]}, {"id": 4, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "subject", "pos": "n.", "phonetic": "[`sʌbdʒɪkt]", "zh_def": "科目；主題", "collocations": ["favorite subject"], "col_zh": "最喜歡的科目", "examples": [["Science is my favorite subject at junior high school.", "自然科學是我在國中最喜歡的科目。"]]}, {"id": 5, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "exam", "pos": "n.", "phonetic": "[ɪg`zæm]", "zh_def": "考試", "collocations": ["pass an exam"], "col_zh": "通過考試", "examples": [["She studied hard every night to pass the English exam.", "她每天晚上努力讀書以通過英文考試。"]]}, {"id": 6, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "practice", "pos": "v.", "phonetic": "[`præktɪs]", "zh_def": "練習", "collocations": ["practice speaking"], "col_zh": "練習口說", "examples": [["You should practice speaking English with your classmates.", "你應該和同學一起練習說英文。"]]}, {"id": 7, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "explain", "pos": "v.", "phonetic": "[ɪk`splen]", "zh_def": "解釋；說明", "collocations": ["explain clearly"], "col_zh": "清楚地解釋", "examples": [["Our teacher can explain difficult grammar very clearly.", "我們老師能把困難的文法解釋得很清楚。"]]}, {"id": 8, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "notebook", "pos": "n.", "phonetic": "[`not͵bʊk]", "zh_def": "筆記本", "collocations": ["write in a notebook"], "col_zh": "寫在筆記本裡", "examples": [["Write down the new words in your notebook.", "把這些新單字寫在你的筆記本裡。"]]}, {"id": 9, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "dictionary", "pos": "n.", "phonetic": "[`dɪkʃən͵ɛrɪ]", "zh_def": "字典", "collocations": ["look up in a dictionary"], "col_zh": "查字典", "examples": [["When you don't know a word, look it up in a dictionary.", "當你不認識某個字時，就去查字典。"]]}, {"id": 10, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "knowledge", "pos": "n.", "phonetic": "[`nɑlɪdʒ]", "zh_def": "知識", "collocations": ["gain knowledge"], "col_zh": "獲得知識", "examples": [["Reading books is a great way to gain knowledge.", "閱讀書籍是獲得知識的好方法。"]]}, {"id": 11, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "improve", "pos": "v.", "phonetic": "[ɪm`pruv]", "zh_def": "改善；進步", "collocations": ["improve skills"], "col_zh": "提升技能", "examples": [["Watching English videos helps me improve my listening skills.", "看英文影片幫助我提升聽力技巧。"]]}, {"id": 12, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "prepare", "pos": "v.", "phonetic": "[prɪ`pɛr]", "zh_def": "準備", "collocations": ["prepare for a test"], "col_zh": "準備考試", "examples": [["We need to prepare for the history test next Monday.", "我們需要準備下星期一的歷史考試。"]]}, {"id": 13, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "project", "pos": "n.", "phonetic": "[`prɑdʒɛkt]", "zh_def": "專題報告；計畫", "collocations": ["group project"], "col_zh": "小組報告", "examples": [["My teammates and I are working on a science project.", "我和組員正在做一個科學專題報告。"]]}, {"id": 14, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "curious", "pos": "adj.", "phonetic": "[`kjʊrɪəs]", "zh_def": "好奇的", "collocations": ["be curious about"], "col_zh": "對……感到好奇", "examples": [["Most thirteen-year-olds are curious about space and robots.", "大多數十三歲的孩子都對太空和機器人感到好奇。"]]}, {"id": 15, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "attention", "pos": "n.", "phonetic": "[ə`tɛnʃən]", "zh_def": "注意力", "collocations": ["pay attention"], "col_zh": "專心；注意", "examples": [["Please pay attention when the teacher is talking.", "老師說話時請專心聽講。"]]}, {"id": 16, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "mistake", "pos": "n.", "phonetic": "[mɪ`stek]", "zh_def": "錯誤", "collocations": ["make a mistake"], "col_zh": "犯錯", "examples": [["Don't be afraid to make a mistake when learning English.", "學英文時不要害怕犯錯。"]]}, {"id": 17, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "review", "pos": "v.", "phonetic": "[rɪ`vju]", "zh_def": "複習", "collocations": ["review notes"], "col_zh": "複習筆記", "examples": [["It is smart to review your notes after class.", "下課後複習筆記是很聰明的做法。"]]}, {"id": 18, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "grade", "pos": "n.", "phonetic": "[gred]", "zh_def": "成績；年級", "collocations": ["get a good grade"], "col_zh": "拿到好成績", "examples": [["Tom was happy to get a good grade on his quiz.", "Tom很高興在小考拿到好成績。"]]}, {"id": 19, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "challenge", "pos": "n.", "phonetic": "[`tʃælɪndʒ]", "zh_def": "挑戰", "collocations": ["face a challenge"], "col_zh": "面對挑戰", "examples": [["Learning a new language is a fun challenge.", "學習一門新語言是一個有趣的挑戰。"]]}, {"id": 20, "unit_id": "school", "unit_label": "🏫 校園與學習", "word": "succeed", "pos": "v.", "phonetic": "[sək`sid]", "zh_def": "成功", "collocations": ["work hard to succeed"], "col_zh": "努力以獲得成功", "examples": [["If you keep trying, you will surely succeed.", "只要你持續嘗試，就一定會成功。"]]}, {"id": 21, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "habit", "pos": "n.", "phonetic": "[`hæbɪt]", "zh_def": "習慣", "collocations": ["good habit"], "col_zh": "好習慣", "examples": [["Going to bed early is a very good habit.", "早睡是一個非常好的習慣。"]]}, {"id": 22, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "chore", "pos": "n.", "phonetic": "[tʃɔr]", "zh_def": "家事；雜務", "collocations": ["do chores"], "col_zh": "做家事", "examples": [["I help my parents do chores on weekends.", "我週末會幫父母做家事。"]]}, {"id": 23, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "comfortable", "pos": "adj.", "phonetic": "[`kʌmfɚtəbḷ]", "zh_def": "舒適的", "collocations": ["comfortable sofa"], "col_zh": "舒適的沙發", "examples": [["This sofa is so comfortable that I almost fell asleep.", "這張沙發舒服到我差點睡著。"]]}, {"id": 24, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "furniture", "pos": "n.", "phonetic": "[`fɝnɪtʃɚ]", "zh_def": "家具", "collocations": ["wooden furniture"], "col_zh": "木製家具", "examples": [["My grandparents have a lot of wooden furniture in their house.", "我祖父母家裡有很多木製家具。"]]}, {"id": 25, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "neighbor", "pos": "n.", "phonetic": "[`nebɚ]", "zh_def": "鄰居", "collocations": ["friendly neighbor"], "col_zh": "友善的鄰居", "examples": [["Our neighbor often shares fresh fruit with us.", "我們的鄰居常常和我們分享新鮮水果。"]]}, {"id": 26, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "breakfast", "pos": "n.", "phonetic": "[`brɛkfəst]", "zh_def": "早餐", "collocations": ["eat breakfast"], "col_zh": "吃早餐", "examples": [["Never skip breakfast before going to school.", "上學前千萬不要不吃早餐。"]]}, {"id": 27, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "laundry", "pos": "n.", "phonetic": "[`lɔndrɪ]", "zh_def": "要洗的衣物；洗衣", "collocations": ["do the laundry"], "col_zh": "洗衣服", "examples": [["My dad usually does the laundry on Sunday morning.", "我爸爸通常在星期天早上洗衣服。"]]}, {"id": 28, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "tidy", "pos": "adj.", "phonetic": "[`taɪdɪ]", "zh_def": "整齊的；整潔的", "collocations": ["keep tidy"], "col_zh": "保持整潔", "examples": [["Please keep your bedroom clean and tidy.", "請保持你的臥室乾淨整潔。"]]}, {"id": 29, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "alarm", "pos": "n.", "phonetic": "[ə`lɑrm]", "zh_def": "鬧鐘；警報", "collocations": ["set an alarm"], "col_zh": "設鬧鐘", "examples": [["I set an alarm for 6:30 a.m. every weekday.", "我每個平日都會設早上六點半的鬧鐘。"]]}, {"id": 30, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "routine", "pos": "n.", "phonetic": "[ru`tin]", "zh_def": "日常作息", "collocations": ["daily routine"], "col_zh": "日常作息", "examples": [["Brushing my teeth is part of my morning routine.", "刷牙是我早晨日常作息的一部分。"]]}, {"id": 31, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "refrigerator", "pos": "n.", "phonetic": "[rɪ`frɪdʒə͵retɚ]", "zh_def": "冰箱", "collocations": ["put in the refrigerator"], "col_zh": "放進冰箱", "examples": [["Put the milk back in the refrigerator so it stays cold.", "把牛奶放回冰箱裡以保持冰涼。"]]}, {"id": 32, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "convenient", "pos": "adj.", "phonetic": "[kən`vinjənt]", "zh_def": "方便的", "collocations": ["very convenient"], "col_zh": "非常方便的", "examples": [["Living near an MRT station is very convenient.", "住在捷運站附近非常方便。"]]}, {"id": 33, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "repair", "pos": "v.", "phonetic": "[rɪ`pɛr]", "zh_def": "修理；修補", "collocations": ["repair a bike"], "col_zh": "修理腳踏車", "examples": [["My uncle helped me repair my broken bike.", "我叔叔幫我修好了壞掉的腳踏車。"]]}, {"id": 34, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "borrow", "pos": "v.", "phonetic": "[`bɑro]", "zh_def": "借入", "collocations": ["borrow a pencil"], "col_zh": "借一支鉛筆", "examples": [["May I borrow your eraser for a minute?", "我可以借用你的橡皮擦一下嗎？"]]}, {"id": 35, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "share", "pos": "v.", "phonetic": "[ʃɛr]", "zh_def": "分享；共用", "collocations": ["share with friends"], "col_zh": "與朋友分享", "examples": [["It is kind to share your snacks with your friends.", "和朋友分享零食是很友善的行為。"]]}, {"id": 36, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "invite", "pos": "v.", "phonetic": "[ɪn`vaɪt]", "zh_def": "邀請", "collocations": ["invite to a party"], "col_zh": "邀請參加派對", "examples": [["Emily wants to invite all her classmates to her birthday party.", "Emily想邀請所有同學參加她的生日派對。"]]}, {"id": 37, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "celebrate", "pos": "v.", "phonetic": "[`sɛlə͵bret]", "zh_def": "慶祝", "collocations": ["celebrate a birthday"], "col_zh": "慶祝生日", "examples": [["We went to a nice restaurant to celebrate Mom's birthday.", "我們去了一家很棒的餐廳慶祝媽媽的生日。"]]}, {"id": 38, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "garbage", "pos": "n.", "phonetic": "[`gɑrbɪdʒ]", "zh_def": "垃圾", "collocations": ["take out the garbage"], "col_zh": "倒垃圾", "examples": [["Remember to take out the garbage after dinner.", "晚餐後記得去倒垃圾。"]]}, {"id": 39, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "recycle", "pos": "v.", "phonetic": "[ri`saɪkḷ]", "zh_def": "回收再利用", "collocations": ["recycle bottles"], "col_zh": "回收瓶子", "examples": [["We should recycle plastic bottles and paper every day.", "我們每天都應該回收塑膠瓶和紙張。"]]}, {"id": 40, "unit_id": "daily", "unit_label": "🏠 日常生活與家庭", "word": "electricity", "pos": "n.", "phonetic": "[ɪ͵lɛk`trɪsətɪ]", "zh_def": "電力", "collocations": ["save electricity"], "col_zh": "節約用電", "examples": [["Turn off the lights when you leave to save electricity.", "離開時關燈以節約用電。"]]}, {"id": 41, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "delicious", "pos": "adj.", "phonetic": "[dɪ`lɪʃəs]", "zh_def": "美味的", "collocations": ["taste delicious"], "col_zh": "嚐起來很美味", "examples": [["The beef noodles at this night market taste delicious.", "這個夜市的牛肉麵嚐起來非常美味。"]]}, {"id": 42, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "healthy", "pos": "adj.", "phonetic": "[`hɛlθɪ]", "zh_def": "健康的", "collocations": ["stay healthy"], "col_zh": "保持健康", "examples": [["Eating fruit and sleeping well help you stay healthy.", "吃水果和睡好覺能幫助你保持健康。"]]}, {"id": 43, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "vegetable", "pos": "n.", "phonetic": "[`vɛdʒtəbḷ]", "zh_def": "蔬菜", "collocations": ["fresh vegetables"], "col_zh": "新鮮蔬菜", "examples": [["My mom buys fresh vegetables at the morning market.", "我媽媽會在早市買新鮮蔬菜。"]]}, {"id": 44, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "ingredient", "pos": "n.", "phonetic": "[ɪn`gridɪənt]", "zh_def": "食材；成分", "collocations": ["main ingredient"], "col_zh": "主要食材", "examples": [["Rice is the main ingredient in many Asian dishes.", "米飯是許多亞洲料理的主要食材。"]]}, {"id": 45, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "recipe", "pos": "n.", "phonetic": "[`rɛsəpɪ]", "zh_def": "食譜", "collocations": ["follow a recipe"], "col_zh": "照著食譜做", "examples": [["We followed an easy recipe to bake chocolate cookies.", "我們照著簡單的食譜烤了巧克力餅乾。"]]}, {"id": 46, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "appetite", "pos": "n.", "phonetic": "[`æpə͵taɪt]", "zh_def": "食慾；胃口", "collocations": ["good appetite"], "col_zh": "好胃口", "examples": [["After playing basketball for two hours, I had a big appetite.", "打完兩小時籃球後，我胃口大開。"]]}, {"id": 47, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "exercise", "pos": "v.", "phonetic": "[`ɛksɚ͵saɪz]", "zh_def": "運動；鍛鍊", "collocations": ["exercise regularly"], "col_zh": "規律運動", "examples": [["Doctors suggest that teenagers exercise regularly.", "醫生建議青少年要規律運動。"]]}, {"id": 48, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "energy", "pos": "n.", "phonetic": "[`ɛnɚdʒɪ]", "zh_def": "精力；能量", "collocations": ["full of energy"], "col_zh": "充滿活力", "examples": [["A good night's sleep makes me feel full of energy.", "睡個好覺讓我覺得充滿活力。"]]}, {"id": 49, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "stomachache", "pos": "n.", "phonetic": "[`stʌmək͵ek]", "zh_def": "胃痛；肚子痛", "collocations": ["have a stomachache"], "col_zh": "肚子痛", "examples": [["Kevin ate too much ice cream and got a stomachache.", "Kevin吃了太多冰淇淋結果肚子痛。"]]}, {"id": 50, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "medicine", "pos": "n.", "phonetic": "[`mɛdəsṇ]", "zh_def": "藥；藥物", "collocations": ["take medicine"], "col_zh": "吃藥", "examples": [["Take this medicine with warm water after meals.", "飯後配溫開水吃這包藥。"]]}, {"id": 51, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "temperature", "pos": "n.", "phonetic": "[`tɛmprətʃɚ]", "zh_def": "體溫；溫度", "collocations": ["take one's temperature"], "col_zh": "量體溫", "examples": [["The school nurse took my temperature when I felt dizzy.", "我頭暈時，校護幫我量了體溫。"]]}, {"id": 52, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "rest", "pos": "n.", "phonetic": "[rɛst]", "zh_def": "休息", "collocations": ["get enough rest"], "col_zh": "獲得足夠休息", "examples": [["When you catch a cold, you need to get enough rest.", "感冒時你需要獲得足夠的休息。"]]}, {"id": 53, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "balanced", "pos": "adj.", "phonetic": "[`bælənst]", "zh_def": "均衡的", "collocations": ["balanced diet"], "col_zh": "均衡飲食", "examples": [["A balanced diet gives your body everything it needs.", "均衡的飲食提供身體所需的一切。"]]}, {"id": 54, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "nutrition", "pos": "n.", "phonetic": "[nju`trɪʃən]", "zh_def": "營養", "collocations": ["good nutrition"], "col_zh": "良好營養", "examples": [["Growing teenagers need good nutrition every day.", "成長中的青少年每天都需要良好營養。"]]}, {"id": 55, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "thirsty", "pos": "adj.", "phonetic": "[`θɝstɪ]", "zh_def": "口渴的", "collocations": ["feel thirsty"], "col_zh": "感到口渴", "examples": [["I feel thirsty after running in the hot sun.", "在大太陽下跑完步後我覺得很口渴。"]]}, {"id": 56, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "hungry", "pos": "adj.", "phonetic": "[`hʌŋgrɪ]", "zh_def": "飢餓的", "collocations": ["get hungry"], "col_zh": "感到肚子餓", "examples": [["I always get hungry around four o'clock in the afternoon.", "我下午四點左右總是會肚子餓。"]]}, {"id": 57, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "flavor", "pos": "n.", "phonetic": "[`flevɚ]", "zh_def": "味道；風味", "collocations": ["favorite flavor"], "col_zh": "最喜歡的口味", "examples": [["Strawberry is my little sister's favorite ice cream flavor.", "草莓是我妹妹最喜歡的冰淇淋口味。"]]}, {"id": 58, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "dessert", "pos": "n.", "phonetic": "[dɪ`zɝt]", "zh_def": "甜點", "collocations": ["have dessert"], "col_zh": "吃甜點", "examples": [["Would you like mango shaved ice for dessert?", "你甜點想吃芒果挫冰嗎？"]]}, {"id": 59, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "fresh", "pos": "adj.", "phonetic": "[frɛʃ]", "zh_def": "新鮮的", "collocations": ["fresh air"], "col_zh": "新鮮空氣", "examples": [["Let's open the window to let some fresh air in.", "我們把窗戶打開讓新鮮空氣進來吧。"]]}, {"id": 60, "unit_id": "food", "unit_label": "🍜 飲食與健康", "word": "avoid", "pos": "v.", "phonetic": "[ə`vɔɪd]", "zh_def": "避免", "collocations": ["avoid junk food"], "col_zh": "避免垃圾食物", "examples": [["Try to avoid sugary drinks before bedtime.", "睡前盡量避免喝含糖飲料。"]]}, {"id": 61, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "journey", "pos": "n.", "phonetic": "[`dʒɝnɪ]", "zh_def": "旅程；旅行", "collocations": ["long journey"], "col_zh": "長途旅程", "examples": [["The train journey to Hualien took about two hours.", "搭火車去花蓮的旅程大約花了兩小時。"]]}, {"id": 62, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "passenger", "pos": "n.", "phonetic": "[`pæsṇdʒɚ]", "zh_def": "乘客", "collocations": ["bus passenger"], "col_zh": "公車乘客", "examples": [["Every passenger on the bus must hold on tightly.", "公車上的每位乘客都必須抓緊扶手。"]]}, {"id": 63, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "luggage", "pos": "n.", "phonetic": "[`lʌgɪdʒ]", "zh_def": "行李", "collocations": ["pack luggage"], "col_zh": "打包行李", "examples": [["Don't forget to pack your luggage the night before the trip.", "別忘了在旅行前一晚打包行李。"]]}, {"id": 64, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "ticket", "pos": "n.", "phonetic": "[`tɪkɪt]", "zh_def": "票；車票", "collocations": ["buy a ticket"], "col_zh": "買票", "examples": [["We need to buy a train ticket at the counter.", "我們需要在櫃檯買一張火車票。"]]}, {"id": 65, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "platform", "pos": "n.", "phonetic": "[`plæt͵fɔrm]", "zh_def": "月台", "collocations": ["wait on the platform"], "col_zh": "在月台等候", "examples": [["The next train to Taipei will arrive at platform two.", "下一班往台北的火車將抵達第二月台。"]]}, {"id": 66, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "traffic", "pos": "n.", "phonetic": "[`træfɪk]", "zh_def": "交通；車流量", "collocations": ["heavy traffic"], "col_zh": "交通壅塞", "examples": [["We were late for school because of heavy traffic.", "因為塞車我們上學遲到了。"]]}, {"id": 67, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "intersection", "pos": "n.", "phonetic": "[͵ɪntɚ`sɛkʃən]", "zh_def": "十字路口", "collocations": ["busy intersection"], "col_zh": "繁忙的十字路口", "examples": [["Look both ways before crossing a busy intersection.", "過繁忙的十字路口前要看左右來車。"]]}, {"id": 68, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "bridge", "pos": "n.", "phonetic": "[brɪdʒ]", "zh_def": "橋樑", "collocations": ["cross a bridge"], "col_zh": "過橋", "examples": [["We rode our bikes across the long bridge over the river.", "我們騎腳踏車經過河上的長橋。"]]}, {"id": 69, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "museum", "pos": "n.", "phonetic": "[mju`ziəm]", "zh_def": "博物館", "collocations": ["visit a museum"], "col_zh": "參觀博物館", "examples": [["Our class will visit the science museum next Friday.", "我們班下週五要去參觀科學博物館。"]]}, {"id": 70, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "souvenir", "pos": "n.", "phonetic": "[͵suvə`nɪr]", "zh_def": "紀念品", "collocations": ["buy a souvenir"], "col_zh": "買紀念品", "examples": [["I bought a cute keychain as a souvenir from Japan.", "我從日本買了一個可愛的鑰匙圈當紀念品。"]]}, {"id": 71, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "direction", "pos": "n.", "phonetic": "[də`rɛkʃən]", "zh_def": "方向；指引", "collocations": ["ask for directions"], "col_zh": "問路", "examples": [["If you get lost, ask a police officer for directions.", "如果你迷路了，就向警察問路。"]]}, {"id": 72, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "map", "pos": "n.", "phonetic": "[mæp]", "zh_def": "地圖", "collocations": ["check a map"], "col_zh": "看地圖", "examples": [["Let's check the map to find the nearest bookstore.", "我們來看一下地圖找最近的書店。"]]}, {"id": 73, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "arrive", "pos": "v.", "phonetic": "[ə`raɪv]", "zh_def": "到達", "collocations": ["arrive on time"], "col_zh": "準時到達", "examples": [["The flight from Tokyo arrived on time.", "從東京起飛的班機準時抵達。"]]}, {"id": 74, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "depart", "pos": "v.", "phonetic": "[dɪ`pɑrt]", "zh_def": "出發；啟程", "collocations": ["depart from"], "col_zh": "從……出發", "examples": [["The high-speed train will depart at 9:15 a.m.", "高鐵將於上午九點十五分發車。"]]}, {"id": 75, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "delay", "pos": "v.", "phonetic": "[dɪ`le]", "zh_def": "延誤；推遲", "collocations": ["be delayed by rain"], "col_zh": "因雨延誤", "examples": [["The outdoor concert was delayed because of the rain.", "這場戶外音樂會因為下雨而延誤。"]]}, {"id": 76, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "crowded", "pos": "adj.", "phonetic": "[`kraʊdɪd]", "zh_def": "擁擠的", "collocations": ["crowded night market"], "col_zh": "擁擠的夜市", "examples": [["The night market is always crowded on Saturday nights.", "夜市在星期六晚上總是人潮擁擠。"]]}, {"id": 77, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "explore", "pos": "v.", "phonetic": "[ɪk`splɔr]", "zh_def": "探索；探險", "collocations": ["explore a new city"], "col_zh": "探索新城市", "examples": [["My family loves to explore small towns during summer vacation.", "我們全家喜歡在暑假探索小鎮。"]]}, {"id": 78, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "foreign", "pos": "adj.", "phonetic": "[`fɔrɪn]", "zh_def": "外國的", "collocations": ["foreign country"], "col_zh": "外國", "examples": [["Traveling to a foreign country helps you learn new cultures.", "到外國旅遊能幫助你認識新文化。"]]}, {"id": 79, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "tourist", "pos": "n.", "phonetic": "[`tʊrɪst]", "zh_def": "觀光客；旅客", "collocations": ["popular with tourists"], "col_zh": "受觀光客歡迎", "examples": [["Taipei 101 is very popular with tourists from all over the world.", "台北101深受來自世界各地觀光客的喜愛。"]]}, {"id": 80, "unit_id": "travel", "unit_label": "✈️ 旅遊、交通與城市", "word": "guide", "pos": "n.", "phonetic": "[gaɪd]", "zh_def": "導遊；指南", "collocations": ["tour guide"], "col_zh": "導遊", "examples": [["The tour guide told us many interesting stories about the castle.", "導遊告訴我們許多關於這座城堡的有趣故事。"]]}, {"id": 81, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "environment", "pos": "n.", "phonetic": "[ɪn`vaɪrənmənt]", "zh_def": "環境", "collocations": ["protect the environment"], "col_zh": "保護環境", "examples": [["Bringing your own cup helps protect the environment.", "自備環保杯有助於保護環境。"]]}, {"id": 82, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "climate", "pos": "n.", "phonetic": "[`klaɪmɪt]", "zh_def": "氣候", "collocations": ["climate change"], "col_zh": "氣候變遷", "examples": [["Climate change is making summers hotter than before.", "氣候變遷讓夏天變得比以前更炎熱。"]]}, {"id": 83, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "forecast", "pos": "n.", "phonetic": "[`fɔr͵kæst]", "zh_def": "氣象預報", "collocations": ["weather forecast"], "col_zh": "天氣預報", "examples": [["According to the weather forecast, it will rain tomorrow.", "根據天氣預報，明天會下雨。"]]}, {"id": 84, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "typhoon", "pos": "n.", "phonetic": "[taɪ`fun]", "zh_def": "颱風", "collocations": ["strong typhoon"], "col_zh": "強烈颱風", "examples": [["Schools were closed because a strong typhoon was coming.", "因為強烈颱風即將來襲，學校停課了。"]]}, {"id": 85, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "rainbow", "pos": "n.", "phonetic": "[`ren͵bo]", "zh_def": "彩虹", "collocations": ["colorful rainbow"], "col_zh": "繽紛的彩虹", "examples": [["After the afternoon shower, we saw a bright rainbow in the sky.", "午後陣雨過後，我們在天空看到一道明亮的彩虹。"]]}, {"id": 86, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "earthquake", "pos": "n.", "phonetic": "[`ɝθ͵kwek]", "zh_def": "地震", "collocations": ["big earthquake"], "col_zh": "大地震", "examples": [["Stay calm and drop under a desk during an earthquake.", "地震發生時要保持冷靜並躲到桌子底下。"]]}, {"id": 87, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "forest", "pos": "n.", "phonetic": "[`fɔrɪst]", "zh_def": "森林", "collocations": ["thick forest"], "col_zh": "茂密的森林", "examples": [["Many birds and squirrels live in this green forest.", "許多鳥類和松鼠住在這片綠色森林裡。"]]}, {"id": 88, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "mountain", "pos": "n.", "phonetic": "[`maʊntṇ]", "zh_def": "山；山脈", "collocations": ["climb a mountain"], "col_zh": "爬山", "examples": [["My family loves to climb mountains on sunny weekends.", "我們全家喜歡在晴朗的週末去爬山。"]]}, {"id": 89, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "ocean", "pos": "n.", "phonetic": "[`oʃən]", "zh_def": "海洋", "collocations": ["deep ocean"], "col_zh": "深海", "examples": [["Whales are the largest animals living in the ocean.", "鯨魚是生活在海洋中最大的動物。"]]}, {"id": 90, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "valley", "pos": "n.", "phonetic": "[`vælɪ]", "zh_def": "山谷", "collocations": ["green valley"], "col_zh": "翠綠的山谷", "examples": [["A clear river runs through the quiet green valley.", "一條清澈的河流穿過寧靜翠綠的山谷。"]]}, {"id": 91, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "pollution", "pos": "n.", "phonetic": "[pə`luʃən]", "zh_def": "污染", "collocations": ["air pollution"], "col_zh": "空氣污染", "examples": [["Riding bikes instead of driving can reduce air pollution.", "騎腳踏車代替開車可以減少空氣污染。"]]}, {"id": 92, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "protect", "pos": "v.", "phonetic": "[prə`tɛkt]", "zh_def": "保護", "collocations": ["protect animals"], "col_zh": "保護動物", "examples": [["We must work together to protect sea turtles.", "我們必須共同努力保護海龜。"]]}, {"id": 93, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "wildlife", "pos": "n.", "phonetic": "[`waɪld͵laɪf]", "zh_def": "野生動植物", "collocations": ["save wildlife"], "col_zh": "拯救野生動物", "examples": [["National parks help keep wildlife safe from hunters.", "國家公園有助於保護野生動植物免受獵人侵害。"]]}, {"id": 94, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "species", "pos": "n.", "phonetic": "[`spiʃiz]", "zh_def": "物種", "collocations": ["endangered species"], "col_zh": "瀕危物種", "examples": [["The Formosan black bear is an endangered species in Taiwan.", "台灣黑熊是台灣的瀕危物種。"]]}, {"id": 95, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "planet", "pos": "n.", "phonetic": "[`plænɪt]", "zh_def": "行星；地球", "collocations": ["save the planet"], "col_zh": "拯救地球", "examples": [["Earth is the only planet we know that has life.", "地球是我們目前所知唯一有生命的行星。"]]}, {"id": 96, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "season", "pos": "n.", "phonetic": "[`sizṇ]", "zh_def": "季節", "collocations": ["four seasons"], "col_zh": "四季", "examples": [["Autumn is my favorite season because the weather is cool.", "秋天是我最喜歡的季節，因為天氣很涼爽。"]]}, {"id": 97, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "breeze", "pos": "n.", "phonetic": "[briz]", "zh_def": "微風", "collocations": ["cool breeze"], "col_zh": "涼爽的微風", "examples": [["A cool breeze blew across the beach at sunset.", "日落時一陣涼爽的微風吹過海灘。"]]}, {"id": 98, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "thunder", "pos": "n.", "phonetic": "[`θʌndɚ]", "zh_def": "雷聲", "collocations": ["loud thunder"], "col_zh": "響亮的雷聲", "examples": [["My puppy hid under the bed when it heard loud thunder.", "我的小狗聽到響亮的雷聲時躲到床底下。"]]}, {"id": 99, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "sunshine", "pos": "n.", "phonetic": "[`sʌn͵ʃaɪn]", "zh_def": "陽光", "collocations": ["warm sunshine"], "col_zh": "溫暖的陽光", "examples": [["Plants need water and warm sunshine to grow.", "植物需要水分和溫暖的陽光才能生長。"]]}, {"id": 100, "unit_id": "nature", "unit_label": "🌿 自然、天氣與動物", "word": "disaster", "pos": "n.", "phonetic": "[dɪ`zæstɚ]", "zh_def": "災難；天災", "collocations": ["natural disaster"], "col_zh": "天然災害", "examples": [["Floods and earthquakes are common natural disasters.", "洪水和地震都是常見的天然災害。"]]}, {"id": 101, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "friendly", "pos": "adj.", "phonetic": "[`frɛndlɪ]", "zh_def": "友善的", "collocations": ["be friendly to everyone"], "col_zh": "對每個人都很友善", "examples": [["The new transfer student is very friendly to everyone.", "這位新轉學生對每個人都非常友善。"]]}, {"id": 102, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "honest", "pos": "adj.", "phonetic": "[`ɑnɪst]", "zh_def": "誠實的", "collocations": ["be honest with"], "col_zh": "對……誠實", "examples": [["It is always best to be honest with your parents.", "對父母誠實永遠是最好的做法。"]]}, {"id": 103, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "polite", "pos": "adj.", "phonetic": "[pə`laɪt]", "zh_def": "有禮貌的", "collocations": ["be polite to elders"], "col_zh": "對長輩有禮貌", "examples": [["Saying 'thank you' is a polite way to show respect.", "說「謝謝」是表達尊重的有禮貌方式。"]]}, {"id": 104, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "brave", "pos": "adj.", "phonetic": "[brev]", "zh_def": "勇敢的", "collocations": ["be brave enough"], "col_zh": "足夠勇敢", "examples": [["The brave firefighter rescued a cat from the tree.", "那位勇敢的消防員從樹上救下一隻貓。"]]}, {"id": 105, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "nervous", "pos": "adj.", "phonetic": "[`nɝvəs]", "zh_def": "緊張的", "collocations": ["feel nervous"], "col_zh": "感到緊張", "examples": [["I always feel a little nervous before giving a speech.", "我上台演講前總是會覺得有點緊張。"]]}, {"id": 106, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "excited", "pos": "adj.", "phonetic": "[ɪk`saɪtɪd]", "zh_def": "興奮的", "collocations": ["be excited about"], "col_zh": "對……感到興奮", "examples": [["The students are excited about the upcoming school trip.", "學生們對即將到來的校外教學感到很興奮。"]]}, {"id": 107, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "disappointed", "pos": "adj.", "phonetic": "[͵dɪsə`pɔɪntɪd]", "zh_def": "失望的", "collocations": ["feel disappointed"], "col_zh": "感到失望", "examples": [["Jack felt disappointed when his team lost the final game.", "Jack的球隊輸掉決賽時他感到很失望。"]]}, {"id": 108, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "confident", "pos": "adj.", "phonetic": "[`kɑnfədənt]", "zh_def": "有自信的", "collocations": ["feel confident"], "col_zh": "感到有自信", "examples": [["After practicing ten times, Mia felt confident on stage.", "練習十次之後，Mia在舞台上感到很有自信。"]]}, {"id": 109, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "encourage", "pos": "v.", "phonetic": "[ɪn`kɝɪdʒ]", "zh_def": "鼓勵", "collocations": ["encourage friends"], "col_zh": "鼓勵朋友", "examples": [["Good friends always encourage each other during hard times.", "好朋友在困難的時候總是會互相鼓勵。"]]}, {"id": 110, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "apologize", "pos": "v.", "phonetic": "[ə`pɑlə͵dʒaɪz]", "zh_def": "道歉", "collocations": ["apologize for"], "col_zh": "為……道歉", "examples": [["He called to apologize for breaking my favorite mug.", "他打電話來為打破我最喜歡的馬克杯道歉。"]]}, {"id": 111, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "forgive", "pos": "v.", "phonetic": "[fɚ`gɪv]", "zh_def": "原諒", "collocations": ["forgive someone"], "col_zh": "原諒某人", "examples": [["It takes a big heart to forgive someone who hurt you.", "原諒曾經傷害過你的人需要寬大的胸懷。"]]}, {"id": 112, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "trust", "pos": "v.", "phonetic": "[trʌst]", "zh_def": "信任", "collocations": ["trust each other"], "col_zh": "互相信任", "examples": [["True friends trust each other and keep secrets.", "真正的朋友會互相信任並保守秘密。"]]}, {"id": 113, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "message", "pos": "n.", "phonetic": "[`mɛsɪdʒ]", "zh_def": "訊息", "collocations": ["send a message"], "col_zh": "傳送訊息", "examples": [["Please send me a message when you get home safely.", "你安全到家時請傳個訊息給我。"]]}, {"id": 114, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "screen", "pos": "n.", "phonetic": "[skrin]", "zh_def": "螢幕", "collocations": ["stare at a screen"], "col_zh": "盯著螢幕", "examples": [["Don't stare at your phone screen for too long.", "不要盯著手機螢幕看太久。"]]}, {"id": 115, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "password", "pos": "n.", "phonetic": "[`pæs͵wɝd]", "zh_def": "密碼", "collocations": ["strong password"], "col_zh": "高強度密碼", "examples": [["Never share your account password with strangers online.", "千萬不要把帳號密碼分享給網路上的陌生人。"]]}, {"id": 116, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "download", "pos": "v.", "phonetic": "[`daʊn͵lod]", "zh_def": "下載", "collocations": ["download an app"], "col_zh": "下載應用程式", "examples": [["You can download this free dictionary app on your tablet.", "你可以在平板電腦上下載這個免費字典程式。"]]}, {"id": 117, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "website", "pos": "n.", "phonetic": "[`wɛb͵saɪt]", "zh_def": "網站", "collocations": ["useful website"], "col_zh": "實用的網站", "examples": [["This website is very helpful for practicing English words.", "這個網站對練習英文單字非常有幫助。"]]}, {"id": 118, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "search", "pos": "v.", "phonetic": "[sɝtʃ]", "zh_def": "搜尋", "collocations": ["search online"], "col_zh": "上網搜尋", "examples": [["Let's search online for facts about dinosaurs.", "我們上網搜尋關於恐龍的資料吧。"]]}, {"id": 119, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "device", "pos": "n.", "phonetic": "[dɪ`vaɪs]", "zh_def": "裝置；設備", "collocations": ["electronic device"], "col_zh": "電子裝置", "examples": [["Turn off all electronic devices during the exam.", "考試期間請關閉所有電子裝置。"]]}, {"id": 120, "unit_id": "social", "unit_label": "💬 情緒、人際與科技", "word": "communicate", "pos": "v.", "phonetic": "[kə`mjunə͵ket]", "zh_def": "溝通；交流", "collocations": ["communicate with"], "col_zh": "與……溝通", "examples": [["English helps us communicate with people around the world.", "英文幫助我們與世界各地的人溝通。"]]}], "collocations": [{"id": "jcol_001", "word_id": 1, "unit_id": "school", "headword": "assignment", "left_part": "finish an", "right_part": "assignment", "full_phrase": "finish an assignment", "zh_meaning": "完成作業", "example_en": "Please finish your math assignment before Friday.", "example_zh": "請在星期五之前完成你的數學作業。"}, {"id": "jcol_002", "word_id": 2, "unit_id": "school", "headword": "library", "left_part": "school", "right_part": "library", "full_phrase": "school library", "zh_meaning": "學校圖書館", "example_en": "I often borrow comic books from the school library.", "example_zh": "我常常從學校圖書館借漫畫書。"}, {"id": "jcol_003", "word_id": 3, "unit_id": "school", "headword": "schedule", "left_part": "class", "right_part": "schedule", "full_phrase": "class schedule", "zh_meaning": "課表", "example_en": "Our new class schedule has two PE classes every week.", "example_zh": "我們的新課表每週有兩堂體育課。"}, {"id": "jcol_004", "word_id": 4, "unit_id": "school", "headword": "subject", "left_part": "favorite", "right_part": "subject", "full_phrase": "favorite subject", "zh_meaning": "最喜歡的科目", "example_en": "Science is my favorite subject at junior high school.", "example_zh": "自然科學是我在國中最喜歡的科目。"}, {"id": "jcol_005", "word_id": 5, "unit_id": "school", "headword": "exam", "left_part": "pass an", "right_part": "exam", "full_phrase": "pass an exam", "zh_meaning": "通過考試", "example_en": "She studied hard every night to pass the English exam.", "example_zh": "她每天晚上努力讀書以通過英文考試。"}, {"id": "jcol_006", "word_id": 6, "unit_id": "school", "headword": "practice", "left_part": "practice", "right_part": "speaking", "full_phrase": "practice speaking", "zh_meaning": "練習口說", "example_en": "You should practice speaking English with your classmates.", "example_zh": "你應該和同學一起練習說英文。"}, {"id": "jcol_007", "word_id": 7, "unit_id": "school", "headword": "explain", "left_part": "explain", "right_part": "clearly", "full_phrase": "explain clearly", "zh_meaning": "清楚地解釋", "example_en": "Our teacher can explain difficult grammar very clearly.", "example_zh": "我們老師能把困難的文法解釋得很清楚。"}, {"id": "jcol_008", "word_id": 8, "unit_id": "school", "headword": "notebook", "left_part": "write in a", "right_part": "notebook", "full_phrase": "write in a notebook", "zh_meaning": "寫在筆記本裡", "example_en": "Write down the new words in your notebook.", "example_zh": "把這些新單字寫在你的筆記本裡。"}, {"id": "jcol_009", "word_id": 9, "unit_id": "school", "headword": "dictionary", "left_part": "look up in a", "right_part": "dictionary", "full_phrase": "look up in a dictionary", "zh_meaning": "查字典", "example_en": "When you don't know a word, look it up in a dictionary.", "example_zh": "當你不認識某個字時，就去查字典。"}, {"id": "jcol_010", "word_id": 10, "unit_id": "school", "headword": "knowledge", "left_part": "gain", "right_part": "knowledge", "full_phrase": "gain knowledge", "zh_meaning": "獲得知識", "example_en": "Reading books is a great way to gain knowledge.", "example_zh": "閱讀書籍是獲得知識的好方法。"}, {"id": "jcol_011", "word_id": 11, "unit_id": "school", "headword": "improve", "left_part": "improve", "right_part": "skills", "full_phrase": "improve skills", "zh_meaning": "提升技能", "example_en": "Watching English videos helps me improve my listening skills.", "example_zh": "看英文影片幫助我提升聽力技巧。"}, {"id": "jcol_012", "word_id": 12, "unit_id": "school", "headword": "prepare", "left_part": "prepare", "right_part": "for a test", "full_phrase": "prepare for a test", "zh_meaning": "準備考試", "example_en": "We need to prepare for the history test next Monday.", "example_zh": "我們需要準備下星期一的歷史考試。"}, {"id": "jcol_013", "word_id": 13, "unit_id": "school", "headword": "project", "left_part": "group", "right_part": "project", "full_phrase": "group project", "zh_meaning": "小組報告", "example_en": "My teammates and I are working on a science project.", "example_zh": "我和組員正在做一個科學專題報告。"}, {"id": "jcol_014", "word_id": 14, "unit_id": "school", "headword": "curious", "left_part": "be curious", "right_part": "about", "full_phrase": "be curious about", "zh_meaning": "對……感到好奇", "example_en": "Most thirteen-year-olds are curious about space and robots.", "example_zh": "大多數十三歲的孩子都對太空和機器人感到好奇。"}, {"id": "jcol_015", "word_id": 15, "unit_id": "school", "headword": "attention", "left_part": "pay", "right_part": "attention", "full_phrase": "pay attention", "zh_meaning": "專心；注意", "example_en": "Please pay attention when the teacher is talking.", "example_zh": "老師說話時請專心聽講。"}, {"id": "jcol_016", "word_id": 16, "unit_id": "school", "headword": "mistake", "left_part": "make a", "right_part": "mistake", "full_phrase": "make a mistake", "zh_meaning": "犯錯", "example_en": "Don't be afraid to make a mistake when learning English.", "example_zh": "學英文時不要害怕犯錯。"}, {"id": "jcol_017", "word_id": 17, "unit_id": "school", "headword": "review", "left_part": "review", "right_part": "notes", "full_phrase": "review notes", "zh_meaning": "複習筆記", "example_en": "It is smart to review your notes after class.", "example_zh": "下課後複習筆記是很聰明的做法。"}, {"id": "jcol_018", "word_id": 18, "unit_id": "school", "headword": "grade", "left_part": "get a good", "right_part": "grade", "full_phrase": "get a good grade", "zh_meaning": "拿到好成績", "example_en": "Tom was happy to get a good grade on his quiz.", "example_zh": "Tom很高興在小考拿到好成績。"}, {"id": "jcol_019", "word_id": 19, "unit_id": "school", "headword": "challenge", "left_part": "face a", "right_part": "challenge", "full_phrase": "face a challenge", "zh_meaning": "面對挑戰", "example_en": "Learning a new language is a fun challenge.", "example_zh": "學習一門新語言是一個有趣的挑戰。"}, {"id": "jcol_020", "word_id": 20, "unit_id": "school", "headword": "succeed", "left_part": "work hard to", "right_part": "succeed", "full_phrase": "work hard to succeed", "zh_meaning": "努力以獲得成功", "example_en": "If you keep trying, you will surely succeed.", "example_zh": "只要你持續嘗試，就一定會成功。"}, {"id": "jcol_021", "word_id": 21, "unit_id": "daily", "headword": "habit", "left_part": "good", "right_part": "habit", "full_phrase": "good habit", "zh_meaning": "好習慣", "example_en": "Going to bed early is a very good habit.", "example_zh": "早睡是一個非常好的習慣。"}, {"id": "jcol_022", "word_id": 22, "unit_id": "daily", "headword": "chore", "left_part": "do", "right_part": "chores", "full_phrase": "do chores", "zh_meaning": "做家事", "example_en": "I help my parents do chores on weekends.", "example_zh": "我週末會幫父母做家事。"}, {"id": "jcol_023", "word_id": 23, "unit_id": "daily", "headword": "comfortable", "left_part": "comfortable", "right_part": "sofa", "full_phrase": "comfortable sofa", "zh_meaning": "舒適的沙發", "example_en": "This sofa is so comfortable that I almost fell asleep.", "example_zh": "這張沙發舒服到我差點睡著。"}, {"id": "jcol_024", "word_id": 24, "unit_id": "daily", "headword": "furniture", "left_part": "wooden", "right_part": "furniture", "full_phrase": "wooden furniture", "zh_meaning": "木製家具", "example_en": "My grandparents have a lot of wooden furniture in their house.", "example_zh": "我祖父母家裡有很多木製家具。"}, {"id": "jcol_025", "word_id": 25, "unit_id": "daily", "headword": "neighbor", "left_part": "friendly", "right_part": "neighbor", "full_phrase": "friendly neighbor", "zh_meaning": "友善的鄰居", "example_en": "Our neighbor often shares fresh fruit with us.", "example_zh": "我們的鄰居常常和我們分享新鮮水果。"}, {"id": "jcol_026", "word_id": 26, "unit_id": "daily", "headword": "breakfast", "left_part": "eat", "right_part": "breakfast", "full_phrase": "eat breakfast", "zh_meaning": "吃早餐", "example_en": "Never skip breakfast before going to school.", "example_zh": "上學前千萬不要不吃早餐。"}, {"id": "jcol_027", "word_id": 27, "unit_id": "daily", "headword": "laundry", "left_part": "do the", "right_part": "laundry", "full_phrase": "do the laundry", "zh_meaning": "洗衣服", "example_en": "My dad usually does the laundry on Sunday morning.", "example_zh": "我爸爸通常在星期天早上洗衣服。"}, {"id": "jcol_028", "word_id": 28, "unit_id": "daily", "headword": "tidy", "left_part": "keep", "right_part": "tidy", "full_phrase": "keep tidy", "zh_meaning": "保持整潔", "example_en": "Please keep your bedroom clean and tidy.", "example_zh": "請保持你的臥室乾淨整潔。"}, {"id": "jcol_029", "word_id": 29, "unit_id": "daily", "headword": "alarm", "left_part": "set an", "right_part": "alarm", "full_phrase": "set an alarm", "zh_meaning": "設鬧鐘", "example_en": "I set an alarm for 6:30 a.m. every weekday.", "example_zh": "我每個平日都會設早上六點半的鬧鐘。"}, {"id": "jcol_030", "word_id": 30, "unit_id": "daily", "headword": "routine", "left_part": "daily", "right_part": "routine", "full_phrase": "daily routine", "zh_meaning": "日常作息", "example_en": "Brushing my teeth is part of my morning routine.", "example_zh": "刷牙是我早晨日常作息的一部分。"}, {"id": "jcol_031", "word_id": 31, "unit_id": "daily", "headword": "refrigerator", "left_part": "put in the", "right_part": "refrigerator", "full_phrase": "put in the refrigerator", "zh_meaning": "放進冰箱", "example_en": "Put the milk back in the refrigerator so it stays cold.", "example_zh": "把牛奶放回冰箱裡以保持冰涼。"}, {"id": "jcol_032", "word_id": 32, "unit_id": "daily", "headword": "convenient", "left_part": "very", "right_part": "convenient", "full_phrase": "very convenient", "zh_meaning": "非常方便的", "example_en": "Living near an MRT station is very convenient.", "example_zh": "住在捷運站附近非常方便。"}, {"id": "jcol_033", "word_id": 33, "unit_id": "daily", "headword": "repair", "left_part": "repair a", "right_part": "bike", "full_phrase": "repair a bike", "zh_meaning": "修理腳踏車", "example_en": "My uncle helped me repair my broken bike.", "example_zh": "我叔叔幫我修好了壞掉的腳踏車。"}, {"id": "jcol_034", "word_id": 34, "unit_id": "daily", "headword": "borrow", "left_part": "borrow a", "right_part": "pencil", "full_phrase": "borrow a pencil", "zh_meaning": "借一支鉛筆", "example_en": "May I borrow your eraser for a minute?", "example_zh": "我可以借用你的橡皮擦一下嗎？"}, {"id": "jcol_035", "word_id": 35, "unit_id": "daily", "headword": "share", "left_part": "share", "right_part": "with friends", "full_phrase": "share with friends", "zh_meaning": "與朋友分享", "example_en": "It is kind to share your snacks with your friends.", "example_zh": "和朋友分享零食是很友善的行為。"}, {"id": "jcol_036", "word_id": 36, "unit_id": "daily", "headword": "invite", "left_part": "invite", "right_part": "to a party", "full_phrase": "invite to a party", "zh_meaning": "邀請參加派對", "example_en": "Emily wants to invite all her classmates to her birthday party.", "example_zh": "Emily想邀請所有同學參加她的生日派對。"}, {"id": "jcol_037", "word_id": 37, "unit_id": "daily", "headword": "celebrate", "left_part": "celebrate a", "right_part": "birthday", "full_phrase": "celebrate a birthday", "zh_meaning": "慶祝生日", "example_en": "We went to a nice restaurant to celebrate Mom's birthday.", "example_zh": "我們去了一家很棒的餐廳慶祝媽媽的生日。"}, {"id": "jcol_038", "word_id": 38, "unit_id": "daily", "headword": "garbage", "left_part": "take out the", "right_part": "garbage", "full_phrase": "take out the garbage", "zh_meaning": "倒垃圾", "example_en": "Remember to take out the garbage after dinner.", "example_zh": "晚餐後記得去倒垃圾。"}, {"id": "jcol_039", "word_id": 39, "unit_id": "daily", "headword": "recycle", "left_part": "recycle", "right_part": "bottles", "full_phrase": "recycle bottles", "zh_meaning": "回收瓶子", "example_en": "We should recycle plastic bottles and paper every day.", "example_zh": "我們每天都應該回收塑膠瓶和紙張。"}, {"id": "jcol_040", "word_id": 40, "unit_id": "daily", "headword": "electricity", "left_part": "save", "right_part": "electricity", "full_phrase": "save electricity", "zh_meaning": "節約用電", "example_en": "Turn off the lights when you leave to save electricity.", "example_zh": "離開時關燈以節約用電。"}, {"id": "jcol_041", "word_id": 41, "unit_id": "food", "headword": "delicious", "left_part": "taste", "right_part": "delicious", "full_phrase": "taste delicious", "zh_meaning": "嚐起來很美味", "example_en": "The beef noodles at this night market taste delicious.", "example_zh": "這個夜市的牛肉麵嚐起來非常美味。"}, {"id": "jcol_042", "word_id": 42, "unit_id": "food", "headword": "healthy", "left_part": "stay", "right_part": "healthy", "full_phrase": "stay healthy", "zh_meaning": "保持健康", "example_en": "Eating fruit and sleeping well help you stay healthy.", "example_zh": "吃水果和睡好覺能幫助你保持健康。"}, {"id": "jcol_043", "word_id": 43, "unit_id": "food", "headword": "vegetable", "left_part": "fresh", "right_part": "vegetables", "full_phrase": "fresh vegetables", "zh_meaning": "新鮮蔬菜", "example_en": "My mom buys fresh vegetables at the morning market.", "example_zh": "我媽媽會在早市買新鮮蔬菜。"}, {"id": "jcol_044", "word_id": 44, "unit_id": "food", "headword": "ingredient", "left_part": "main", "right_part": "ingredient", "full_phrase": "main ingredient", "zh_meaning": "主要食材", "example_en": "Rice is the main ingredient in many Asian dishes.", "example_zh": "米飯是許多亞洲料理的主要食材。"}, {"id": "jcol_045", "word_id": 45, "unit_id": "food", "headword": "recipe", "left_part": "follow a", "right_part": "recipe", "full_phrase": "follow a recipe", "zh_meaning": "照著食譜做", "example_en": "We followed an easy recipe to bake chocolate cookies.", "example_zh": "我們照著簡單的食譜烤了巧克力餅乾。"}, {"id": "jcol_046", "word_id": 46, "unit_id": "food", "headword": "appetite", "left_part": "good", "right_part": "appetite", "full_phrase": "good appetite", "zh_meaning": "好胃口", "example_en": "After playing basketball for two hours, I had a big appetite.", "example_zh": "打完兩小時籃球後，我胃口大開。"}, {"id": "jcol_047", "word_id": 47, "unit_id": "food", "headword": "exercise", "left_part": "exercise", "right_part": "regularly", "full_phrase": "exercise regularly", "zh_meaning": "規律運動", "example_en": "Doctors suggest that teenagers exercise regularly.", "example_zh": "醫生建議青少年要規律運動。"}, {"id": "jcol_048", "word_id": 48, "unit_id": "food", "headword": "energy", "left_part": "full of", "right_part": "energy", "full_phrase": "full of energy", "zh_meaning": "充滿活力", "example_en": "A good night's sleep makes me feel full of energy.", "example_zh": "睡個好覺讓我覺得充滿活力。"}, {"id": "jcol_049", "word_id": 49, "unit_id": "food", "headword": "stomachache", "left_part": "have a", "right_part": "stomachache", "full_phrase": "have a stomachache", "zh_meaning": "肚子痛", "example_en": "Kevin ate too much ice cream and got a stomachache.", "example_zh": "Kevin吃了太多冰淇淋結果肚子痛。"}, {"id": "jcol_050", "word_id": 50, "unit_id": "food", "headword": "medicine", "left_part": "take", "right_part": "medicine", "full_phrase": "take medicine", "zh_meaning": "吃藥", "example_en": "Take this medicine with warm water after meals.", "example_zh": "飯後配溫開水吃這包藥。"}, {"id": "jcol_051", "word_id": 51, "unit_id": "food", "headword": "temperature", "left_part": "take one's", "right_part": "temperature", "full_phrase": "take one's temperature", "zh_meaning": "量體溫", "example_en": "The school nurse took my temperature when I felt dizzy.", "example_zh": "我頭暈時，校護幫我量了體溫。"}, {"id": "jcol_052", "word_id": 52, "unit_id": "food", "headword": "rest", "left_part": "get enough", "right_part": "rest", "full_phrase": "get enough rest", "zh_meaning": "獲得足夠休息", "example_en": "When you catch a cold, you need to get enough rest.", "example_zh": "感冒時你需要獲得足夠的休息。"}, {"id": "jcol_053", "word_id": 53, "unit_id": "food", "headword": "balanced", "left_part": "balanced", "right_part": "diet", "full_phrase": "balanced diet", "zh_meaning": "均衡飲食", "example_en": "A balanced diet gives your body everything it needs.", "example_zh": "均衡的飲食提供身體所需的一切。"}, {"id": "jcol_054", "word_id": 54, "unit_id": "food", "headword": "nutrition", "left_part": "good", "right_part": "nutrition", "full_phrase": "good nutrition", "zh_meaning": "良好營養", "example_en": "Growing teenagers need good nutrition every day.", "example_zh": "成長中的青少年每天都需要良好營養。"}, {"id": "jcol_055", "word_id": 55, "unit_id": "food", "headword": "thirsty", "left_part": "feel", "right_part": "thirsty", "full_phrase": "feel thirsty", "zh_meaning": "感到口渴", "example_en": "I feel thirsty after running in the hot sun.", "example_zh": "在大太陽下跑完步後我覺得很口渴。"}, {"id": "jcol_056", "word_id": 56, "unit_id": "food", "headword": "hungry", "left_part": "get", "right_part": "hungry", "full_phrase": "get hungry", "zh_meaning": "感到肚子餓", "example_en": "I always get hungry around four o'clock in the afternoon.", "example_zh": "我下午四點左右總是會肚子餓。"}, {"id": "jcol_057", "word_id": 57, "unit_id": "food", "headword": "flavor", "left_part": "favorite", "right_part": "flavor", "full_phrase": "favorite flavor", "zh_meaning": "最喜歡的口味", "example_en": "Strawberry is my little sister's favorite ice cream flavor.", "example_zh": "草莓是我妹妹最喜歡的冰淇淋口味。"}, {"id": "jcol_058", "word_id": 58, "unit_id": "food", "headword": "dessert", "left_part": "have", "right_part": "dessert", "full_phrase": "have dessert", "zh_meaning": "吃甜點", "example_en": "Would you like mango shaved ice for dessert?", "example_zh": "你甜點想吃芒果挫冰嗎？"}, {"id": "jcol_059", "word_id": 59, "unit_id": "food", "headword": "fresh", "left_part": "fresh", "right_part": "air", "full_phrase": "fresh air", "zh_meaning": "新鮮空氣", "example_en": "Let's open the window to let some fresh air in.", "example_zh": "我們把窗戶打開讓新鮮空氣進來吧。"}, {"id": "jcol_060", "word_id": 60, "unit_id": "food", "headword": "avoid", "left_part": "avoid", "right_part": "junk food", "full_phrase": "avoid junk food", "zh_meaning": "避免垃圾食物", "example_en": "Try to avoid sugary drinks before bedtime.", "example_zh": "睡前盡量避免喝含糖飲料。"}, {"id": "jcol_061", "word_id": 61, "unit_id": "travel", "headword": "journey", "left_part": "long", "right_part": "journey", "full_phrase": "long journey", "zh_meaning": "長途旅程", "example_en": "The train journey to Hualien took about two hours.", "example_zh": "搭火車去花蓮的旅程大約花了兩小時。"}, {"id": "jcol_062", "word_id": 62, "unit_id": "travel", "headword": "passenger", "left_part": "bus", "right_part": "passenger", "full_phrase": "bus passenger", "zh_meaning": "公車乘客", "example_en": "Every passenger on the bus must hold on tightly.", "example_zh": "公車上的每位乘客都必須抓緊扶手。"}, {"id": "jcol_063", "word_id": 63, "unit_id": "travel", "headword": "luggage", "left_part": "pack", "right_part": "luggage", "full_phrase": "pack luggage", "zh_meaning": "打包行李", "example_en": "Don't forget to pack your luggage the night before the trip.", "example_zh": "別忘了在旅行前一晚打包行李。"}, {"id": "jcol_064", "word_id": 64, "unit_id": "travel", "headword": "ticket", "left_part": "buy a", "right_part": "ticket", "full_phrase": "buy a ticket", "zh_meaning": "買票", "example_en": "We need to buy a train ticket at the counter.", "example_zh": "我們需要在櫃檯買一張火車票。"}, {"id": "jcol_065", "word_id": 65, "unit_id": "travel", "headword": "platform", "left_part": "wait on the", "right_part": "platform", "full_phrase": "wait on the platform", "zh_meaning": "在月台等候", "example_en": "The next train to Taipei will arrive at platform two.", "example_zh": "下一班往台北的火車將抵達第二月台。"}, {"id": "jcol_066", "word_id": 66, "unit_id": "travel", "headword": "traffic", "left_part": "heavy", "right_part": "traffic", "full_phrase": "heavy traffic", "zh_meaning": "交通壅塞", "example_en": "We were late for school because of heavy traffic.", "example_zh": "因為塞車我們上學遲到了。"}, {"id": "jcol_067", "word_id": 67, "unit_id": "travel", "headword": "intersection", "left_part": "busy", "right_part": "intersection", "full_phrase": "busy intersection", "zh_meaning": "繁忙的十字路口", "example_en": "Look both ways before crossing a busy intersection.", "example_zh": "過繁忙的十字路口前要看左右來車。"}, {"id": "jcol_068", "word_id": 68, "unit_id": "travel", "headword": "bridge", "left_part": "cross a", "right_part": "bridge", "full_phrase": "cross a bridge", "zh_meaning": "過橋", "example_en": "We rode our bikes across the long bridge over the river.", "example_zh": "我們騎腳踏車經過河上的長橋。"}, {"id": "jcol_069", "word_id": 69, "unit_id": "travel", "headword": "museum", "left_part": "visit a", "right_part": "museum", "full_phrase": "visit a museum", "zh_meaning": "參觀博物館", "example_en": "Our class will visit the science museum next Friday.", "example_zh": "我們班下週五要去參觀科學博物館。"}, {"id": "jcol_070", "word_id": 70, "unit_id": "travel", "headword": "souvenir", "left_part": "buy a", "right_part": "souvenir", "full_phrase": "buy a souvenir", "zh_meaning": "買紀念品", "example_en": "I bought a cute keychain as a souvenir from Japan.", "example_zh": "我從日本買了一個可愛的鑰匙圈當紀念品。"}, {"id": "jcol_071", "word_id": 71, "unit_id": "travel", "headword": "direction", "left_part": "ask for", "right_part": "directions", "full_phrase": "ask for directions", "zh_meaning": "問路", "example_en": "If you get lost, ask a police officer for directions.", "example_zh": "如果你迷路了，就向警察問路。"}, {"id": "jcol_072", "word_id": 72, "unit_id": "travel", "headword": "map", "left_part": "check a", "right_part": "map", "full_phrase": "check a map", "zh_meaning": "看地圖", "example_en": "Let's check the map to find the nearest bookstore.", "example_zh": "我們來看一下地圖找最近的書店。"}, {"id": "jcol_073", "word_id": 73, "unit_id": "travel", "headword": "arrive", "left_part": "arrive", "right_part": "on time", "full_phrase": "arrive on time", "zh_meaning": "準時到達", "example_en": "The flight from Tokyo arrived on time.", "example_zh": "從東京起飛的班機準時抵達。"}, {"id": "jcol_074", "word_id": 74, "unit_id": "travel", "headword": "depart", "left_part": "depart", "right_part": "from", "full_phrase": "depart from", "zh_meaning": "從……出發", "example_en": "The high-speed train will depart at 9:15 a.m.", "example_zh": "高鐵將於上午九點十五分發車。"}, {"id": "jcol_075", "word_id": 75, "unit_id": "travel", "headword": "delay", "left_part": "be delayed", "right_part": "by rain", "full_phrase": "be delayed by rain", "zh_meaning": "因雨延誤", "example_en": "The outdoor concert was delayed because of the rain.", "example_zh": "這場戶外音樂會因為下雨而延誤。"}, {"id": "jcol_076", "word_id": 76, "unit_id": "travel", "headword": "crowded", "left_part": "crowded", "right_part": "night market", "full_phrase": "crowded night market", "zh_meaning": "擁擠的夜市", "example_en": "The night market is always crowded on Saturday nights.", "example_zh": "夜市在星期六晚上總是人潮擁擠。"}, {"id": "jcol_077", "word_id": 77, "unit_id": "travel", "headword": "explore", "left_part": "explore a", "right_part": "new city", "full_phrase": "explore a new city", "zh_meaning": "探索新城市", "example_en": "My family loves to explore small towns during summer vacation.", "example_zh": "我們全家喜歡在暑假探索小鎮。"}, {"id": "jcol_078", "word_id": 78, "unit_id": "travel", "headword": "foreign", "left_part": "foreign", "right_part": "country", "full_phrase": "foreign country", "zh_meaning": "外國", "example_en": "Traveling to a foreign country helps you learn new cultures.", "example_zh": "到外國旅遊能幫助你認識新文化。"}, {"id": "jcol_079", "word_id": 79, "unit_id": "travel", "headword": "tourist", "left_part": "popular with", "right_part": "tourists", "full_phrase": "popular with tourists", "zh_meaning": "受觀光客歡迎", "example_en": "Taipei 101 is very popular with tourists from all over the world.", "example_zh": "台北101深受來自世界各地觀光客的喜愛。"}, {"id": "jcol_080", "word_id": 80, "unit_id": "travel", "headword": "guide", "left_part": "tour", "right_part": "guide", "full_phrase": "tour guide", "zh_meaning": "導遊", "example_en": "The tour guide told us many interesting stories about the castle.", "example_zh": "導遊告訴我們許多關於這座城堡的有趣故事。"}, {"id": "jcol_081", "word_id": 81, "unit_id": "nature", "headword": "environment", "left_part": "protect the", "right_part": "environment", "full_phrase": "protect the environment", "zh_meaning": "保護環境", "example_en": "Bringing your own cup helps protect the environment.", "example_zh": "自備環保杯有助於保護環境。"}, {"id": "jcol_082", "word_id": 82, "unit_id": "nature", "headword": "climate", "left_part": "climate", "right_part": "change", "full_phrase": "climate change", "zh_meaning": "氣候變遷", "example_en": "Climate change is making summers hotter than before.", "example_zh": "氣候變遷讓夏天變得比以前更炎熱。"}, {"id": "jcol_083", "word_id": 83, "unit_id": "nature", "headword": "forecast", "left_part": "weather", "right_part": "forecast", "full_phrase": "weather forecast", "zh_meaning": "天氣預報", "example_en": "According to the weather forecast, it will rain tomorrow.", "example_zh": "根據天氣預報，明天會下雨。"}, {"id": "jcol_084", "word_id": 84, "unit_id": "nature", "headword": "typhoon", "left_part": "strong", "right_part": "typhoon", "full_phrase": "strong typhoon", "zh_meaning": "強烈颱風", "example_en": "Schools were closed because a strong typhoon was coming.", "example_zh": "因為強烈颱風即將來襲，學校停課了。"}, {"id": "jcol_085", "word_id": 85, "unit_id": "nature", "headword": "rainbow", "left_part": "colorful", "right_part": "rainbow", "full_phrase": "colorful rainbow", "zh_meaning": "繽紛的彩虹", "example_en": "After the afternoon shower, we saw a bright rainbow in the sky.", "example_zh": "午後陣雨過後，我們在天空看到一道明亮的彩虹。"}, {"id": "jcol_086", "word_id": 86, "unit_id": "nature", "headword": "earthquake", "left_part": "big", "right_part": "earthquake", "full_phrase": "big earthquake", "zh_meaning": "大地震", "example_en": "Stay calm and drop under a desk during an earthquake.", "example_zh": "地震發生時要保持冷靜並躲到桌子底下。"}, {"id": "jcol_087", "word_id": 87, "unit_id": "nature", "headword": "forest", "left_part": "thick", "right_part": "forest", "full_phrase": "thick forest", "zh_meaning": "茂密的森林", "example_en": "Many birds and squirrels live in this green forest.", "example_zh": "許多鳥類和松鼠住在這片綠色森林裡。"}, {"id": "jcol_088", "word_id": 88, "unit_id": "nature", "headword": "mountain", "left_part": "climb a", "right_part": "mountain", "full_phrase": "climb a mountain", "zh_meaning": "爬山", "example_en": "My family loves to climb mountains on sunny weekends.", "example_zh": "我們全家喜歡在晴朗的週末去爬山。"}, {"id": "jcol_089", "word_id": 89, "unit_id": "nature", "headword": "ocean", "left_part": "deep", "right_part": "ocean", "full_phrase": "deep ocean", "zh_meaning": "深海", "example_en": "Whales are the largest animals living in the ocean.", "example_zh": "鯨魚是生活在海洋中最大的動物。"}, {"id": "jcol_090", "word_id": 90, "unit_id": "nature", "headword": "valley", "left_part": "green", "right_part": "valley", "full_phrase": "green valley", "zh_meaning": "翠綠的山谷", "example_en": "A clear river runs through the quiet green valley.", "example_zh": "一條清澈的河流穿過寧靜翠綠的山谷。"}, {"id": "jcol_091", "word_id": 91, "unit_id": "nature", "headword": "pollution", "left_part": "air", "right_part": "pollution", "full_phrase": "air pollution", "zh_meaning": "空氣污染", "example_en": "Riding bikes instead of driving can reduce air pollution.", "example_zh": "騎腳踏車代替開車可以減少空氣污染。"}, {"id": "jcol_092", "word_id": 92, "unit_id": "nature", "headword": "protect", "left_part": "protect", "right_part": "animals", "full_phrase": "protect animals", "zh_meaning": "保護動物", "example_en": "We must work together to protect sea turtles.", "example_zh": "我們必須共同努力保護海龜。"}, {"id": "jcol_093", "word_id": 93, "unit_id": "nature", "headword": "wildlife", "left_part": "save", "right_part": "wildlife", "full_phrase": "save wildlife", "zh_meaning": "拯救野生動物", "example_en": "National parks help keep wildlife safe from hunters.", "example_zh": "國家公園有助於保護野生動植物免受獵人侵害。"}, {"id": "jcol_094", "word_id": 94, "unit_id": "nature", "headword": "species", "left_part": "endangered", "right_part": "species", "full_phrase": "endangered species", "zh_meaning": "瀕危物種", "example_en": "The Formosan black bear is an endangered species in Taiwan.", "example_zh": "台灣黑熊是台灣的瀕危物種。"}, {"id": "jcol_095", "word_id": 95, "unit_id": "nature", "headword": "planet", "left_part": "save the", "right_part": "planet", "full_phrase": "save the planet", "zh_meaning": "拯救地球", "example_en": "Earth is the only planet we know that has life.", "example_zh": "地球是我們目前所知唯一有生命的行星。"}, {"id": "jcol_096", "word_id": 96, "unit_id": "nature", "headword": "season", "left_part": "four", "right_part": "seasons", "full_phrase": "four seasons", "zh_meaning": "四季", "example_en": "Autumn is my favorite season because the weather is cool.", "example_zh": "秋天是我最喜歡的季節，因為天氣很涼爽。"}, {"id": "jcol_097", "word_id": 97, "unit_id": "nature", "headword": "breeze", "left_part": "cool", "right_part": "breeze", "full_phrase": "cool breeze", "zh_meaning": "涼爽的微風", "example_en": "A cool breeze blew across the beach at sunset.", "example_zh": "日落時一陣涼爽的微風吹過海灘。"}, {"id": "jcol_098", "word_id": 98, "unit_id": "nature", "headword": "thunder", "left_part": "loud", "right_part": "thunder", "full_phrase": "loud thunder", "zh_meaning": "響亮的雷聲", "example_en": "My puppy hid under the bed when it heard loud thunder.", "example_zh": "我的小狗聽到響亮的雷聲時躲到床底下。"}, {"id": "jcol_099", "word_id": 99, "unit_id": "nature", "headword": "sunshine", "left_part": "warm", "right_part": "sunshine", "full_phrase": "warm sunshine", "zh_meaning": "溫暖的陽光", "example_en": "Plants need water and warm sunshine to grow.", "example_zh": "植物需要水分和溫暖的陽光才能生長。"}, {"id": "jcol_100", "word_id": 100, "unit_id": "nature", "headword": "disaster", "left_part": "natural", "right_part": "disaster", "full_phrase": "natural disaster", "zh_meaning": "天然災害", "example_en": "Floods and earthquakes are common natural disasters.", "example_zh": "洪水和地震都是常見的天然災害。"}, {"id": "jcol_101", "word_id": 101, "unit_id": "social", "headword": "friendly", "left_part": "be friendly", "right_part": "to everyone", "full_phrase": "be friendly to everyone", "zh_meaning": "對每個人都很友善", "example_en": "The new transfer student is very friendly to everyone.", "example_zh": "這位新轉學生對每個人都非常友善。"}, {"id": "jcol_102", "word_id": 102, "unit_id": "social", "headword": "honest", "left_part": "be honest", "right_part": "with", "full_phrase": "be honest with", "zh_meaning": "對……誠實", "example_en": "It is always best to be honest with your parents.", "example_zh": "對父母誠實永遠是最好的做法。"}, {"id": "jcol_103", "word_id": 103, "unit_id": "social", "headword": "polite", "left_part": "be polite", "right_part": "to elders", "full_phrase": "be polite to elders", "zh_meaning": "對長輩有禮貌", "example_en": "Saying 'thank you' is a polite way to show respect.", "example_zh": "說「謝謝」是表達尊重的有禮貌方式。"}, {"id": "jcol_104", "word_id": 104, "unit_id": "social", "headword": "brave", "left_part": "be brave", "right_part": "enough", "full_phrase": "be brave enough", "zh_meaning": "足夠勇敢", "example_en": "The brave firefighter rescued a cat from the tree.", "example_zh": "那位勇敢的消防員從樹上救下一隻貓。"}, {"id": "jcol_105", "word_id": 105, "unit_id": "social", "headword": "nervous", "left_part": "feel", "right_part": "nervous", "full_phrase": "feel nervous", "zh_meaning": "感到緊張", "example_en": "I always feel a little nervous before giving a speech.", "example_zh": "我上台演講前總是會覺得有點緊張。"}, {"id": "jcol_106", "word_id": 106, "unit_id": "social", "headword": "excited", "left_part": "be excited", "right_part": "about", "full_phrase": "be excited about", "zh_meaning": "對……感到興奮", "example_en": "The students are excited about the upcoming school trip.", "example_zh": "學生們對即將到來的校外教學感到很興奮。"}, {"id": "jcol_107", "word_id": 107, "unit_id": "social", "headword": "disappointed", "left_part": "feel", "right_part": "disappointed", "full_phrase": "feel disappointed", "zh_meaning": "感到失望", "example_en": "Jack felt disappointed when his team lost the final game.", "example_zh": "Jack的球隊輸掉決賽時他感到很失望。"}, {"id": "jcol_108", "word_id": 108, "unit_id": "social", "headword": "confident", "left_part": "feel", "right_part": "confident", "full_phrase": "feel confident", "zh_meaning": "感到有自信", "example_en": "After practicing ten times, Mia felt confident on stage.", "example_zh": "練習十次之後，Mia在舞台上感到很有自信。"}, {"id": "jcol_109", "word_id": 109, "unit_id": "social", "headword": "encourage", "left_part": "encourage", "right_part": "friends", "full_phrase": "encourage friends", "zh_meaning": "鼓勵朋友", "example_en": "Good friends always encourage each other during hard times.", "example_zh": "好朋友在困難的時候總是會互相鼓勵。"}, {"id": "jcol_110", "word_id": 110, "unit_id": "social", "headword": "apologize", "left_part": "apologize", "right_part": "for", "full_phrase": "apologize for", "zh_meaning": "為……道歉", "example_en": "He called to apologize for breaking my favorite mug.", "example_zh": "他打電話來為打破我最喜歡的馬克杯道歉。"}, {"id": "jcol_111", "word_id": 111, "unit_id": "social", "headword": "forgive", "left_part": "forgive", "right_part": "someone", "full_phrase": "forgive someone", "zh_meaning": "原諒某人", "example_en": "It takes a big heart to forgive someone who hurt you.", "example_zh": "原諒曾經傷害過你的人需要寬大的胸懷。"}, {"id": "jcol_112", "word_id": 112, "unit_id": "social", "headword": "trust", "left_part": "trust", "right_part": "each other", "full_phrase": "trust each other", "zh_meaning": "互相信任", "example_en": "True friends trust each other and keep secrets.", "example_zh": "真正的朋友會互相信任並保守秘密。"}, {"id": "jcol_113", "word_id": 113, "unit_id": "social", "headword": "message", "left_part": "send a", "right_part": "message", "full_phrase": "send a message", "zh_meaning": "傳送訊息", "example_en": "Please send me a message when you get home safely.", "example_zh": "你安全到家時請傳個訊息給我。"}, {"id": "jcol_114", "word_id": 114, "unit_id": "social", "headword": "screen", "left_part": "stare at a", "right_part": "screen", "full_phrase": "stare at a screen", "zh_meaning": "盯著螢幕", "example_en": "Don't stare at your phone screen for too long.", "example_zh": "不要盯著手機螢幕看太久。"}, {"id": "jcol_115", "word_id": 115, "unit_id": "social", "headword": "password", "left_part": "strong", "right_part": "password", "full_phrase": "strong password", "zh_meaning": "高強度密碼", "example_en": "Never share your account password with strangers online.", "example_zh": "千萬不要把帳號密碼分享給網路上的陌生人。"}, {"id": "jcol_116", "word_id": 116, "unit_id": "social", "headword": "download", "left_part": "download an", "right_part": "app", "full_phrase": "download an app", "zh_meaning": "下載應用程式", "example_en": "You can download this free dictionary app on your tablet.", "example_zh": "你可以在平板電腦上下載這個免費字典程式。"}, {"id": "jcol_117", "word_id": 117, "unit_id": "social", "headword": "website", "left_part": "useful", "right_part": "website", "full_phrase": "useful website", "zh_meaning": "實用的網站", "example_en": "This website is very helpful for practicing English words.", "example_zh": "這個網站對練習英文單字非常有幫助。"}, {"id": "jcol_118", "word_id": 118, "unit_id": "social", "headword": "search", "left_part": "search", "right_part": "online", "full_phrase": "search online", "zh_meaning": "上網搜尋", "example_en": "Let's search online for facts about dinosaurs.", "example_zh": "我們上網搜尋關於恐龍的資料吧。"}, {"id": "jcol_119", "word_id": 119, "unit_id": "social", "headword": "device", "left_part": "electronic", "right_part": "device", "full_phrase": "electronic device", "zh_meaning": "電子裝置", "example_en": "Turn off all electronic devices during the exam.", "example_zh": "考試期間請關閉所有電子裝置。"}, {"id": "jcol_120", "word_id": 120, "unit_id": "social", "headword": "communicate", "left_part": "communicate", "right_part": "with", "full_phrase": "communicate with", "zh_meaning": "與……溝通", "example_en": "English helps us communicate with people around the world.", "example_zh": "英文幫助我們與世界各地的人溝通。"}], "cloze": [{"id": "jclz_001", "word_id": 1, "unit_id": "school", "headword": "assignment", "answer": "assignment", "accepted_answers": ["assignment"], "pos": "n.", "phonetic": "[ə`saɪnmənt]", "sentence_blank": "Please finish your math _____ before Friday.", "sentence_full": "Please finish your math assignment before Friday.", "zh_translation": "請在星期五之前完成你的數學作業。", "collocation_hint": "finish an assignment（完成作業）", "explanation": "assignment (n.) 作業；指定任務。常見搭配：finish an assignment（完成作業）。"}, {"id": "jclz_002", "word_id": 2, "unit_id": "school", "headword": "library", "answer": "library", "accepted_answers": ["library"], "pos": "n.", "phonetic": "[`laɪ͵brɛrɪ]", "sentence_blank": "I often borrow comic books from the school _____.", "sentence_full": "I often borrow comic books from the school library.", "zh_translation": "我常常從學校圖書館借漫畫書。", "collocation_hint": "school library（學校圖書館）", "explanation": "library (n.) 圖書館。常見搭配：school library（學校圖書館）。"}, {"id": "jclz_003", "word_id": 3, "unit_id": "school", "headword": "schedule", "answer": "schedule", "accepted_answers": ["schedule"], "pos": "n.", "phonetic": "[`skɛdʒʊl]", "sentence_blank": "Our new class _____ has two PE classes every week.", "sentence_full": "Our new class schedule has two PE classes every week.", "zh_translation": "我們的新課表每週有兩堂體育課。", "collocation_hint": "class schedule（課表）", "explanation": "schedule (n.) 時間表；課表。常見搭配：class schedule（課表）。"}, {"id": "jclz_004", "word_id": 4, "unit_id": "school", "headword": "subject", "answer": "subject", "accepted_answers": ["subject"], "pos": "n.", "phonetic": "[`sʌbdʒɪkt]", "sentence_blank": "Science is my favorite _____ at junior high school.", "sentence_full": "Science is my favorite subject at junior high school.", "zh_translation": "自然科學是我在國中最喜歡的科目。", "collocation_hint": "favorite subject（最喜歡的科目）", "explanation": "subject (n.) 科目；主題。常見搭配：favorite subject（最喜歡的科目）。"}, {"id": "jclz_005", "word_id": 5, "unit_id": "school", "headword": "exam", "answer": "exam", "accepted_answers": ["exam"], "pos": "n.", "phonetic": "[ɪg`zæm]", "sentence_blank": "She studied hard every night to pass the English _____.", "sentence_full": "She studied hard every night to pass the English exam.", "zh_translation": "她每天晚上努力讀書以通過英文考試。", "collocation_hint": "pass an exam（通過考試）", "explanation": "exam (n.) 考試。常見搭配：pass an exam（通過考試）。"}, {"id": "jclz_006", "word_id": 6, "unit_id": "school", "headword": "practice", "answer": "practice", "accepted_answers": ["practice"], "pos": "v.", "phonetic": "[`præktɪs]", "sentence_blank": "You should _____ speaking English with your classmates.", "sentence_full": "You should practice speaking English with your classmates.", "zh_translation": "你應該和同學一起練習說英文。", "collocation_hint": "practice speaking（練習口說）", "explanation": "practice (v.) 練習。常見搭配：practice speaking（練習口說）。"}, {"id": "jclz_007", "word_id": 7, "unit_id": "school", "headword": "explain", "answer": "explain", "accepted_answers": ["explain"], "pos": "v.", "phonetic": "[ɪk`splen]", "sentence_blank": "Our teacher can _____ difficult grammar very clearly.", "sentence_full": "Our teacher can explain difficult grammar very clearly.", "zh_translation": "我們老師能把困難的文法解釋得很清楚。", "collocation_hint": "explain clearly（清楚地解釋）", "explanation": "explain (v.) 解釋；說明。常見搭配：explain clearly（清楚地解釋）。"}, {"id": "jclz_008", "word_id": 8, "unit_id": "school", "headword": "notebook", "answer": "notebook", "accepted_answers": ["notebook"], "pos": "n.", "phonetic": "[`not͵bʊk]", "sentence_blank": "Write down the new words in your _____.", "sentence_full": "Write down the new words in your notebook.", "zh_translation": "把這些新單字寫在你的筆記本裡。", "collocation_hint": "write in a notebook（寫在筆記本裡）", "explanation": "notebook (n.) 筆記本。常見搭配：write in a notebook（寫在筆記本裡）。"}, {"id": "jclz_009", "word_id": 9, "unit_id": "school", "headword": "dictionary", "answer": "dictionary", "accepted_answers": ["dictionary"], "pos": "n.", "phonetic": "[`dɪkʃən͵ɛrɪ]", "sentence_blank": "When you don't know a word, look it up in a _____.", "sentence_full": "When you don't know a word, look it up in a dictionary.", "zh_translation": "當你不認識某個字時，就去查字典。", "collocation_hint": "look up in a dictionary（查字典）", "explanation": "dictionary (n.) 字典。常見搭配：look up in a dictionary（查字典）。"}, {"id": "jclz_010", "word_id": 10, "unit_id": "school", "headword": "knowledge", "answer": "knowledge", "accepted_answers": ["knowledge"], "pos": "n.", "phonetic": "[`nɑlɪdʒ]", "sentence_blank": "Reading books is a great way to gain _____.", "sentence_full": "Reading books is a great way to gain knowledge.", "zh_translation": "閱讀書籍是獲得知識的好方法。", "collocation_hint": "gain knowledge（獲得知識）", "explanation": "knowledge (n.) 知識。常見搭配：gain knowledge（獲得知識）。"}, {"id": "jclz_011", "word_id": 11, "unit_id": "school", "headword": "improve", "answer": "improve", "accepted_answers": ["improve"], "pos": "v.", "phonetic": "[ɪm`pruv]", "sentence_blank": "Watching English videos helps me _____ my listening skills.", "sentence_full": "Watching English videos helps me improve my listening skills.", "zh_translation": "看英文影片幫助我提升聽力技巧。", "collocation_hint": "improve skills（提升技能）", "explanation": "improve (v.) 改善；進步。常見搭配：improve skills（提升技能）。"}, {"id": "jclz_012", "word_id": 12, "unit_id": "school", "headword": "prepare", "answer": "prepare", "accepted_answers": ["prepare"], "pos": "v.", "phonetic": "[prɪ`pɛr]", "sentence_blank": "We need to _____ for the history test next Monday.", "sentence_full": "We need to prepare for the history test next Monday.", "zh_translation": "我們需要準備下星期一的歷史考試。", "collocation_hint": "prepare for a test（準備考試）", "explanation": "prepare (v.) 準備。常見搭配：prepare for a test（準備考試）。"}, {"id": "jclz_013", "word_id": 13, "unit_id": "school", "headword": "project", "answer": "project", "accepted_answers": ["project"], "pos": "n.", "phonetic": "[`prɑdʒɛkt]", "sentence_blank": "My teammates and I are working on a science _____.", "sentence_full": "My teammates and I are working on a science project.", "zh_translation": "我和組員正在做一個科學專題報告。", "collocation_hint": "group project（小組報告）", "explanation": "project (n.) 專題報告；計畫。常見搭配：group project（小組報告）。"}, {"id": "jclz_014", "word_id": 14, "unit_id": "school", "headword": "curious", "answer": "curious", "accepted_answers": ["curious"], "pos": "adj.", "phonetic": "[`kjʊrɪəs]", "sentence_blank": "Most thirteen-year-olds are _____ about space and robots.", "sentence_full": "Most thirteen-year-olds are curious about space and robots.", "zh_translation": "大多數十三歲的孩子都對太空和機器人感到好奇。", "collocation_hint": "be curious about（對……感到好奇）", "explanation": "curious (adj.) 好奇的。常見搭配：be curious about（對……感到好奇）。"}, {"id": "jclz_015", "word_id": 15, "unit_id": "school", "headword": "attention", "answer": "attention", "accepted_answers": ["attention"], "pos": "n.", "phonetic": "[ə`tɛnʃən]", "sentence_blank": "Please pay _____ when the teacher is talking.", "sentence_full": "Please pay attention when the teacher is talking.", "zh_translation": "老師說話時請專心聽講。", "collocation_hint": "pay attention（專心；注意）", "explanation": "attention (n.) 注意力。常見搭配：pay attention（專心；注意）。"}, {"id": "jclz_016", "word_id": 16, "unit_id": "school", "headword": "mistake", "answer": "mistake", "accepted_answers": ["mistake"], "pos": "n.", "phonetic": "[mɪ`stek]", "sentence_blank": "Don't be afraid to make a _____ when learning English.", "sentence_full": "Don't be afraid to make a mistake when learning English.", "zh_translation": "學英文時不要害怕犯錯。", "collocation_hint": "make a mistake（犯錯）", "explanation": "mistake (n.) 錯誤。常見搭配：make a mistake（犯錯）。"}, {"id": "jclz_017", "word_id": 17, "unit_id": "school", "headword": "review", "answer": "review", "accepted_answers": ["review"], "pos": "v.", "phonetic": "[rɪ`vju]", "sentence_blank": "It is smart to _____ your notes after class.", "sentence_full": "It is smart to review your notes after class.", "zh_translation": "下課後複習筆記是很聰明的做法。", "collocation_hint": "review notes（複習筆記）", "explanation": "review (v.) 複習。常見搭配：review notes（複習筆記）。"}, {"id": "jclz_018", "word_id": 18, "unit_id": "school", "headword": "grade", "answer": "grade", "accepted_answers": ["grade"], "pos": "n.", "phonetic": "[gred]", "sentence_blank": "Tom was happy to get a good _____ on his quiz.", "sentence_full": "Tom was happy to get a good grade on his quiz.", "zh_translation": "Tom很高興在小考拿到好成績。", "collocation_hint": "get a good grade（拿到好成績）", "explanation": "grade (n.) 成績；年級。常見搭配：get a good grade（拿到好成績）。"}, {"id": "jclz_019", "word_id": 19, "unit_id": "school", "headword": "challenge", "answer": "challenge", "accepted_answers": ["challenge"], "pos": "n.", "phonetic": "[`tʃælɪndʒ]", "sentence_blank": "Learning a new language is a fun _____.", "sentence_full": "Learning a new language is a fun challenge.", "zh_translation": "學習一門新語言是一個有趣的挑戰。", "collocation_hint": "face a challenge（面對挑戰）", "explanation": "challenge (n.) 挑戰。常見搭配：face a challenge（面對挑戰）。"}, {"id": "jclz_020", "word_id": 20, "unit_id": "school", "headword": "succeed", "answer": "succeed", "accepted_answers": ["succeed"], "pos": "v.", "phonetic": "[sək`sid]", "sentence_blank": "If you keep trying, you will surely _____.", "sentence_full": "If you keep trying, you will surely succeed.", "zh_translation": "只要你持續嘗試，就一定會成功。", "collocation_hint": "work hard to succeed（努力以獲得成功）", "explanation": "succeed (v.) 成功。常見搭配：work hard to succeed（努力以獲得成功）。"}, {"id": "jclz_021", "word_id": 21, "unit_id": "daily", "headword": "habit", "answer": "habit", "accepted_answers": ["habit"], "pos": "n.", "phonetic": "[`hæbɪt]", "sentence_blank": "Going to bed early is a very good _____.", "sentence_full": "Going to bed early is a very good habit.", "zh_translation": "早睡是一個非常好的習慣。", "collocation_hint": "good habit（好習慣）", "explanation": "habit (n.) 習慣。常見搭配：good habit（好習慣）。"}, {"id": "jclz_022", "word_id": 22, "unit_id": "daily", "headword": "chore", "answer": "chores", "accepted_answers": ["chores"], "pos": "n.", "phonetic": "[tʃɔr]", "sentence_blank": "I help my parents do _____ on weekends.", "sentence_full": "I help my parents do chores on weekends.", "zh_translation": "我週末會幫父母做家事。", "collocation_hint": "do chores（做家事）", "explanation": "chore (n.) 家事；雜務。常見搭配：do chores（做家事）。"}, {"id": "jclz_023", "word_id": 23, "unit_id": "daily", "headword": "comfortable", "answer": "comfortable", "accepted_answers": ["comfortable"], "pos": "adj.", "phonetic": "[`kʌmfɚtəbḷ]", "sentence_blank": "This sofa is so _____ that I almost fell asleep.", "sentence_full": "This sofa is so comfortable that I almost fell asleep.", "zh_translation": "這張沙發舒服到我差點睡著。", "collocation_hint": "comfortable sofa（舒適的沙發）", "explanation": "comfortable (adj.) 舒適的。常見搭配：comfortable sofa（舒適的沙發）。"}, {"id": "jclz_024", "word_id": 24, "unit_id": "daily", "headword": "furniture", "answer": "furniture", "accepted_answers": ["furniture"], "pos": "n.", "phonetic": "[`fɝnɪtʃɚ]", "sentence_blank": "My grandparents have a lot of wooden _____ in their house.", "sentence_full": "My grandparents have a lot of wooden furniture in their house.", "zh_translation": "我祖父母家裡有很多木製家具。", "collocation_hint": "wooden furniture（木製家具）", "explanation": "furniture (n.) 家具。常見搭配：wooden furniture（木製家具）。"}, {"id": "jclz_025", "word_id": 25, "unit_id": "daily", "headword": "neighbor", "answer": "neighbor", "accepted_answers": ["neighbor"], "pos": "n.", "phonetic": "[`nebɚ]", "sentence_blank": "Our _____ often shares fresh fruit with us.", "sentence_full": "Our neighbor often shares fresh fruit with us.", "zh_translation": "我們的鄰居常常和我們分享新鮮水果。", "collocation_hint": "friendly neighbor（友善的鄰居）", "explanation": "neighbor (n.) 鄰居。常見搭配：friendly neighbor（友善的鄰居）。"}, {"id": "jclz_026", "word_id": 26, "unit_id": "daily", "headword": "breakfast", "answer": "breakfast", "accepted_answers": ["breakfast"], "pos": "n.", "phonetic": "[`brɛkfəst]", "sentence_blank": "Never skip _____ before going to school.", "sentence_full": "Never skip breakfast before going to school.", "zh_translation": "上學前千萬不要不吃早餐。", "collocation_hint": "eat breakfast（吃早餐）", "explanation": "breakfast (n.) 早餐。常見搭配：eat breakfast（吃早餐）。"}, {"id": "jclz_027", "word_id": 27, "unit_id": "daily", "headword": "laundry", "answer": "laundry", "accepted_answers": ["laundry"], "pos": "n.", "phonetic": "[`lɔndrɪ]", "sentence_blank": "My dad usually does the _____ on Sunday morning.", "sentence_full": "My dad usually does the laundry on Sunday morning.", "zh_translation": "我爸爸通常在星期天早上洗衣服。", "collocation_hint": "do the laundry（洗衣服）", "explanation": "laundry (n.) 要洗的衣物；洗衣。常見搭配：do the laundry（洗衣服）。"}, {"id": "jclz_028", "word_id": 28, "unit_id": "daily", "headword": "tidy", "answer": "tidy", "accepted_answers": ["tidy"], "pos": "adj.", "phonetic": "[`taɪdɪ]", "sentence_blank": "Please keep your bedroom clean and _____.", "sentence_full": "Please keep your bedroom clean and tidy.", "zh_translation": "請保持你的臥室乾淨整潔。", "collocation_hint": "keep tidy（保持整潔）", "explanation": "tidy (adj.) 整齊的；整潔的。常見搭配：keep tidy（保持整潔）。"}, {"id": "jclz_029", "word_id": 29, "unit_id": "daily", "headword": "alarm", "answer": "alarm", "accepted_answers": ["alarm"], "pos": "n.", "phonetic": "[ə`lɑrm]", "sentence_blank": "I set an _____ for 6:30 a.m. every weekday.", "sentence_full": "I set an alarm for 6:30 a.m. every weekday.", "zh_translation": "我每個平日都會設早上六點半的鬧鐘。", "collocation_hint": "set an alarm（設鬧鐘）", "explanation": "alarm (n.) 鬧鐘；警報。常見搭配：set an alarm（設鬧鐘）。"}, {"id": "jclz_030", "word_id": 30, "unit_id": "daily", "headword": "routine", "answer": "routine", "accepted_answers": ["routine"], "pos": "n.", "phonetic": "[ru`tin]", "sentence_blank": "Brushing my teeth is part of my morning _____.", "sentence_full": "Brushing my teeth is part of my morning routine.", "zh_translation": "刷牙是我早晨日常作息的一部分。", "collocation_hint": "daily routine（日常作息）", "explanation": "routine (n.) 日常作息。常見搭配：daily routine（日常作息）。"}, {"id": "jclz_031", "word_id": 31, "unit_id": "daily", "headword": "refrigerator", "answer": "refrigerator", "accepted_answers": ["refrigerator"], "pos": "n.", "phonetic": "[rɪ`frɪdʒə͵retɚ]", "sentence_blank": "Put the milk back in the _____ so it stays cold.", "sentence_full": "Put the milk back in the refrigerator so it stays cold.", "zh_translation": "把牛奶放回冰箱裡以保持冰涼。", "collocation_hint": "put in the refrigerator（放進冰箱）", "explanation": "refrigerator (n.) 冰箱。常見搭配：put in the refrigerator（放進冰箱）。"}, {"id": "jclz_032", "word_id": 32, "unit_id": "daily", "headword": "convenient", "answer": "convenient", "accepted_answers": ["convenient"], "pos": "adj.", "phonetic": "[kən`vinjənt]", "sentence_blank": "Living near an MRT station is very _____.", "sentence_full": "Living near an MRT station is very convenient.", "zh_translation": "住在捷運站附近非常方便。", "collocation_hint": "very convenient（非常方便的）", "explanation": "convenient (adj.) 方便的。常見搭配：very convenient（非常方便的）。"}, {"id": "jclz_033", "word_id": 33, "unit_id": "daily", "headword": "repair", "answer": "repair", "accepted_answers": ["repair"], "pos": "v.", "phonetic": "[rɪ`pɛr]", "sentence_blank": "My uncle helped me _____ my broken bike.", "sentence_full": "My uncle helped me repair my broken bike.", "zh_translation": "我叔叔幫我修好了壞掉的腳踏車。", "collocation_hint": "repair a bike（修理腳踏車）", "explanation": "repair (v.) 修理；修補。常見搭配：repair a bike（修理腳踏車）。"}, {"id": "jclz_034", "word_id": 34, "unit_id": "daily", "headword": "borrow", "answer": "borrow", "accepted_answers": ["borrow"], "pos": "v.", "phonetic": "[`bɑro]", "sentence_blank": "May I _____ your eraser for a minute?", "sentence_full": "May I borrow your eraser for a minute?", "zh_translation": "我可以借用你的橡皮擦一下嗎？", "collocation_hint": "borrow a pencil（借一支鉛筆）", "explanation": "borrow (v.) 借入。常見搭配：borrow a pencil（借一支鉛筆）。"}, {"id": "jclz_035", "word_id": 35, "unit_id": "daily", "headword": "share", "answer": "share", "accepted_answers": ["share"], "pos": "v.", "phonetic": "[ʃɛr]", "sentence_blank": "It is kind to _____ your snacks with your friends.", "sentence_full": "It is kind to share your snacks with your friends.", "zh_translation": "和朋友分享零食是很友善的行為。", "collocation_hint": "share with friends（與朋友分享）", "explanation": "share (v.) 分享；共用。常見搭配：share with friends（與朋友分享）。"}, {"id": "jclz_036", "word_id": 36, "unit_id": "daily", "headword": "invite", "answer": "invite", "accepted_answers": ["invite"], "pos": "v.", "phonetic": "[ɪn`vaɪt]", "sentence_blank": "Emily wants to _____ all her classmates to her birthday party.", "sentence_full": "Emily wants to invite all her classmates to her birthday party.", "zh_translation": "Emily想邀請所有同學參加她的生日派對。", "collocation_hint": "invite to a party（邀請參加派對）", "explanation": "invite (v.) 邀請。常見搭配：invite to a party（邀請參加派對）。"}, {"id": "jclz_037", "word_id": 37, "unit_id": "daily", "headword": "celebrate", "answer": "celebrate", "accepted_answers": ["celebrate"], "pos": "v.", "phonetic": "[`sɛlə͵bret]", "sentence_blank": "We went to a nice restaurant to _____ Mom's birthday.", "sentence_full": "We went to a nice restaurant to celebrate Mom's birthday.", "zh_translation": "我們去了一家很棒的餐廳慶祝媽媽的生日。", "collocation_hint": "celebrate a birthday（慶祝生日）", "explanation": "celebrate (v.) 慶祝。常見搭配：celebrate a birthday（慶祝生日）。"}, {"id": "jclz_038", "word_id": 38, "unit_id": "daily", "headword": "garbage", "answer": "garbage", "accepted_answers": ["garbage"], "pos": "n.", "phonetic": "[`gɑrbɪdʒ]", "sentence_blank": "Remember to take out the _____ after dinner.", "sentence_full": "Remember to take out the garbage after dinner.", "zh_translation": "晚餐後記得去倒垃圾。", "collocation_hint": "take out the garbage（倒垃圾）", "explanation": "garbage (n.) 垃圾。常見搭配：take out the garbage（倒垃圾）。"}, {"id": "jclz_039", "word_id": 39, "unit_id": "daily", "headword": "recycle", "answer": "recycle", "accepted_answers": ["recycle"], "pos": "v.", "phonetic": "[ri`saɪkḷ]", "sentence_blank": "We should _____ plastic bottles and paper every day.", "sentence_full": "We should recycle plastic bottles and paper every day.", "zh_translation": "我們每天都應該回收塑膠瓶和紙張。", "collocation_hint": "recycle bottles（回收瓶子）", "explanation": "recycle (v.) 回收再利用。常見搭配：recycle bottles（回收瓶子）。"}, {"id": "jclz_040", "word_id": 40, "unit_id": "daily", "headword": "electricity", "answer": "electricity", "accepted_answers": ["electricity"], "pos": "n.", "phonetic": "[ɪ͵lɛk`trɪsətɪ]", "sentence_blank": "Turn off the lights when you leave to save _____.", "sentence_full": "Turn off the lights when you leave to save electricity.", "zh_translation": "離開時關燈以節約用電。", "collocation_hint": "save electricity（節約用電）", "explanation": "electricity (n.) 電力。常見搭配：save electricity（節約用電）。"}, {"id": "jclz_041", "word_id": 41, "unit_id": "food", "headword": "delicious", "answer": "delicious", "accepted_answers": ["delicious"], "pos": "adj.", "phonetic": "[dɪ`lɪʃəs]", "sentence_blank": "The beef noodles at this night market taste _____.", "sentence_full": "The beef noodles at this night market taste delicious.", "zh_translation": "這個夜市的牛肉麵嚐起來非常美味。", "collocation_hint": "taste delicious（嚐起來很美味）", "explanation": "delicious (adj.) 美味的。常見搭配：taste delicious（嚐起來很美味）。"}, {"id": "jclz_042", "word_id": 42, "unit_id": "food", "headword": "healthy", "answer": "healthy", "accepted_answers": ["healthy"], "pos": "adj.", "phonetic": "[`hɛlθɪ]", "sentence_blank": "Eating fruit and sleeping well help you stay _____.", "sentence_full": "Eating fruit and sleeping well help you stay healthy.", "zh_translation": "吃水果和睡好覺能幫助你保持健康。", "collocation_hint": "stay healthy（保持健康）", "explanation": "healthy (adj.) 健康的。常見搭配：stay healthy（保持健康）。"}, {"id": "jclz_043", "word_id": 43, "unit_id": "food", "headword": "vegetable", "answer": "vegetables", "accepted_answers": ["vegetables"], "pos": "n.", "phonetic": "[`vɛdʒtəbḷ]", "sentence_blank": "My mom buys fresh _____ at the morning market.", "sentence_full": "My mom buys fresh vegetables at the morning market.", "zh_translation": "我媽媽會在早市買新鮮蔬菜。", "collocation_hint": "fresh vegetables（新鮮蔬菜）", "explanation": "vegetable (n.) 蔬菜。常見搭配：fresh vegetables（新鮮蔬菜）。"}, {"id": "jclz_044", "word_id": 44, "unit_id": "food", "headword": "ingredient", "answer": "ingredient", "accepted_answers": ["ingredient"], "pos": "n.", "phonetic": "[ɪn`gridɪənt]", "sentence_blank": "Rice is the main _____ in many Asian dishes.", "sentence_full": "Rice is the main ingredient in many Asian dishes.", "zh_translation": "米飯是許多亞洲料理的主要食材。", "collocation_hint": "main ingredient（主要食材）", "explanation": "ingredient (n.) 食材；成分。常見搭配：main ingredient（主要食材）。"}, {"id": "jclz_045", "word_id": 45, "unit_id": "food", "headword": "recipe", "answer": "recipe", "accepted_answers": ["recipe"], "pos": "n.", "phonetic": "[`rɛsəpɪ]", "sentence_blank": "We followed an easy _____ to bake chocolate cookies.", "sentence_full": "We followed an easy recipe to bake chocolate cookies.", "zh_translation": "我們照著簡單的食譜烤了巧克力餅乾。", "collocation_hint": "follow a recipe（照著食譜做）", "explanation": "recipe (n.) 食譜。常見搭配：follow a recipe（照著食譜做）。"}, {"id": "jclz_046", "word_id": 46, "unit_id": "food", "headword": "appetite", "answer": "appetite", "accepted_answers": ["appetite"], "pos": "n.", "phonetic": "[`æpə͵taɪt]", "sentence_blank": "After playing basketball for two hours, I had a big _____.", "sentence_full": "After playing basketball for two hours, I had a big appetite.", "zh_translation": "打完兩小時籃球後，我胃口大開。", "collocation_hint": "good appetite（好胃口）", "explanation": "appetite (n.) 食慾；胃口。常見搭配：good appetite（好胃口）。"}, {"id": "jclz_047", "word_id": 47, "unit_id": "food", "headword": "exercise", "answer": "exercise", "accepted_answers": ["exercise"], "pos": "v.", "phonetic": "[`ɛksɚ͵saɪz]", "sentence_blank": "Doctors suggest that teenagers _____ regularly.", "sentence_full": "Doctors suggest that teenagers exercise regularly.", "zh_translation": "醫生建議青少年要規律運動。", "collocation_hint": "exercise regularly（規律運動）", "explanation": "exercise (v.) 運動；鍛鍊。常見搭配：exercise regularly（規律運動）。"}, {"id": "jclz_048", "word_id": 48, "unit_id": "food", "headword": "energy", "answer": "energy", "accepted_answers": ["energy"], "pos": "n.", "phonetic": "[`ɛnɚdʒɪ]", "sentence_blank": "A good night's sleep makes me feel full of _____.", "sentence_full": "A good night's sleep makes me feel full of energy.", "zh_translation": "睡個好覺讓我覺得充滿活力。", "collocation_hint": "full of energy（充滿活力）", "explanation": "energy (n.) 精力；能量。常見搭配：full of energy（充滿活力）。"}, {"id": "jclz_049", "word_id": 49, "unit_id": "food", "headword": "stomachache", "answer": "stomachache", "accepted_answers": ["stomachache"], "pos": "n.", "phonetic": "[`stʌmək͵ek]", "sentence_blank": "Kevin ate too much ice cream and got a _____.", "sentence_full": "Kevin ate too much ice cream and got a stomachache.", "zh_translation": "Kevin吃了太多冰淇淋結果肚子痛。", "collocation_hint": "have a stomachache（肚子痛）", "explanation": "stomachache (n.) 胃痛；肚子痛。常見搭配：have a stomachache（肚子痛）。"}, {"id": "jclz_050", "word_id": 50, "unit_id": "food", "headword": "medicine", "answer": "medicine", "accepted_answers": ["medicine"], "pos": "n.", "phonetic": "[`mɛdəsṇ]", "sentence_blank": "Take this _____ with warm water after meals.", "sentence_full": "Take this medicine with warm water after meals.", "zh_translation": "飯後配溫開水吃這包藥。", "collocation_hint": "take medicine（吃藥）", "explanation": "medicine (n.) 藥；藥物。常見搭配：take medicine（吃藥）。"}, {"id": "jclz_051", "word_id": 51, "unit_id": "food", "headword": "temperature", "answer": "temperature", "accepted_answers": ["temperature"], "pos": "n.", "phonetic": "[`tɛmprətʃɚ]", "sentence_blank": "The school nurse took my _____ when I felt dizzy.", "sentence_full": "The school nurse took my temperature when I felt dizzy.", "zh_translation": "我頭暈時，校護幫我量了體溫。", "collocation_hint": "take one's temperature（量體溫）", "explanation": "temperature (n.) 體溫；溫度。常見搭配：take one's temperature（量體溫）。"}, {"id": "jclz_052", "word_id": 52, "unit_id": "food", "headword": "rest", "answer": "rest", "accepted_answers": ["rest"], "pos": "n.", "phonetic": "[rɛst]", "sentence_blank": "When you catch a cold, you need to get enough _____.", "sentence_full": "When you catch a cold, you need to get enough rest.", "zh_translation": "感冒時你需要獲得足夠的休息。", "collocation_hint": "get enough rest（獲得足夠休息）", "explanation": "rest (n.) 休息。常見搭配：get enough rest（獲得足夠休息）。"}, {"id": "jclz_053", "word_id": 53, "unit_id": "food", "headword": "balanced", "answer": "balanced", "accepted_answers": ["balanced"], "pos": "adj.", "phonetic": "[`bælənst]", "sentence_blank": "A _____ diet gives your body everything it needs.", "sentence_full": "A balanced diet gives your body everything it needs.", "zh_translation": "均衡的飲食提供身體所需的一切。", "collocation_hint": "balanced diet（均衡飲食）", "explanation": "balanced (adj.) 均衡的。常見搭配：balanced diet（均衡飲食）。"}, {"id": "jclz_054", "word_id": 54, "unit_id": "food", "headword": "nutrition", "answer": "nutrition", "accepted_answers": ["nutrition"], "pos": "n.", "phonetic": "[nju`trɪʃən]", "sentence_blank": "Growing teenagers need good _____ every day.", "sentence_full": "Growing teenagers need good nutrition every day.", "zh_translation": "成長中的青少年每天都需要良好營養。", "collocation_hint": "good nutrition（良好營養）", "explanation": "nutrition (n.) 營養。常見搭配：good nutrition（良好營養）。"}, {"id": "jclz_055", "word_id": 55, "unit_id": "food", "headword": "thirsty", "answer": "thirsty", "accepted_answers": ["thirsty"], "pos": "adj.", "phonetic": "[`θɝstɪ]", "sentence_blank": "I feel _____ after running in the hot sun.", "sentence_full": "I feel thirsty after running in the hot sun.", "zh_translation": "在大太陽下跑完步後我覺得很口渴。", "collocation_hint": "feel thirsty（感到口渴）", "explanation": "thirsty (adj.) 口渴的。常見搭配：feel thirsty（感到口渴）。"}, {"id": "jclz_056", "word_id": 56, "unit_id": "food", "headword": "hungry", "answer": "hungry", "accepted_answers": ["hungry"], "pos": "adj.", "phonetic": "[`hʌŋgrɪ]", "sentence_blank": "I always get _____ around four o'clock in the afternoon.", "sentence_full": "I always get hungry around four o'clock in the afternoon.", "zh_translation": "我下午四點左右總是會肚子餓。", "collocation_hint": "get hungry（感到肚子餓）", "explanation": "hungry (adj.) 飢餓的。常見搭配：get hungry（感到肚子餓）。"}, {"id": "jclz_057", "word_id": 57, "unit_id": "food", "headword": "flavor", "answer": "flavor", "accepted_answers": ["flavor"], "pos": "n.", "phonetic": "[`flevɚ]", "sentence_blank": "Strawberry is my little sister's favorite ice cream _____.", "sentence_full": "Strawberry is my little sister's favorite ice cream flavor.", "zh_translation": "草莓是我妹妹最喜歡的冰淇淋口味。", "collocation_hint": "favorite flavor（最喜歡的口味）", "explanation": "flavor (n.) 味道；風味。常見搭配：favorite flavor（最喜歡的口味）。"}, {"id": "jclz_058", "word_id": 58, "unit_id": "food", "headword": "dessert", "answer": "dessert", "accepted_answers": ["dessert"], "pos": "n.", "phonetic": "[dɪ`zɝt]", "sentence_blank": "Would you like mango shaved ice for _____?", "sentence_full": "Would you like mango shaved ice for dessert?", "zh_translation": "你甜點想吃芒果挫冰嗎？", "collocation_hint": "have dessert（吃甜點）", "explanation": "dessert (n.) 甜點。常見搭配：have dessert（吃甜點）。"}, {"id": "jclz_059", "word_id": 59, "unit_id": "food", "headword": "fresh", "answer": "fresh", "accepted_answers": ["fresh"], "pos": "adj.", "phonetic": "[frɛʃ]", "sentence_blank": "Let's open the window to let some _____ air in.", "sentence_full": "Let's open the window to let some fresh air in.", "zh_translation": "我們把窗戶打開讓新鮮空氣進來吧。", "collocation_hint": "fresh air（新鮮空氣）", "explanation": "fresh (adj.) 新鮮的。常見搭配：fresh air（新鮮空氣）。"}, {"id": "jclz_060", "word_id": 60, "unit_id": "food", "headword": "avoid", "answer": "avoid", "accepted_answers": ["avoid"], "pos": "v.", "phonetic": "[ə`vɔɪd]", "sentence_blank": "Try to _____ sugary drinks before bedtime.", "sentence_full": "Try to avoid sugary drinks before bedtime.", "zh_translation": "睡前盡量避免喝含糖飲料。", "collocation_hint": "avoid junk food（避免垃圾食物）", "explanation": "avoid (v.) 避免。常見搭配：avoid junk food（避免垃圾食物）。"}, {"id": "jclz_061", "word_id": 61, "unit_id": "travel", "headword": "journey", "answer": "journey", "accepted_answers": ["journey"], "pos": "n.", "phonetic": "[`dʒɝnɪ]", "sentence_blank": "The train _____ to Hualien took about two hours.", "sentence_full": "The train journey to Hualien took about two hours.", "zh_translation": "搭火車去花蓮的旅程大約花了兩小時。", "collocation_hint": "long journey（長途旅程）", "explanation": "journey (n.) 旅程；旅行。常見搭配：long journey（長途旅程）。"}, {"id": "jclz_062", "word_id": 62, "unit_id": "travel", "headword": "passenger", "answer": "passenger", "accepted_answers": ["passenger"], "pos": "n.", "phonetic": "[`pæsṇdʒɚ]", "sentence_blank": "Every _____ on the bus must hold on tightly.", "sentence_full": "Every passenger on the bus must hold on tightly.", "zh_translation": "公車上的每位乘客都必須抓緊扶手。", "collocation_hint": "bus passenger（公車乘客）", "explanation": "passenger (n.) 乘客。常見搭配：bus passenger（公車乘客）。"}, {"id": "jclz_063", "word_id": 63, "unit_id": "travel", "headword": "luggage", "answer": "luggage", "accepted_answers": ["luggage"], "pos": "n.", "phonetic": "[`lʌgɪdʒ]", "sentence_blank": "Don't forget to pack your _____ the night before the trip.", "sentence_full": "Don't forget to pack your luggage the night before the trip.", "zh_translation": "別忘了在旅行前一晚打包行李。", "collocation_hint": "pack luggage（打包行李）", "explanation": "luggage (n.) 行李。常見搭配：pack luggage（打包行李）。"}, {"id": "jclz_064", "word_id": 64, "unit_id": "travel", "headword": "ticket", "answer": "ticket", "accepted_answers": ["ticket"], "pos": "n.", "phonetic": "[`tɪkɪt]", "sentence_blank": "We need to buy a train _____ at the counter.", "sentence_full": "We need to buy a train ticket at the counter.", "zh_translation": "我們需要在櫃檯買一張火車票。", "collocation_hint": "buy a ticket（買票）", "explanation": "ticket (n.) 票；車票。常見搭配：buy a ticket（買票）。"}, {"id": "jclz_065", "word_id": 65, "unit_id": "travel", "headword": "platform", "answer": "platform", "accepted_answers": ["platform"], "pos": "n.", "phonetic": "[`plæt͵fɔrm]", "sentence_blank": "The next train to Taipei will arrive at _____ two.", "sentence_full": "The next train to Taipei will arrive at platform two.", "zh_translation": "下一班往台北的火車將抵達第二月台。", "collocation_hint": "wait on the platform（在月台等候）", "explanation": "platform (n.) 月台。常見搭配：wait on the platform（在月台等候）。"}, {"id": "jclz_066", "word_id": 66, "unit_id": "travel", "headword": "traffic", "answer": "traffic", "accepted_answers": ["traffic"], "pos": "n.", "phonetic": "[`træfɪk]", "sentence_blank": "We were late for school because of heavy _____.", "sentence_full": "We were late for school because of heavy traffic.", "zh_translation": "因為塞車我們上學遲到了。", "collocation_hint": "heavy traffic（交通壅塞）", "explanation": "traffic (n.) 交通；車流量。常見搭配：heavy traffic（交通壅塞）。"}, {"id": "jclz_067", "word_id": 67, "unit_id": "travel", "headword": "intersection", "answer": "intersection", "accepted_answers": ["intersection"], "pos": "n.", "phonetic": "[͵ɪntɚ`sɛkʃən]", "sentence_blank": "Look both ways before crossing a busy _____.", "sentence_full": "Look both ways before crossing a busy intersection.", "zh_translation": "過繁忙的十字路口前要看左右來車。", "collocation_hint": "busy intersection（繁忙的十字路口）", "explanation": "intersection (n.) 十字路口。常見搭配：busy intersection（繁忙的十字路口）。"}, {"id": "jclz_068", "word_id": 68, "unit_id": "travel", "headword": "bridge", "answer": "bridge", "accepted_answers": ["bridge"], "pos": "n.", "phonetic": "[brɪdʒ]", "sentence_blank": "We rode our bikes across the long _____ over the river.", "sentence_full": "We rode our bikes across the long bridge over the river.", "zh_translation": "我們騎腳踏車經過河上的長橋。", "collocation_hint": "cross a bridge（過橋）", "explanation": "bridge (n.) 橋樑。常見搭配：cross a bridge（過橋）。"}, {"id": "jclz_069", "word_id": 69, "unit_id": "travel", "headword": "museum", "answer": "museum", "accepted_answers": ["museum"], "pos": "n.", "phonetic": "[mju`ziəm]", "sentence_blank": "Our class will visit the science _____ next Friday.", "sentence_full": "Our class will visit the science museum next Friday.", "zh_translation": "我們班下週五要去參觀科學博物館。", "collocation_hint": "visit a museum（參觀博物館）", "explanation": "museum (n.) 博物館。常見搭配：visit a museum（參觀博物館）。"}, {"id": "jclz_070", "word_id": 70, "unit_id": "travel", "headword": "souvenir", "answer": "souvenir", "accepted_answers": ["souvenir"], "pos": "n.", "phonetic": "[͵suvə`nɪr]", "sentence_blank": "I bought a cute keychain as a _____ from Japan.", "sentence_full": "I bought a cute keychain as a souvenir from Japan.", "zh_translation": "我從日本買了一個可愛的鑰匙圈當紀念品。", "collocation_hint": "buy a souvenir（買紀念品）", "explanation": "souvenir (n.) 紀念品。常見搭配：buy a souvenir（買紀念品）。"}, {"id": "jclz_071", "word_id": 71, "unit_id": "travel", "headword": "direction", "answer": "directions", "accepted_answers": ["directions"], "pos": "n.", "phonetic": "[də`rɛkʃən]", "sentence_blank": "If you get lost, ask a police officer for _____.", "sentence_full": "If you get lost, ask a police officer for directions.", "zh_translation": "如果你迷路了，就向警察問路。", "collocation_hint": "ask for directions（問路）", "explanation": "direction (n.) 方向；指引。常見搭配：ask for directions（問路）。"}, {"id": "jclz_072", "word_id": 72, "unit_id": "travel", "headword": "map", "answer": "map", "accepted_answers": ["map"], "pos": "n.", "phonetic": "[mæp]", "sentence_blank": "Let's check the _____ to find the nearest bookstore.", "sentence_full": "Let's check the map to find the nearest bookstore.", "zh_translation": "我們來看一下地圖找最近的書店。", "collocation_hint": "check a map（看地圖）", "explanation": "map (n.) 地圖。常見搭配：check a map（看地圖）。"}, {"id": "jclz_073", "word_id": 73, "unit_id": "travel", "headword": "arrive", "answer": "arrived", "accepted_answers": ["arrived"], "pos": "v.", "phonetic": "[ə`raɪv]", "sentence_blank": "The flight from Tokyo _____ on time.", "sentence_full": "The flight from Tokyo arrived on time.", "zh_translation": "從東京起飛的班機準時抵達。", "collocation_hint": "arrive on time（準時到達）", "explanation": "arrive (v.) 到達。常見搭配：arrive on time（準時到達）。"}, {"id": "jclz_074", "word_id": 74, "unit_id": "travel", "headword": "depart", "answer": "depart", "accepted_answers": ["depart"], "pos": "v.", "phonetic": "[dɪ`pɑrt]", "sentence_blank": "The high-speed train will _____ at 9:15 a.m.", "sentence_full": "The high-speed train will depart at 9:15 a.m.", "zh_translation": "高鐵將於上午九點十五分發車。", "collocation_hint": "depart from（從……出發）", "explanation": "depart (v.) 出發；啟程。常見搭配：depart from（從……出發）。"}, {"id": "jclz_075", "word_id": 75, "unit_id": "travel", "headword": "delay", "answer": "delayed", "accepted_answers": ["delayed"], "pos": "v.", "phonetic": "[dɪ`le]", "sentence_blank": "The outdoor concert was _____ because of the rain.", "sentence_full": "The outdoor concert was delayed because of the rain.", "zh_translation": "這場戶外音樂會因為下雨而延誤。", "collocation_hint": "be delayed by rain（因雨延誤）", "explanation": "delay (v.) 延誤；推遲。常見搭配：be delayed by rain（因雨延誤）。"}, {"id": "jclz_076", "word_id": 76, "unit_id": "travel", "headword": "crowded", "answer": "crowded", "accepted_answers": ["crowded"], "pos": "adj.", "phonetic": "[`kraʊdɪd]", "sentence_blank": "The night market is always _____ on Saturday nights.", "sentence_full": "The night market is always crowded on Saturday nights.", "zh_translation": "夜市在星期六晚上總是人潮擁擠。", "collocation_hint": "crowded night market（擁擠的夜市）", "explanation": "crowded (adj.) 擁擠的。常見搭配：crowded night market（擁擠的夜市）。"}, {"id": "jclz_077", "word_id": 77, "unit_id": "travel", "headword": "explore", "answer": "explore", "accepted_answers": ["explore"], "pos": "v.", "phonetic": "[ɪk`splɔr]", "sentence_blank": "My family loves to _____ small towns during summer vacation.", "sentence_full": "My family loves to explore small towns during summer vacation.", "zh_translation": "我們全家喜歡在暑假探索小鎮。", "collocation_hint": "explore a new city（探索新城市）", "explanation": "explore (v.) 探索；探險。常見搭配：explore a new city（探索新城市）。"}, {"id": "jclz_078", "word_id": 78, "unit_id": "travel", "headword": "foreign", "answer": "foreign", "accepted_answers": ["foreign"], "pos": "adj.", "phonetic": "[`fɔrɪn]", "sentence_blank": "Traveling to a _____ country helps you learn new cultures.", "sentence_full": "Traveling to a foreign country helps you learn new cultures.", "zh_translation": "到外國旅遊能幫助你認識新文化。", "collocation_hint": "foreign country（外國）", "explanation": "foreign (adj.) 外國的。常見搭配：foreign country（外國）。"}, {"id": "jclz_079", "word_id": 79, "unit_id": "travel", "headword": "tourist", "answer": "tourists", "accepted_answers": ["tourists"], "pos": "n.", "phonetic": "[`tʊrɪst]", "sentence_blank": "Taipei 101 is very popular with _____ from all over the world.", "sentence_full": "Taipei 101 is very popular with tourists from all over the world.", "zh_translation": "台北101深受來自世界各地觀光客的喜愛。", "collocation_hint": "popular with tourists（受觀光客歡迎）", "explanation": "tourist (n.) 觀光客；旅客。常見搭配：popular with tourists（受觀光客歡迎）。"}, {"id": "jclz_080", "word_id": 80, "unit_id": "travel", "headword": "guide", "answer": "guide", "accepted_answers": ["guide"], "pos": "n.", "phonetic": "[gaɪd]", "sentence_blank": "The tour _____ told us many interesting stories about the castle.", "sentence_full": "The tour guide told us many interesting stories about the castle.", "zh_translation": "導遊告訴我們許多關於這座城堡的有趣故事。", "collocation_hint": "tour guide（導遊）", "explanation": "guide (n.) 導遊；指南。常見搭配：tour guide（導遊）。"}, {"id": "jclz_081", "word_id": 81, "unit_id": "nature", "headword": "environment", "answer": "environment", "accepted_answers": ["environment"], "pos": "n.", "phonetic": "[ɪn`vaɪrənmənt]", "sentence_blank": "Bringing your own cup helps protect the _____.", "sentence_full": "Bringing your own cup helps protect the environment.", "zh_translation": "自備環保杯有助於保護環境。", "collocation_hint": "protect the environment（保護環境）", "explanation": "environment (n.) 環境。常見搭配：protect the environment（保護環境）。"}, {"id": "jclz_082", "word_id": 82, "unit_id": "nature", "headword": "climate", "answer": "Climate", "accepted_answers": ["Climate"], "pos": "n.", "phonetic": "[`klaɪmɪt]", "sentence_blank": "_____ change is making summers hotter than before.", "sentence_full": "Climate change is making summers hotter than before.", "zh_translation": "氣候變遷讓夏天變得比以前更炎熱。", "collocation_hint": "climate change（氣候變遷）", "explanation": "climate (n.) 氣候。常見搭配：climate change（氣候變遷）。"}, {"id": "jclz_083", "word_id": 83, "unit_id": "nature", "headword": "forecast", "answer": "forecast", "accepted_answers": ["forecast"], "pos": "n.", "phonetic": "[`fɔr͵kæst]", "sentence_blank": "According to the weather _____, it will rain tomorrow.", "sentence_full": "According to the weather forecast, it will rain tomorrow.", "zh_translation": "根據天氣預報，明天會下雨。", "collocation_hint": "weather forecast（天氣預報）", "explanation": "forecast (n.) 氣象預報。常見搭配：weather forecast（天氣預報）。"}, {"id": "jclz_084", "word_id": 84, "unit_id": "nature", "headword": "typhoon", "answer": "typhoon", "accepted_answers": ["typhoon"], "pos": "n.", "phonetic": "[taɪ`fun]", "sentence_blank": "Schools were closed because a strong _____ was coming.", "sentence_full": "Schools were closed because a strong typhoon was coming.", "zh_translation": "因為強烈颱風即將來襲，學校停課了。", "collocation_hint": "strong typhoon（強烈颱風）", "explanation": "typhoon (n.) 颱風。常見搭配：strong typhoon（強烈颱風）。"}, {"id": "jclz_085", "word_id": 85, "unit_id": "nature", "headword": "rainbow", "answer": "rainbow", "accepted_answers": ["rainbow"], "pos": "n.", "phonetic": "[`ren͵bo]", "sentence_blank": "After the afternoon shower, we saw a bright _____ in the sky.", "sentence_full": "After the afternoon shower, we saw a bright rainbow in the sky.", "zh_translation": "午後陣雨過後，我們在天空看到一道明亮的彩虹。", "collocation_hint": "colorful rainbow（繽紛的彩虹）", "explanation": "rainbow (n.) 彩虹。常見搭配：colorful rainbow（繽紛的彩虹）。"}, {"id": "jclz_086", "word_id": 86, "unit_id": "nature", "headword": "earthquake", "answer": "earthquake", "accepted_answers": ["earthquake"], "pos": "n.", "phonetic": "[`ɝθ͵kwek]", "sentence_blank": "Stay calm and drop under a desk during an _____.", "sentence_full": "Stay calm and drop under a desk during an earthquake.", "zh_translation": "地震發生時要保持冷靜並躲到桌子底下。", "collocation_hint": "big earthquake（大地震）", "explanation": "earthquake (n.) 地震。常見搭配：big earthquake（大地震）。"}, {"id": "jclz_087", "word_id": 87, "unit_id": "nature", "headword": "forest", "answer": "forest", "accepted_answers": ["forest"], "pos": "n.", "phonetic": "[`fɔrɪst]", "sentence_blank": "Many birds and squirrels live in this green _____.", "sentence_full": "Many birds and squirrels live in this green forest.", "zh_translation": "許多鳥類和松鼠住在這片綠色森林裡。", "collocation_hint": "thick forest（茂密的森林）", "explanation": "forest (n.) 森林。常見搭配：thick forest（茂密的森林）。"}, {"id": "jclz_088", "word_id": 88, "unit_id": "nature", "headword": "mountain", "answer": "mountains", "accepted_answers": ["mountains"], "pos": "n.", "phonetic": "[`maʊntṇ]", "sentence_blank": "My family loves to climb _____ on sunny weekends.", "sentence_full": "My family loves to climb mountains on sunny weekends.", "zh_translation": "我們全家喜歡在晴朗的週末去爬山。", "collocation_hint": "climb a mountain（爬山）", "explanation": "mountain (n.) 山；山脈。常見搭配：climb a mountain（爬山）。"}, {"id": "jclz_089", "word_id": 89, "unit_id": "nature", "headword": "ocean", "answer": "ocean", "accepted_answers": ["ocean"], "pos": "n.", "phonetic": "[`oʃən]", "sentence_blank": "Whales are the largest animals living in the _____.", "sentence_full": "Whales are the largest animals living in the ocean.", "zh_translation": "鯨魚是生活在海洋中最大的動物。", "collocation_hint": "deep ocean（深海）", "explanation": "ocean (n.) 海洋。常見搭配：deep ocean（深海）。"}, {"id": "jclz_090", "word_id": 90, "unit_id": "nature", "headword": "valley", "answer": "valley", "accepted_answers": ["valley"], "pos": "n.", "phonetic": "[`vælɪ]", "sentence_blank": "A clear river runs through the quiet green _____.", "sentence_full": "A clear river runs through the quiet green valley.", "zh_translation": "一條清澈的河流穿過寧靜翠綠的山谷。", "collocation_hint": "green valley（翠綠的山谷）", "explanation": "valley (n.) 山谷。常見搭配：green valley（翠綠的山谷）。"}, {"id": "jclz_091", "word_id": 91, "unit_id": "nature", "headword": "pollution", "answer": "pollution", "accepted_answers": ["pollution"], "pos": "n.", "phonetic": "[pə`luʃən]", "sentence_blank": "Riding bikes instead of driving can reduce air _____.", "sentence_full": "Riding bikes instead of driving can reduce air pollution.", "zh_translation": "騎腳踏車代替開車可以減少空氣污染。", "collocation_hint": "air pollution（空氣污染）", "explanation": "pollution (n.) 污染。常見搭配：air pollution（空氣污染）。"}, {"id": "jclz_092", "word_id": 92, "unit_id": "nature", "headword": "protect", "answer": "protect", "accepted_answers": ["protect"], "pos": "v.", "phonetic": "[prə`tɛkt]", "sentence_blank": "We must work together to _____ sea turtles.", "sentence_full": "We must work together to protect sea turtles.", "zh_translation": "我們必須共同努力保護海龜。", "collocation_hint": "protect animals（保護動物）", "explanation": "protect (v.) 保護。常見搭配：protect animals（保護動物）。"}, {"id": "jclz_093", "word_id": 93, "unit_id": "nature", "headword": "wildlife", "answer": "wildlife", "accepted_answers": ["wildlife"], "pos": "n.", "phonetic": "[`waɪld͵laɪf]", "sentence_blank": "National parks help keep _____ safe from hunters.", "sentence_full": "National parks help keep wildlife safe from hunters.", "zh_translation": "國家公園有助於保護野生動植物免受獵人侵害。", "collocation_hint": "save wildlife（拯救野生動物）", "explanation": "wildlife (n.) 野生動植物。常見搭配：save wildlife（拯救野生動物）。"}, {"id": "jclz_094", "word_id": 94, "unit_id": "nature", "headword": "species", "answer": "species", "accepted_answers": ["species"], "pos": "n.", "phonetic": "[`spiʃiz]", "sentence_blank": "The Formosan black bear is an endangered _____ in Taiwan.", "sentence_full": "The Formosan black bear is an endangered species in Taiwan.", "zh_translation": "台灣黑熊是台灣的瀕危物種。", "collocation_hint": "endangered species（瀕危物種）", "explanation": "species (n.) 物種。常見搭配：endangered species（瀕危物種）。"}, {"id": "jclz_095", "word_id": 95, "unit_id": "nature", "headword": "planet", "answer": "planet", "accepted_answers": ["planet"], "pos": "n.", "phonetic": "[`plænɪt]", "sentence_blank": "Earth is the only _____ we know that has life.", "sentence_full": "Earth is the only planet we know that has life.", "zh_translation": "地球是我們目前所知唯一有生命的行星。", "collocation_hint": "save the planet（拯救地球）", "explanation": "planet (n.) 行星；地球。常見搭配：save the planet（拯救地球）。"}, {"id": "jclz_096", "word_id": 96, "unit_id": "nature", "headword": "season", "answer": "season", "accepted_answers": ["season"], "pos": "n.", "phonetic": "[`sizṇ]", "sentence_blank": "Autumn is my favorite _____ because the weather is cool.", "sentence_full": "Autumn is my favorite season because the weather is cool.", "zh_translation": "秋天是我最喜歡的季節，因為天氣很涼爽。", "collocation_hint": "four seasons（四季）", "explanation": "season (n.) 季節。常見搭配：four seasons（四季）。"}, {"id": "jclz_097", "word_id": 97, "unit_id": "nature", "headword": "breeze", "answer": "breeze", "accepted_answers": ["breeze"], "pos": "n.", "phonetic": "[briz]", "sentence_blank": "A cool _____ blew across the beach at sunset.", "sentence_full": "A cool breeze blew across the beach at sunset.", "zh_translation": "日落時一陣涼爽的微風吹過海灘。", "collocation_hint": "cool breeze（涼爽的微風）", "explanation": "breeze (n.) 微風。常見搭配：cool breeze（涼爽的微風）。"}, {"id": "jclz_098", "word_id": 98, "unit_id": "nature", "headword": "thunder", "answer": "thunder", "accepted_answers": ["thunder"], "pos": "n.", "phonetic": "[`θʌndɚ]", "sentence_blank": "My puppy hid under the bed when it heard loud _____.", "sentence_full": "My puppy hid under the bed when it heard loud thunder.", "zh_translation": "我的小狗聽到響亮的雷聲時躲到床底下。", "collocation_hint": "loud thunder（響亮的雷聲）", "explanation": "thunder (n.) 雷聲。常見搭配：loud thunder（響亮的雷聲）。"}, {"id": "jclz_099", "word_id": 99, "unit_id": "nature", "headword": "sunshine", "answer": "sunshine", "accepted_answers": ["sunshine"], "pos": "n.", "phonetic": "[`sʌn͵ʃaɪn]", "sentence_blank": "Plants need water and warm _____ to grow.", "sentence_full": "Plants need water and warm sunshine to grow.", "zh_translation": "植物需要水分和溫暖的陽光才能生長。", "collocation_hint": "warm sunshine（溫暖的陽光）", "explanation": "sunshine (n.) 陽光。常見搭配：warm sunshine（溫暖的陽光）。"}, {"id": "jclz_100", "word_id": 100, "unit_id": "nature", "headword": "disaster", "answer": "disasters", "accepted_answers": ["disasters"], "pos": "n.", "phonetic": "[dɪ`zæstɚ]", "sentence_blank": "Floods and earthquakes are common natural _____.", "sentence_full": "Floods and earthquakes are common natural disasters.", "zh_translation": "洪水和地震都是常見的天然災害。", "collocation_hint": "natural disaster（天然災害）", "explanation": "disaster (n.) 災難；天災。常見搭配：natural disaster（天然災害）。"}, {"id": "jclz_101", "word_id": 101, "unit_id": "social", "headword": "friendly", "answer": "friendly", "accepted_answers": ["friendly"], "pos": "adj.", "phonetic": "[`frɛndlɪ]", "sentence_blank": "The new transfer student is very _____ to everyone.", "sentence_full": "The new transfer student is very friendly to everyone.", "zh_translation": "這位新轉學生對每個人都非常友善。", "collocation_hint": "be friendly to everyone（對每個人都很友善）", "explanation": "friendly (adj.) 友善的。常見搭配：be friendly to everyone（對每個人都很友善）。"}, {"id": "jclz_102", "word_id": 102, "unit_id": "social", "headword": "honest", "answer": "honest", "accepted_answers": ["honest"], "pos": "adj.", "phonetic": "[`ɑnɪst]", "sentence_blank": "It is always best to be _____ with your parents.", "sentence_full": "It is always best to be honest with your parents.", "zh_translation": "對父母誠實永遠是最好的做法。", "collocation_hint": "be honest with（對……誠實）", "explanation": "honest (adj.) 誠實的。常見搭配：be honest with（對……誠實）。"}, {"id": "jclz_103", "word_id": 103, "unit_id": "social", "headword": "polite", "answer": "polite", "accepted_answers": ["polite"], "pos": "adj.", "phonetic": "[pə`laɪt]", "sentence_blank": "Saying 'thank you' is a _____ way to show respect.", "sentence_full": "Saying 'thank you' is a polite way to show respect.", "zh_translation": "說「謝謝」是表達尊重的有禮貌方式。", "collocation_hint": "be polite to elders（對長輩有禮貌）", "explanation": "polite (adj.) 有禮貌的。常見搭配：be polite to elders（對長輩有禮貌）。"}, {"id": "jclz_104", "word_id": 104, "unit_id": "social", "headword": "brave", "answer": "brave", "accepted_answers": ["brave"], "pos": "adj.", "phonetic": "[brev]", "sentence_blank": "The _____ firefighter rescued a cat from the tree.", "sentence_full": "The brave firefighter rescued a cat from the tree.", "zh_translation": "那位勇敢的消防員從樹上救下一隻貓。", "collocation_hint": "be brave enough（足夠勇敢）", "explanation": "brave (adj.) 勇敢的。常見搭配：be brave enough（足夠勇敢）。"}, {"id": "jclz_105", "word_id": 105, "unit_id": "social", "headword": "nervous", "answer": "nervous", "accepted_answers": ["nervous"], "pos": "adj.", "phonetic": "[`nɝvəs]", "sentence_blank": "I always feel a little _____ before giving a speech.", "sentence_full": "I always feel a little nervous before giving a speech.", "zh_translation": "我上台演講前總是會覺得有點緊張。", "collocation_hint": "feel nervous（感到緊張）", "explanation": "nervous (adj.) 緊張的。常見搭配：feel nervous（感到緊張）。"}, {"id": "jclz_106", "word_id": 106, "unit_id": "social", "headword": "excited", "answer": "excited", "accepted_answers": ["excited"], "pos": "adj.", "phonetic": "[ɪk`saɪtɪd]", "sentence_blank": "The students are _____ about the upcoming school trip.", "sentence_full": "The students are excited about the upcoming school trip.", "zh_translation": "學生們對即將到來的校外教學感到很興奮。", "collocation_hint": "be excited about（對……感到興奮）", "explanation": "excited (adj.) 興奮的。常見搭配：be excited about（對……感到興奮）。"}, {"id": "jclz_107", "word_id": 107, "unit_id": "social", "headword": "disappointed", "answer": "disappointed", "accepted_answers": ["disappointed"], "pos": "adj.", "phonetic": "[͵dɪsə`pɔɪntɪd]", "sentence_blank": "Jack felt _____ when his team lost the final game.", "sentence_full": "Jack felt disappointed when his team lost the final game.", "zh_translation": "Jack的球隊輸掉決賽時他感到很失望。", "collocation_hint": "feel disappointed（感到失望）", "explanation": "disappointed (adj.) 失望的。常見搭配：feel disappointed（感到失望）。"}, {"id": "jclz_108", "word_id": 108, "unit_id": "social", "headword": "confident", "answer": "confident", "accepted_answers": ["confident"], "pos": "adj.", "phonetic": "[`kɑnfədənt]", "sentence_blank": "After practicing ten times, Mia felt _____ on stage.", "sentence_full": "After practicing ten times, Mia felt confident on stage.", "zh_translation": "練習十次之後，Mia在舞台上感到很有自信。", "collocation_hint": "feel confident（感到有自信）", "explanation": "confident (adj.) 有自信的。常見搭配：feel confident（感到有自信）。"}, {"id": "jclz_109", "word_id": 109, "unit_id": "social", "headword": "encourage", "answer": "encourage", "accepted_answers": ["encourage"], "pos": "v.", "phonetic": "[ɪn`kɝɪdʒ]", "sentence_blank": "Good friends always _____ each other during hard times.", "sentence_full": "Good friends always encourage each other during hard times.", "zh_translation": "好朋友在困難的時候總是會互相鼓勵。", "collocation_hint": "encourage friends（鼓勵朋友）", "explanation": "encourage (v.) 鼓勵。常見搭配：encourage friends（鼓勵朋友）。"}, {"id": "jclz_110", "word_id": 110, "unit_id": "social", "headword": "apologize", "answer": "apologize", "accepted_answers": ["apologize"], "pos": "v.", "phonetic": "[ə`pɑlə͵dʒaɪz]", "sentence_blank": "He called to _____ for breaking my favorite mug.", "sentence_full": "He called to apologize for breaking my favorite mug.", "zh_translation": "他打電話來為打破我最喜歡的馬克杯道歉。", "collocation_hint": "apologize for（為……道歉）", "explanation": "apologize (v.) 道歉。常見搭配：apologize for（為……道歉）。"}, {"id": "jclz_111", "word_id": 111, "unit_id": "social", "headword": "forgive", "answer": "forgive", "accepted_answers": ["forgive"], "pos": "v.", "phonetic": "[fɚ`gɪv]", "sentence_blank": "It takes a big heart to _____ someone who hurt you.", "sentence_full": "It takes a big heart to forgive someone who hurt you.", "zh_translation": "原諒曾經傷害過你的人需要寬大的胸懷。", "collocation_hint": "forgive someone（原諒某人）", "explanation": "forgive (v.) 原諒。常見搭配：forgive someone（原諒某人）。"}, {"id": "jclz_112", "word_id": 112, "unit_id": "social", "headword": "trust", "answer": "trust", "accepted_answers": ["trust"], "pos": "v.", "phonetic": "[trʌst]", "sentence_blank": "True friends _____ each other and keep secrets.", "sentence_full": "True friends trust each other and keep secrets.", "zh_translation": "真正的朋友會互相信任並保守秘密。", "collocation_hint": "trust each other（互相信任）", "explanation": "trust (v.) 信任。常見搭配：trust each other（互相信任）。"}, {"id": "jclz_113", "word_id": 113, "unit_id": "social", "headword": "message", "answer": "message", "accepted_answers": ["message"], "pos": "n.", "phonetic": "[`mɛsɪdʒ]", "sentence_blank": "Please send me a _____ when you get home safely.", "sentence_full": "Please send me a message when you get home safely.", "zh_translation": "你安全到家時請傳個訊息給我。", "collocation_hint": "send a message（傳送訊息）", "explanation": "message (n.) 訊息。常見搭配：send a message（傳送訊息）。"}, {"id": "jclz_114", "word_id": 114, "unit_id": "social", "headword": "screen", "answer": "screen", "accepted_answers": ["screen"], "pos": "n.", "phonetic": "[skrin]", "sentence_blank": "Don't stare at your phone _____ for too long.", "sentence_full": "Don't stare at your phone screen for too long.", "zh_translation": "不要盯著手機螢幕看太久。", "collocation_hint": "stare at a screen（盯著螢幕）", "explanation": "screen (n.) 螢幕。常見搭配：stare at a screen（盯著螢幕）。"}, {"id": "jclz_115", "word_id": 115, "unit_id": "social", "headword": "password", "answer": "password", "accepted_answers": ["password"], "pos": "n.", "phonetic": "[`pæs͵wɝd]", "sentence_blank": "Never share your account _____ with strangers online.", "sentence_full": "Never share your account password with strangers online.", "zh_translation": "千萬不要把帳號密碼分享給網路上的陌生人。", "collocation_hint": "strong password（高強度密碼）", "explanation": "password (n.) 密碼。常見搭配：strong password（高強度密碼）。"}, {"id": "jclz_116", "word_id": 116, "unit_id": "social", "headword": "download", "answer": "download", "accepted_answers": ["download"], "pos": "v.", "phonetic": "[`daʊn͵lod]", "sentence_blank": "You can _____ this free dictionary app on your tablet.", "sentence_full": "You can download this free dictionary app on your tablet.", "zh_translation": "你可以在平板電腦上下載這個免費字典程式。", "collocation_hint": "download an app（下載應用程式）", "explanation": "download (v.) 下載。常見搭配：download an app（下載應用程式）。"}, {"id": "jclz_117", "word_id": 117, "unit_id": "social", "headword": "website", "answer": "website", "accepted_answers": ["website"], "pos": "n.", "phonetic": "[`wɛb͵saɪt]", "sentence_blank": "This _____ is very helpful for practicing English words.", "sentence_full": "This website is very helpful for practicing English words.", "zh_translation": "這個網站對練習英文單字非常有幫助。", "collocation_hint": "useful website（實用的網站）", "explanation": "website (n.) 網站。常見搭配：useful website（實用的網站）。"}, {"id": "jclz_118", "word_id": 118, "unit_id": "social", "headword": "search", "answer": "search", "accepted_answers": ["search"], "pos": "v.", "phonetic": "[sɝtʃ]", "sentence_blank": "Let's _____ online for facts about dinosaurs.", "sentence_full": "Let's search online for facts about dinosaurs.", "zh_translation": "我們上網搜尋關於恐龍的資料吧。", "collocation_hint": "search online（上網搜尋）", "explanation": "search (v.) 搜尋。常見搭配：search online（上網搜尋）。"}, {"id": "jclz_119", "word_id": 119, "unit_id": "social", "headword": "device", "answer": "devices", "accepted_answers": ["devices"], "pos": "n.", "phonetic": "[dɪ`vaɪs]", "sentence_blank": "Turn off all electronic _____ during the exam.", "sentence_full": "Turn off all electronic devices during the exam.", "zh_translation": "考試期間請關閉所有電子裝置。", "collocation_hint": "electronic device（電子裝置）", "explanation": "device (n.) 裝置；設備。常見搭配：electronic device（電子裝置）。"}, {"id": "jclz_120", "word_id": 120, "unit_id": "social", "headword": "communicate", "answer": "communicate", "accepted_answers": ["communicate"], "pos": "v.", "phonetic": "[kə`mjunə͵ket]", "sentence_blank": "English helps us _____ with people around the world.", "sentence_full": "English helps us communicate with people around the world.", "zh_translation": "英文幫助我們與世界各地的人溝通。", "collocation_hint": "communicate with（與……溝通）", "explanation": "communicate (v.) 溝通；交流。常見搭配：communicate with（與……溝通）。"}]};
+
+function speak(text) {
+  if (!("speechSynthesis" in window) || !text) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function populateUnitSelectors() {
+  const ids = ["match-unit", "cloze-unit", "exp-unit"];
+  ids.forEach(selId => {
+    const sel = document.getElementById(selId);
+    sel.innerHTML = `<option value="ALL">全部主題 (120字)</option>` +
+      DATA.units.map(u => `<option value="${u.id}">${escapeHtml(u.label)} (20字)</option>`).join("");
+  });
+}
+
+const STORAGE_KEY = "junior_vocab_13yo_v1";
+const progress = {
+  totalCorrect: 0,
+  totalWrong: 0,
+  currentStreak: 0,
+  bestStreak: 0,
+  wordStats: {},
+
+  load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      this.totalCorrect = d.totalCorrect || 0;
+      this.totalWrong = d.totalWrong || 0;
+      this.currentStreak = d.currentStreak || 0;
+      this.bestStreak = d.bestStreak || 0;
+      this.wordStats = d.wordStats || {};
+    } catch (_) {}
+  },
+  save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        totalCorrect: this.totalCorrect,
+        totalWrong: this.totalWrong,
+        currentStreak: this.currentStreak,
+        bestStreak: this.bestStreak,
+        wordStats: this.wordStats
+      }));
+    } catch (_) {}
+  },
+  record(wordId, ok) {
+    const key = String(wordId);
+    if (!this.wordStats[key]) this.wordStats[key] = { correct: 0, wrong: 0 };
+    if (ok) {
+      this.wordStats[key].correct += 1;
+      this.totalCorrect += 1;
+      this.currentStreak += 1;
+      if (this.currentStreak > this.bestStreak) this.bestStreak = this.currentStreak;
+    } else {
+      this.wordStats[key].wrong += 1;
+      this.totalWrong += 1;
+      this.currentStreak = 0;
+    }
+    this.save();
+    updateSidebarStats();
+  },
+  reset() {
+    this.totalCorrect = 0;
+    this.totalWrong = 0;
+    this.currentStreak = 0;
+    this.bestStreak = 0;
+    this.wordStats = {};
+    this.save();
+    updateSidebarStats();
+  },
+  isMastered(wordId) {
+    const st = this.wordStats[String(wordId)];
+    if (!st) return false;
+    const total = st.correct + st.wrong;
+    return st.correct >= 2 && total > 0 && (st.correct / total) >= 0.75;
+  },
+  getStatus(wordId) {
+    const st = this.wordStats[String(wordId)];
+    if (!st || (st.correct + st.wrong) === 0) return "未練習";
+    if (this.isMastered(wordId)) return "已精熟";
+    if (st.wrong > 0) return "需複習";
+    return "練習中";
+  },
+  getMasteredCount() {
+    return DATA.vocab.filter(v => this.isMastered(v.id)).length;
+  },
+  getAccuracy() {
+    const t = this.totalCorrect + this.totalWrong;
+    return t ? Math.round((this.totalCorrect / t) * 100) : 0;
+  },
+  getMistakeIds() {
+    return Object.entries(this.wordStats)
+      .filter(([, st]) => st.wrong > 0)
+      .sort((a, b) => b[1].wrong - a[1].wrong)
+      .map(([k]) => Number(k));
+  }
+};
+
+function updateSidebarStats() {
+  document.getElementById("sb-mastered").textContent = `${progress.getMasteredCount()}/${DATA.vocab.length}`;
+  document.getElementById("sb-accuracy").textContent = `${progress.getAccuracy()}%`;
+  document.getElementById("sb-streak").textContent = String(progress.currentStreak);
+  document.getElementById("sb-mistakes").textContent = String(progress.getMistakeIds().length);
+}
+
+function switchPage(pageName) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById(`page-${pageName}`).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.page === pageName));
+  if (pageName === "explorer") renderExplorerList();
+  if (pageName === "stats") renderStatsPage();
+}
+document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => switchPage(btn.dataset.page)));
+
+// ---------- MATCHING ----------
+let matchState = { items: [], leftOrder: [], rightOrder: [], matchedIds: new Set(), selectedLeft: null, selectedRight: null, mistakes: 0, locked: false, lastExample: "" };
+
+function startMatchingRound(forceMistakes) {
+  const unit = document.getElementById("match-unit").value;
+  const size = Number(document.getElementById("match-size").value) || 6;
+  const mistakesChk = document.getElementById("match-mistakes-only");
+  if (typeof forceMistakes === "boolean") mistakesChk.checked = forceMistakes;
+
+  let pool = unit === "ALL" ? DATA.collocations.slice() : DATA.collocations.filter(c => c.unit_id === unit);
+  const mistakeSet = new Set(progress.getMistakeIds());
+
+  let candidates;
+  if (mistakesChk.checked && mistakeSet.size > 0) {
+    const prio = shuffle(pool.filter(c => mistakeSet.has(c.word_id)));
+    const rest = shuffle(pool.filter(c => !mistakeSet.has(c.word_id)));
+    candidates = prio.concat(rest);
+  } else {
+    candidates = shuffle(pool);
+  }
+
+  const chosen = [];
+  const usedL = new Set();
+  const usedR = new Set();
+  for (const item of candidates) {
+    if (chosen.length >= size) break;
+    const lk = item.left_part.toLowerCase();
+    const rk = item.right_part.toLowerCase();
+    if (usedL.has(lk) || usedR.has(rk)) continue;
+    usedL.add(lk);
+    usedR.add(rk);
+    chosen.push(item);
+  }
+
+  const leftOrder = shuffle(chosen);
+  let rightOrder = shuffle(chosen);
+  if (chosen.length > 1 && leftOrder.every((x, i) => x.id === rightOrder[i].id)) {
+    rightOrder.push(rightOrder.shift());
+  }
+
+  matchState = { items: chosen, leftOrder, rightOrder, matchedIds: new Set(), selectedLeft: null, selectedRight: null, mistakes: 0, locked: false, lastExample: "" };
+  renderMatchingBoard();
+  setMatchFeedback("neutral", "新的一輪開始！點選左右卡片配出正確搭配詞", "完成配對後會顯示完整搭配詞與雙語例句。");
+  document.getElementById("match-next-round-btn").style.display = "none";
+  document.getElementById("match-speak-btn").style.display = "none";
+}
+
+function renderMatchingBoard() {
+  const showZh = document.getElementById("match-zh-hint").checked;
+  const leftCol = document.getElementById("match-left-col");
+  const rightCol = document.getElementById("match-right-col");
+  leftCol.innerHTML = "";
+  rightCol.innerHTML = "";
+
+  matchState.leftOrder.forEach(item => {
+    const btn = document.createElement("button");
+    btn.className = "match-card";
+    btn.dataset.id = item.id;
+    btn.textContent = item.left_part;
+    if (matchState.matchedIds.has(item.id)) { btn.classList.add("matched"); btn.disabled = true; }
+    else if (matchState.selectedLeft === item.id) btn.classList.add("selected");
+    btn.addEventListener("click", () => onMatchClick("left", item.id));
+    leftCol.appendChild(btn);
+  });
+
+  matchState.rightOrder.forEach(item => {
+    const btn = document.createElement("button");
+    btn.className = "match-card";
+    btn.dataset.id = item.id;
+    btn.innerHTML = `<span>${escapeHtml(item.right_part)}</span>` + (showZh ? `<span class="zh-sub">(${escapeHtml(item.zh_meaning)})</span>` : "");
+    if (matchState.matchedIds.has(item.id)) { btn.classList.add("matched"); btn.disabled = true; }
+    else if (matchState.selectedRight === item.id) btn.classList.add("selected");
+    btn.addEventListener("click", () => onMatchClick("right", item.id));
+    rightCol.appendChild(btn);
+  });
+
+  document.getElementById("match-badge").textContent = `已配對 ${matchState.matchedIds.size} / ${matchState.items.length}`;
+}
+
+function onMatchClick(side, id) {
+  if (matchState.locked || matchState.matchedIds.has(id)) return;
+  if (side === "left") matchState.selectedLeft = matchState.selectedLeft === id ? null : id;
+  else matchState.selectedRight = matchState.selectedRight === id ? null : id;
+  renderMatchingBoard();
+
+  if (matchState.selectedLeft && matchState.selectedRight) {
+    const lid = matchState.selectedLeft;
+    const rid = matchState.selectedRight;
+    const leftItem = matchState.items.find(x => x.id === lid);
+    const isOk = lid === rid;
+    if (leftItem) progress.record(leftItem.word_id, isOk);
+
+    if (isOk && leftItem) {
+      matchState.matchedIds.add(lid);
+      matchState.selectedLeft = null;
+      matchState.selectedRight = null;
+      matchState.lastExample = leftItem.example_en;
+      renderMatchingBoard();
+      document.getElementById("match-speak-btn").style.display = "inline-flex";
+
+      if (matchState.matchedIds.size === matchState.items.length) {
+        const msg = matchState.mistakes === 0 ? "太厲害了！零失誤過關！" : `完成本輪！失誤 ${matchState.mistakes} 次，繼續加油！`;
+        setMatchFeedback("correct", `✓ ${leftItem.full_phrase}（${leftItem.zh_meaning}）— ${msg}`, `例句：${leftItem.example_en}<br>${leftItem.example_zh}`);
+        document.getElementById("match-next-round-btn").style.display = "inline-flex";
+      } else {
+        setMatchFeedback("correct", `✓ 配對成功：${leftItem.full_phrase}（${leftItem.zh_meaning}）`, `例句：${leftItem.example_en}<br>${leftItem.example_zh}`);
+      }
+    } else {
+      matchState.mistakes += 1;
+      matchState.locked = true;
+      const lEl = document.querySelector(`#match-left-col .match-card[data-id="${lid}"]`);
+      const rEl = document.querySelector(`#match-right-col .match-card[data-id="${rid}"]`);
+      if (lEl) { lEl.classList.remove("selected"); lEl.classList.add("error"); }
+      if (rEl) { rEl.classList.remove("selected"); rEl.classList.add("error"); }
+      setMatchFeedback("wrong", "✗ 這組搭配不對喔，再想想看！", `提示：「${leftItem ? leftItem.left_part : ""}」會搭配哪一個字呢？`);
+      setTimeout(() => {
+        matchState.selectedLeft = null;
+        matchState.selectedRight = null;
+        matchState.locked = false;
+        renderMatchingBoard();
+      }, 500);
+    }
+  }
+}
+
+function setMatchFeedback(type, title, detailHtml) {
+  const fb = document.getElementById("match-feedback");
+  fb.className = "feedback" + (type !== "neutral" ? ` ${type}` : "");
+  document.getElementById("match-fb-title").textContent = title;
+  document.getElementById("match-fb-detail").innerHTML = detailHtml;
+}
+
+document.getElementById("match-unit").addEventListener("change", () => startMatchingRound());
+document.getElementById("match-size").addEventListener("change", () => startMatchingRound());
+document.getElementById("match-zh-hint").addEventListener("change", () => renderMatchingBoard());
+document.getElementById("match-mistakes-only").addEventListener("change", () => startMatchingRound());
+document.getElementById("match-shuffle-btn").addEventListener("click", () => startMatchingRound());
+document.getElementById("match-next-round-btn").addEventListener("click", () => startMatchingRound());
+document.getElementById("match-speak-btn").addEventListener("click", () => speak(matchState.lastExample));
+
+// ---------- CLOZE ----------
+let clozeState = { items: [], index: 0, correctCount: 0, answered: false, hintLevel: 0 };
+
+function startClozeSession(forceMistakes) {
+  const unit = document.getElementById("cloze-unit").value;
+  const chk = document.getElementById("cloze-mistakes-only");
+  if (typeof forceMistakes === "boolean") chk.checked = forceMistakes;
+
+  let pool = unit === "ALL" ? DATA.cloze.slice() : DATA.cloze.filter(c => c.unit_id === unit);
+  if (chk.checked) {
+    const mset = new Set(progress.getMistakeIds());
+    const filtered = pool.filter(c => mset.has(c.word_id));
+    if (filtered.length > 0) pool = filtered;
+  }
+
+  // Cap at 20 questions per session when practicing ALL 120 so students get clear milestones
+  const shuffled = shuffle(pool);
+  const roundItems = (unit === "ALL" && !chk.checked) ? shuffled.slice(0, 20) : shuffled;
+
+  clozeState = { items: roundItems, index: 0, correctCount: 0, answered: false, hintLevel: 0 };
+  loadClozeQuestion();
+}
+
+function getWordBankChoices(item) {
+  const samePos = shuffle(DATA.cloze.filter(o => o.id !== item.id && o.pos === item.pos).map(o => o.answer));
+  const others = shuffle(DATA.cloze.filter(o => o.id !== item.id).map(o => o.answer));
+  const choices = [item.answer];
+  const seen = new Set([item.answer.toLowerCase()]);
+  for (const cand of samePos.concat(others)) {
+    if (choices.length >= 6) break;
+    if (!seen.has(cand.toLowerCase())) { seen.add(cand.toLowerCase()); choices.push(cand); }
+  }
+  return shuffle(choices);
+}
+
+function loadClozeQuestion() {
+  clozeState.answered = false;
+  clozeState.hintLevel = 0;
+  document.getElementById("cloze-hint-box").style.display = "none";
+  document.getElementById("cloze-feedback").style.display = "none";
+
+  const total = clozeState.items.length;
+  if (clozeState.index >= total) {
+    const pct = total ? Math.round((clozeState.correctCount / total) * 100) : 0;
+    document.getElementById("cloze-badge").textContent = `已完成 ${total} / ${total} 題`;
+    document.getElementById("cloze-progress-fill").style.width = "100%";
+    document.getElementById("cloze-pos").textContent = "練習完成";
+    document.getElementById("cloze-phonetic").textContent = "";
+    document.getElementById("cloze-sentence").innerHTML =
+      `太棒了！本回合作答完成，答對 <strong style="color:#16A34A">${clozeState.correctCount} / ${total}</strong> 題（正確率 <strong>${pct}%</strong>）。`;
+    document.getElementById("cloze-zh").textContent = "點右上角「重新出題」挑戰下一批題目，或勾選「只練錯題」加強複習！";
+    document.getElementById("cloze-zh").style.display = "block";
+    document.getElementById("cloze-hint-btn").disabled = true;
+    document.getElementById("cloze-typing-area").style.display = "none";
+    document.getElementById("cloze-wb-area").style.display = "none";
+    return;
+  }
+
+  const item = clozeState.items[clozeState.index];
+  document.getElementById("cloze-badge").textContent = `第 ${clozeState.index + 1} / ${total} 題`;
+  document.getElementById("cloze-progress-fill").style.width = `${Math.round((clozeState.index / total) * 100)}%`;
+  document.getElementById("cloze-pos").textContent = item.pos;
+  document.getElementById("cloze-phonetic").textContent = item.phonetic;
+
+  document.getElementById("cloze-sentence").innerHTML = escapeHtml(item.sentence_blank).replace("_____", '<span class="blank-slot">________</span>');
+  const zhEl = document.getElementById("cloze-zh");
+  zhEl.textContent = item.zh_translation;
+  zhEl.style.display = document.getElementById("cloze-show-zh").checked ? "block" : "none";
+  document.getElementById("cloze-hint-btn").disabled = false;
+
+  const mode = document.getElementById("cloze-mode").value;
+  const typingArea = document.getElementById("cloze-typing-area");
+  const wbArea = document.getElementById("cloze-wb-area");
+
+  if (mode === "typing") {
+    typingArea.style.display = "flex";
+    wbArea.style.display = "none";
+    const inp = document.getElementById("cloze-input");
+    inp.value = "";
+    inp.disabled = false;
+    document.getElementById("cloze-submit-btn").disabled = false;
+    document.getElementById("cloze-reveal-btn").disabled = false;
+    inp.focus();
+  } else {
+    typingArea.style.display = "none";
+    wbArea.style.display = "grid";
+    wbArea.innerHTML = "";
+    getWordBankChoices(item).forEach(word => {
+      const b = document.createElement("button");
+      b.className = "choice-btn";
+      b.textContent = word;
+      b.addEventListener("click", () => {
+        if (clozeState.answered) return;
+        const ok = gradeCloze(item, word);
+        wbArea.querySelectorAll(".choice-btn").forEach(btn => {
+          btn.disabled = true;
+          if (btn.textContent.toLowerCase() === item.answer.toLowerCase()) btn.classList.add("correct");
+        });
+        if (!ok) b.classList.add("wrong");
+      });
+      wbArea.appendChild(b);
+    });
+  }
+}
+
+function gradeCloze(item, rawInput) {
+  const cleaned = rawInput.trim().toLowerCase();
+  const accepted = item.accepted_answers.map(a => a.toLowerCase());
+  const isCorrect = accepted.includes(cleaned);
+  const isInflection = !isCorrect && cleaned === item.headword.toLowerCase();
+
+  clozeState.answered = true;
+  if (isCorrect) clozeState.correctCount += 1;
+  progress.record(item.word_id, isCorrect);
+
+  document.getElementById("cloze-input").disabled = true;
+  document.getElementById("cloze-submit-btn").disabled = true;
+  document.getElementById("cloze-reveal-btn").disabled = true;
+  document.getElementById("cloze-hint-btn").disabled = true;
+
+  const fb = document.getElementById("cloze-feedback");
+  fb.style.display = "flex";
+  if (isCorrect) {
+    fb.className = "feedback correct";
+    document.getElementById("cloze-fb-title").textContent = "✓ 答對了！";
+  } else if (isInflection) {
+    fb.className = "feedback warn";
+    document.getElementById("cloze-fb-title").textContent = `⚠ 單字對了，但要注意詞形變化！正確答案：${item.answer}`;
+  } else {
+    fb.className = "feedback wrong";
+    document.getElementById("cloze-fb-title").textContent = `✗ 答錯了，正確答案是：${item.answer}`;
+  }
+
+  const fullHtml = escapeHtml(item.sentence_full).replace(escapeHtml(item.answer), `<strong style="color:#0F766E">${escapeHtml(item.answer)}</strong>`);
+  document.getElementById("cloze-fb-sentence").innerHTML = `完整例句：${fullHtml}`;
+  document.getElementById("cloze-fb-explain").textContent = `解析：${item.explanation}`;
+  document.getElementById("cloze-next-btn").textContent = clozeState.index + 1 >= clozeState.items.length ? "查看成績 →" : "下一題 →";
+  return isCorrect;
+}
+
+document.getElementById("cloze-hint-btn").addEventListener("click", () => {
+  const item = clozeState.items[clozeState.index];
+  if (!item) return;
+  clozeState.hintLevel += 1;
+  const ans = item.answer;
+  const letterCue = `${ans[0]} ${"_ ".repeat(Math.max(ans.length - 1, 1)).trim()} (${ans.length} 字母)`;
+  const box = document.getElementById("cloze-hint-box");
+  if (clozeState.hintLevel === 1) box.textContent = `拼字提示：${letterCue}`;
+  else {
+    box.textContent = `拼字提示：${letterCue}  ｜  搭配詞提示：${item.collocation_hint}`;
+    document.getElementById("cloze-hint-btn").disabled = true;
+  }
+  box.style.display = "block";
+});
+
+document.getElementById("cloze-submit-btn").addEventListener("click", () => {
+  if (clozeState.answered) return;
+  const item = clozeState.items[clozeState.index];
+  const val = document.getElementById("cloze-input").value.trim();
+  if (val && item) gradeCloze(item, val);
+});
+document.getElementById("cloze-reveal-btn").addEventListener("click", () => {
+  if (clozeState.answered) return;
+  const item = clozeState.items[clozeState.index];
+  if (item) gradeCloze(item, "");
+});
+document.getElementById("cloze-input").addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    if (clozeState.answered) { clozeState.index += 1; loadClozeQuestion(); }
+    else document.getElementById("cloze-submit-btn").click();
+  }
+});
+document.getElementById("cloze-next-btn").addEventListener("click", () => { clozeState.index += 1; loadClozeQuestion(); });
+document.getElementById("cloze-speak-btn").addEventListener("click", () => {
+  const item = clozeState.items[clozeState.index];
+  if (item) speak(item.sentence_full);
+});
+document.getElementById("cloze-unit").addEventListener("change", () => startClozeSession());
+document.getElementById("cloze-mode").addEventListener("change", () => loadClozeQuestion());
+document.getElementById("cloze-show-zh").addEventListener("change", () => {
+  document.getElementById("cloze-zh").style.display = document.getElementById("cloze-show-zh").checked ? "block" : "none";
+});
+document.getElementById("cloze-mistakes-only").addEventListener("change", () => startClozeSession());
+document.getElementById("cloze-restart-btn").addEventListener("click", () => startClozeSession());
+
+// ---------- EXPLORER ----------
+let selectedWordId = DATA.vocab[0].id;
+
+function statusBadgeClass(status) {
+  if (status === "已精熟") return "badge badge-success";
+  if (status === "需複習") return "badge badge-warn";
+  if (status === "練習中") return "badge";
+  return "badge badge-neutral";
+}
+
+function renderExplorerList() {
+  const q = document.getElementById("exp-search").value.trim().toLowerCase();
+  const unitFilter = document.getElementById("exp-unit").value;
+  const statusFilter = document.getElementById("exp-status").value;
+  const listEl = document.getElementById("exp-list");
+  listEl.innerHTML = "";
+
+  const filtered = DATA.vocab.filter(entry => {
+    if (unitFilter !== "ALL" && entry.unit_id !== unitFilter) return false;
+    const st = progress.getStatus(entry.id);
+    if (statusFilter !== "ALL" && st !== statusFilter) return false;
+    if (!q) return true;
+    const hay = [entry.word, entry.zh_def, entry.unit_label, entry.collocations.join(" "), entry.col_zh].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div style="padding:18px; color:#64748B; text-align:center;">找不到符合條件的單字</div>`;
+    document.getElementById("exp-detail").innerHTML = `<p style="color:#64748B;">請調整搜尋條件或主題篩選。</p>`;
+    return;
+  }
+
+  if (!filtered.some(e => e.id === selectedWordId)) selectedWordId = filtered[0].id;
+
+  filtered.forEach(entry => {
+    const st = progress.getStatus(entry.id);
+    const row = document.createElement("div");
+    row.className = "word-row" + (entry.id === selectedWordId ? " active" : "");
+    row.innerHTML = `
+      <div class="word-row-top">
+        <span class="word-row-title">${String(entry.id).padStart(3, "0")}. ${escapeHtml(entry.word)}</span>
+        <span class="${statusBadgeClass(st)}" style="font-size:11px; padding:2px 8px;">${st}</span>
+      </div>
+      <div class="word-row-zh">${escapeHtml(entry.pos)} ｜ ${escapeHtml(entry.zh_def)}</div>
+    `;
+    row.addEventListener("click", () => { selectedWordId = entry.id; renderExplorerList(); });
+    listEl.appendChild(row);
+  });
+
+  renderExplorerDetail(filtered.find(e => e.id === selectedWordId));
+}
+
+function renderExplorerDetail(entry) {
+  if (!entry) return;
+  const st = progress.getStatus(entry.id);
+  const stat = progress.wordStats[String(entry.id)];
+  const statText = stat ? `答對 ${stat.correct} 次 / 答錯 ${stat.wrong} 次` : "尚未練習";
+  const [en, zh] = entry.examples[0];
+
+  document.getElementById("exp-detail").innerHTML = `
+    <div style="margin-bottom:8px;"><span class="badge">${escapeHtml(entry.unit_label)}</span></div>
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <span style="font-size:28px; font-weight:800;">${entry.id}. ${escapeHtml(entry.word)}</span>
+      <span class="badge">${escapeHtml(entry.pos)}</span>
+      <span class="phonetic">${escapeHtml(entry.phonetic)}</span>
+      <button class="btn-icon" onclick="speak('${entry.word.replace(/'/g, "\\'")}')">🔊 發音</button>
+    </div>
+    <div style="font-size:13px; color:#52706E; margin-top:6px;">學習狀態：<strong>${st}</strong>（${statText}）</div>
+    <div style="font-size:18px; font-weight:700; margin-top:12px;">${escapeHtml(entry.zh_def)}</div>
+
+    <h3 style="font-size:15px; margin-top:18px;">常見搭配詞 (點擊可發音)</h3>
+    <div class="chip-row">
+      <button class="chip" onclick="speak('${entry.collocations[0].replace(/'/g, "\\'")}')">🔊 ${escapeHtml(entry.collocations[0])}（${escapeHtml(entry.col_zh)}）</button>
+    </div>
+
+    <h3 style="font-size:15px; margin-bottom:8px;">生活例句 (Example)</h3>
+    <div class="example-box">
+      <div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;">
+        <div style="font-size:15px;">• ${escapeHtml(en)}</div>
+        <button class="btn-icon" onclick="speak('${en.replace(/'/g, "\\'")}')">🔊 朗讀</button>
+      </div>
+      <div style="font-size:13.5px; color:#52706E; margin-top:5px;">${escapeHtml(zh)}</div>
+    </div>
+  `;
+}
+
+document.getElementById("exp-search").addEventListener("input", renderExplorerList);
+document.getElementById("exp-unit").addEventListener("change", renderExplorerList);
+document.getElementById("exp-status").addEventListener("change", renderExplorerList);
+
+// ---------- STATS ----------
+function renderStatsPage() {
+  const total = progress.totalCorrect + progress.totalWrong;
+  document.getElementById("kpi-mastered").textContent = `${progress.getMasteredCount()} / ${DATA.vocab.length}`;
+  document.getElementById("kpi-accuracy").textContent = `${progress.getAccuracy()}%`;
+  document.getElementById("kpi-attempts").textContent = String(total);
+  document.getElementById("kpi-streak").textContent = String(progress.bestStreak);
+
+  const mistakeIds = progress.getMistakeIds();
+  document.getElementById("drill-match-btn").disabled = mistakeIds.length === 0;
+  document.getElementById("drill-cloze-btn").disabled = mistakeIds.length === 0;
+
+  const tbody = document.getElementById("mistakes-tbody");
+  if (mistakeIds.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#52706E; padding:28px;">目前沒有錯題紀錄！先去挑戰搭配字配對或語境填空吧。</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = mistakeIds.map(wid => {
+    const entry = DATA.vocab.find(v => v.id === wid);
+    const st = progress.wordStats[String(wid)];
+    if (!entry) return "";
+    const status = progress.getStatus(wid);
+    return `
+      <tr>
+        <td>${escapeHtml(entry.unit_label)}</td>
+        <td><strong>${escapeHtml(entry.word)}</strong> <span style="color:#52706E;">(${escapeHtml(entry.pos)})</span></td>
+        <td>${escapeHtml(entry.zh_def)}</td>
+        <td>${escapeHtml(entry.collocations[0])}（${escapeHtml(entry.col_zh)}）</td>
+        <td>${st.correct} 對 / <strong style="color:#DC2626">${st.wrong} 錯</strong></td>
+        <td><span class="${statusBadgeClass(status)}">${status}</span></td>
+      </tr>
+    `;
+  }).join("");
+}
+
+document.getElementById("drill-match-btn").addEventListener("click", () => {
+  document.getElementById("match-unit").value = "ALL";
+  switchPage("matching");
+  startMatchingRound(true);
+});
+document.getElementById("drill-cloze-btn").addEventListener("click", () => {
+  document.getElementById("cloze-unit").value = "ALL";
+  switchPage("cloze");
+  startClozeSession(true);
+});
+document.getElementById("reset-stats-btn").addEventListener("click", () => {
+  if (confirm("確定要清除 120 字的所有練習統計與錯題紀錄嗎？")) {
+    progress.reset();
+    renderStatsPage();
+  }
+});
+
+// ---------- INIT ----------
+populateUnitSelectors();
+progress.load();
+updateSidebarStats();
+startMatchingRound();
+startClozeSession();
+</script>
+</body>
+</html>

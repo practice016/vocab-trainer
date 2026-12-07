@@ -247,26 +247,121 @@
     color: var(--text-muted);
     margin-top: 2px;
   }
-  .match-card:hover:not(:disabled) { border-color: #818CF8; background: #F8FAFF; }
-  .match-card.selected { border-color: var(--primary); background: var(--primary-soft); color: #312E81; }
+  .match-card:hover:not(:disabled) {
+    border-color: #818CF8;
+    background: #F8FAFF;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(79, 70, 229, 0.12);
+  }
+  .match-card:active:not(:disabled) { transform: scale(0.97); }
+  .match-card.enter {
+    animation: cardEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .match-card.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: #312E81;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.18);
+  }
   .match-card.matched {
     border-color: #22C55E;
     background: var(--success-soft);
     color: #15803D;
     cursor: default;
+    transform: none;
+    box-shadow: none;
+  }
+  .match-card.just-matched {
+    animation: popSuccess 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   .match-card.matched .zh-sub { color: #166534; }
   .match-card.error {
     border-color: #EF4444;
     background: var(--danger-soft);
     color: #B91C1C;
-    animation: shake 0.35s ease;
+    animation: shake 0.38s ease;
+  }
+  @keyframes cardEnter {
+    from { opacity: 0; transform: translateY(10px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes popSuccess {
+    0% { transform: scale(0.94); }
+    50% { transform: scale(1.06); box-shadow: 0 0 0 8px rgba(34, 197, 94, 0.22); }
+    100% { transform: scale(1); box-shadow: none; }
   }
   @keyframes shake {
     0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-5px); }
-    75% { transform: translateX(5px); }
+    20% { transform: translateX(-7px); }
+    45% { transform: translateX(7px); }
+    70% { transform: translateX(-4px); }
+    85% { transform: translateX(4px); }
   }
+  @keyframes statBump {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.28); color: #A5B4FC; }
+    100% { transform: scale(1); }
+  }
+  .stat-bump { animation: statBump 0.38s ease; }
+
+  .float-toast {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-weight: 800;
+    font-size: 18px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+    animation: floatUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .float-toast.ok { background: #16A34A; color: #FFFFFF; }
+  .float-toast.streak { background: linear-gradient(135deg, #F59E0B, #EF4444); color: #FFFFFF; }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translate(-50%, 6px) scale(0.85); }
+    20% { opacity: 1; transform: translate(-50%, -8px) scale(1.06); }
+    100% { opacity: 0; transform: translate(-50%, -48px) scale(0.96); }
+  }
+
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  .sfx-toggle {
+    margin-top: 12px;
+    background: #1E293B;
+    color: #E2E8F0;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.15s;
+  }
+  .sfx-toggle:hover { background: #334155; color: #FFF; }
+  .switch-link {
+    margin-top: 8px;
+    display: block;
+    text-decoration: none;
+    color: #A5B4FC;
+    font-size: 12.5px;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px dashed rgba(165, 180, 252, 0.35);
+    text-align: center;
+  }
+  .switch-link:hover { background: #1E293B; color: #FFF; }
 
   /* Feedback banners */
   .feedback {
@@ -356,11 +451,27 @@
     font-weight: 600;
     color: var(--text);
     cursor: pointer;
-    transition: all 0.15s;
+    transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .choice-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
-  .choice-btn.correct { border-color: var(--success); background: #DCFCE7; color: #14532D; }
-  .choice-btn.wrong { border-color: var(--danger); background: #FEE2E2; color: #7F1D1D; }
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(79, 70, 229, 0.12);
+  }
+  .choice-btn:active:not(:disabled) { transform: scale(0.97); }
+  .choice-btn.correct {
+    border-color: var(--success);
+    background: #DCFCE7;
+    color: #14532D;
+    animation: popSuccess 0.4s ease;
+  }
+  .choice-btn.wrong {
+    border-color: var(--danger);
+    background: #FEE2E2;
+    color: #7F1D1D;
+    animation: shake 0.38s ease;
+  }
 
   /* Explorer */
   .explorer-layout {
@@ -476,6 +587,7 @@
 </style>
 </head>
 <body>
+<canvas id="confetti-canvas"></canvas>
 
 <aside class="sidebar">
   <div class="brand-title">VocabCollocate</div>
@@ -487,6 +599,9 @@
     <button class="nav-btn" data-page="explorer">📚 單字與搭配詞庫</button>
     <button class="nav-btn" data-page="stats">📊 錯題本與統計</button>
   </nav>
+
+  <button class="sfx-toggle" id="sfx-toggle-btn">🔊 互動音效：開啟</button>
+  <a class="switch-link" href="./junior.html">↗ 13歲國中版 (120字)</a>
 
   <div class="sidebar-spacer"></div>
 
@@ -687,6 +802,139 @@
 <script>
 const DATA = {"vocab": [{"id": 1, "word": "primitive", "pos": "adj.", "phonetic": "[`prɪmətɪv]", "zh_def": "原始的；早期的", "en_def": "referring to the early period of human development", "examples": [["Thousands of years ago, primitive humans made tools out of wood and stones.", "幾千年前，原始人用木頭和石頭製作工具。"]], "collocations": ["primitive humans", "primitive tools"], "derivatives": [], "note": ""}, {"id": 2, "word": "fiber", "pos": "n. [C]", "phonetic": "[`faɪbɚ]", "zh_def": "（人、動植物身體組織的）纖維；（織物或繩等的）纖維", "en_def": "a fine thread that makes up parts of the human body, including muscle, as well as natural substances", "examples": [["In the human body, there are several different types of muscle fibers which perform different tasks.", "在人體裡，有數種不同的肌肉纖維，執行不同的工作。"], ["Clothing made of natural fibers like cotton or wool is better for the environment.", "用棉花或羊毛等天然纖維製作的衣服對環境是比較好的。"]], "collocations": ["muscle fibers", "natural fibers"], "derivatives": [], "note": "Word Power: 美式拼法 fiber / 英式拼法 fibre"}, {"id": 3, "word": "tissue", "pos": "n. [U] / [C]", "phonetic": "[`tɪʃʊ]", "zh_def": "（人、動植物的）組織；紙巾；手巾紙", "en_def": "a substance made up of cells found in living things; a soft paper handkerchief", "examples": [["In the car accident, Mary suffered minor damage to some of her muscle tissue.", "在這場車禍裡，Mary的一些肌肉組織受到輕微的損傷。"], ["Many people like to keep a box of tissues nearby when watching sad movies.", "很多人喜歡在看悲傷的電影的時候放一盒衛生紙在旁邊。"]], "collocations": ["muscle tissue", "a box of tissues"], "derivatives": [], "note": ""}, {"id": 4, "word": "provoke", "pos": "vt.", "phonetic": "[prə`vok]", "zh_def": "激起；引起", "en_def": "to give rise to a reaction or have a specific effect", "examples": [["David often says things to annoy other people because he enjoys provoking arguments.", "David常常會說一些話來讓別人生氣，因為他喜歡引起爭執。"]], "collocations": ["provoke arguments", "provoke a reaction"], "derivatives": [], "note": ""}, {"id": 5, "word": "recent", "pos": "adj.", "phonetic": "[`risṇt]", "zh_def": "最近的；近來的", "en_def": "happening a short while before the present time", "examples": [["John's recent visit to the doctor's office has led him to start exercising more.", "John最近一次去看醫生使得他開始更常運動。"]], "collocations": ["recent visit", "in recent years"], "derivatives": [], "note": ""}, {"id": 6, "word": "substantial", "pos": "adj.", "phonetic": "[səb`stænʃəl]", "zh_def": "大量的；重大的", "en_def": "to a high or considerable degree", "examples": [["Gold and diamonds are two materials that are both of substantial value.", "黃金和鑽石是兩種有重大價值的材料。"]], "collocations": ["of substantial value", "substantial amount"], "derivatives": [], "note": ""}, {"id": 7, "word": "unethical", "pos": "adj.", "phonetic": "[ʌn`ɛθɪkḷ]", "zh_def": "不道德的", "en_def": "morally wrong", "examples": [["It is highly unethical to perform medical experiments on humans without their permission.", "沒有經過他們允許就在人身上進行醫學實驗是極度不道德的。"]], "collocations": ["highly unethical", "ethical standards", "professional ethics"], "derivatives": [{"word": "ethical", "pos": "adj.", "phonetic": "[`ɛθɪkḷ]", "zh_def": "道德的", "example_en": "This company has high ethical standards to ensure that its male and female employees are paid equally.", "example_zh": "這家公司有很高的道德標準來確保它的男性和女性員工有平等的薪資。"}, {"word": "ethics", "pos": "n. pl.", "phonetic": "[`ɛθɪks]", "zh_def": "道德準則；倫理標準", "example_en": "Many people question the professional ethics of having a relationship with someone you work with.", "example_zh": "很多人質疑跟共事的人交往的職業道德。"}], "note": ""}, {"id": 8, "word": "torment", "pos": "n. [U]", "phonetic": "[`tɔrmɛnt]", "zh_def": "（尤指精神上的）折磨；痛苦", "en_def": "severe suffering, particularly mental suffering", "examples": [["During his father's funeral, John started to cry, sinking to his knees in torment.", "在他父親的葬禮上，John開始哭泣，痛苦地跪倒在地。"]], "collocations": ["in torment", "mental torment"], "derivatives": [], "note": ""}, {"id": 9, "word": "livestock", "pos": "n. [U]", "phonetic": "[`laɪvˏstɑk]", "zh_def": "牲畜；家畜", "en_def": "animals raised on a farm", "examples": [["The agricultural fair has a livestock market where farmers can buy and sell animals.", "這個農業博覽會有一個農夫可以買賣動物的牲畜市場。"]], "collocations": ["livestock market", "raise livestock"], "derivatives": [], "note": ""}, {"id": 10, "word": "toll", "pos": "n. [C] usually sing.", "phonetic": "[tol]", "zh_def": "（戰爭、災難等造成的）毀壞；傷亡人數", "en_def": "the number of casualties to represent the total deaths caused by an incident", "examples": [["After the earthquake, it took the government several days to figure out the exact death toll.", "這場地震之後，政府花了數天的時間來釐清確切的死亡人數。"]], "collocations": ["death toll", "exact death toll"], "derivatives": [], "note": ""}, {"id": 11, "word": "estimate", "pos": "vt. / n. [C]", "phonetic": "[`ɛstəmet] / [`ɛstəmɪt]", "zh_def": "估計；估算；估價", "en_def": "to guess the amount or size of something based on available information", "examples": [["It is estimated that the bridge construction project will cost the government around $50 million.", "那座橋的建造計畫估計會花掉政府大概五千萬元。"], ["We won't know the final cost until the building is completed, but the builders gave us a rough estimate.", "我們在建築完成後才會知道最後的成本，但是營造商給了我們一個大概的估算。"]], "collocations": ["a rough estimate", "it is estimated that", "never be underestimated"], "derivatives": [{"word": "underestimate", "pos": "vt.", "phonetic": "[ˏʌndɚ`ɛstəmet]", "zh_def": "低估", "example_en": "The importance of education can never be underestimated. A good education can change your life.", "example_zh": "教育的重要千萬不能被低估。好的教育能夠改變你的人生。"}], "note": ""}, {"id": 12, "word": "switch", "pos": "vi. vt. / n. [C]", "phonetic": "[swɪtʃ]", "zh_def": "（使）改變；轉變；（電路的）開關", "en_def": "to change something into something else or from one option to another; a device to turn power on/off", "examples": [["Tina couldn't decide what to wear to the party. She kept switching between the white shirt and the red blouse.", "Tina沒辦法決定穿什麼去派對；她一直在白襯衫和紅襯衫之間換來換去。"], ["When the lights went out, Tom switched his cellphone to silent mode so it wouldn't wake the baby up.", "關燈之後，Tom將他的手機轉到靜音才不會將寶寶吵醒。"], ["In most modern houses, the light switches are in convenient positions on the walls.", "在大部分現代的房子裡，燈的開關都在牆壁上方便的位置。"]], "collocations": ["switch between A and B", "switch ... to silent mode", "light switches"], "derivatives": [], "note": ""}, {"id": 13, "word": "vitamin", "pos": "n. [C]", "phonetic": "[`vaɪtəmɪn]", "zh_def": "維他命", "en_def": "a substance in food that humans and animals need to stay healthy", "examples": [["One of the most important vitamins for human vision is vitamin A, which is found in eggs and many green vegetables.", "對人的視力最重要的維他命之一是維他命A，它可以在蛋類和許多綠色蔬菜中找到。"]], "collocations": ["vitamin A", "vitamins for human vision"], "derivatives": [], "note": ""}, {"id": 14, "word": "mineral", "pos": "n. [C]", "phonetic": "[`mɪnərəl]", "zh_def": "礦物質", "en_def": "a naturally occurring substance found in the earth, such as salt", "examples": [["Although there are no lakes in this area, a lot of water rich in minerals can be found in the hot springs here.", "雖然這個地區沒有湖泊，但是這裡許多的溫泉水有豐富的礦物質。"]], "collocations": ["rich in minerals", "essential minerals"], "derivatives": [], "note": ""}, {"id": 15, "word": "concern", "pos": "n. [C, U] / vt.", "phonetic": "[kən`sɝn]", "zh_def": "擔心（的事）；憂慮；讓（某人）擔憂", "en_def": "something that worries you or a feeling of worry; to make someone worried", "examples": [["The president has several concerns about the new law. She's worried it will be difficult to enforce and just make the public angry.", "總統對這條新法有幾個擔心的點。她擔心執行起來將很困難，並會讓大眾生氣。"], ["There is no cause for concern; your son's accident was not as serious as you thought.", "不用擔心，你兒子的意外並沒有你想像中那麼嚴重。"], ["What concerns me most about David is that he eats so much junk food. He really should change his diet.", "我對David最擔憂的是他吃太多垃圾食物。他真的該改變他的飲食。"]], "collocations": ["cause for concern", "concerns about", "information concerning"], "derivatives": [{"word": "concerning", "pos": "prep.", "phonetic": "[kən`sɝnɪŋ]", "zh_def": "關於；涉及", "example_en": "The police have asked the public for any information concerning the missing boy.", "example_zh": "警方已向大眾請求任何關於那名失蹤男孩的資訊。"}], "note": ""}, {"id": 16, "word": "infrastructure", "pos": "n. [U]", "phonetic": "[`ɪnfrə͵strʌktʃɚ]", "zh_def": "基礎建設", "en_def": "the basic facilities and structures needed for a country, region, or organization to function properly", "examples": [["Raising spending on infrastructure often helps to boost the local economy, so a new metro system might well be built here.", "增加基礎設施支出通常有助於提振地方經濟，因此這裡很可能會建造新的地鐵系統。"]], "collocations": ["spending on infrastructure", "public infrastructure"], "derivatives": [], "note": ""}, {"id": 17, "word": "quantity", "pos": "n. [C]", "phonetic": "[`kwɑntətɪ]", "zh_def": "數量", "en_def": "the number or amount of a certain item or thing", "examples": [["I like shopping at Costco, where I can buy groceries in large quantities at a lower price.", "我喜歡在好市多購物，在那裡我可以用較低的價錢買大批的食品雜貨。"]], "collocations": ["in large quantities", "a large quantity of"], "derivatives": [], "note": ""}, {"id": 18, "word": "genetically", "pos": "adv.", "phonetic": "[dʒə`nɛtɪkḷɪ]", "zh_def": "由基因決定地", "en_def": "by or through the genes found in a creature's DNA", "examples": [["A person's physical appearance is genetically determined even before he or she was born.", "一個人的外表甚至在他或她出生之前就由基因決定了。"]], "collocations": ["genetically determined", "genetic factors", "copies of genes"], "derivatives": [{"word": "genetic", "pos": "adj.", "phonetic": "[dʒə`nɛtɪk]", "zh_def": "基因的", "example_en": "Diseases are the result of many complex genetic and environmental factors.", "example_zh": "疾病是許多複雜的基因跟環境因素所造成的結果。"}, {"word": "gene", "pos": "n. [C]", "phonetic": "[dʒin]", "zh_def": "基因", "example_en": "Children look like their parents because their parents pass on copies of their genes to them.", "example_zh": "小孩看起來像他們的父母親，因為他們的父母親將他們的基因複本傳遞給他們。"}], "note": ""}, {"id": 19, "word": "latter", "pos": "n. / adj.", "phonetic": "[`lætɚ]", "zh_def": "（剛提及的兩者中）後者；後者的", "en_def": "the second person or thing just talked about or mentioned", "examples": [["Both a balanced diet and exercise are necessary to stay healthy, and the latter is especially important for office workers.", "均衡的飲食和運動兩者對於維持健康都很重要，而且後者對辦公室員工尤其重要。"], ["There is a train in the morning and one in the afternoon. Taking the latter one would allow us to sleep in.", "早上跟下午各有一班火車；搭後者我們就可以睡晚一點。"]], "collocations": ["the latter", "the latter one"], "derivatives": [], "note": ""}, {"id": 20, "word": "induce", "pos": "vt.", "phonetic": "[ɪn`djus]", "zh_def": "引起；導致", "en_def": "to cause a particular effect or condition", "examples": [["Some people drink herbal tea late at night to induce sleep.", "有些人會在深夜喝草本茶來助眠。"]], "collocations": ["induce sleep", "induce a reaction"], "derivatives": [], "note": ""}, {"id": 21, "word": "allergic", "pos": "adj.", "phonetic": "[ə`lɝdʒɪk]", "zh_def": "過敏的", "en_def": "having an allergy to something", "examples": [["People who are allergic to nuts may experience a runny nose and itchy, red skin even from eating a small amount.", "對堅果過敏的人即使吃一點點都可能會流鼻水和皮膚發癢、發紅。"]], "collocations": ["be allergic to", "have allergies to"], "derivatives": [{"word": "allergy", "pos": "n. [C]", "phonetic": "[`ælɚdʒɪ]", "zh_def": "過敏反應", "example_en": "Many people have allergies to cat or dog fur and therefore cannot keep such animals as pets.", "example_zh": "許多人對貓毛或狗毛有過敏反應，而因此不能養這樣的動物當寵物。"}], "note": ""}, {"id": 22, "word": "reaction", "pos": "n. [C]", "phonetic": "[rɪ`ækʃən]", "zh_def": "生理反應；副作用；反應；回應", "en_def": "a negative physical response to something; a response to an event", "examples": [["Jane's scalp wouldn't stop itching. It appeared that she'd had an allergic reaction to her new shampoo.", "Jane的頭皮一直很癢。看來好像她對她的新洗髮精產生了過敏反應。"], ["Tom's reaction to his promotion at work was one of pure joy. He couldn't stop smiling.", "Tom對於他工作升官的反應是一種純粹的喜悅。他微笑個不停。"]], "collocations": ["allergic reaction", "reaction to", "react to the situation"], "derivatives": [{"word": "react", "pos": "vi.", "phonetic": "[rɪ`ækt]", "zh_def": "起反應；回應", "example_en": "When the frying pan caught fire, Frances reacted to the situation calmly, turning off the heat and covering the pan with a metal lid.", "example_zh": "當炒鍋起火時，Frances冷靜應對此情況，關掉爐火並用金屬鍋蓋將鍋子蓋住。"}], "note": ""}, {"id": 23, "word": "somewhat", "pos": "adv.", "phonetic": "[`sʌmˏhwɑt]", "zh_def": "有點；有幾分", "en_def": "to a certain extent", "examples": [["Although James shouldn't have lied to Mary, she still felt somewhat guilty about being so angry with him.", "雖然James不應該對Mary說謊，但是她還是對於向他生這麼大的氣感到有點內疚。"]], "collocations": ["feel somewhat guilty", "somewhat different"], "derivatives": [], "note": ""}, {"id": 24, "word": "alter", "pos": "vt. / vi.", "phonetic": "[`ɔltɚ]", "zh_def": "（使）改變；更動", "en_def": "to change, or change something", "examples": [["David usually alters his hairstyle once every three months when he gets bored with it.", "David通常每三個月就會對髮型厭倦而換一次髮型。"], ["Just as fashion trends change, people's tastes in clothes alter with the times.", "就像時尚潮流的改變，人們對於服裝的品味也隨著時間而改變。"]], "collocations": ["alter one's hairstyle", "alter with the times"], "derivatives": [], "note": ""}, {"id": 25, "word": "suit", "pos": "vt.", "phonetic": "[sut]", "zh_def": "滿足（某人）需要；合（某人）心意", "en_def": "to benefit or be useful to someone in some way", "examples": [["Working from home suits Frank because it enables him to keep a flexible schedule.", "在家工作適合Frank，因為這讓他可以保有彈性的時間表。"]], "collocations": ["suit someone", "not suitable for / when"], "derivatives": [{"word": "suitable", "pos": "adj.", "phonetic": "[`sutəbḷ]", "zh_def": "合適的；適宜的", "example_en": "Wearing jeans and a T-shirt is not suitable when you are attending a wedding.", "example_zh": "參加婚禮的時候穿牛仔褲跟T恤是不適合的。"}], "note": ""}, {"id": 26, "word": "scale", "pos": "n. [C]", "phonetic": "[skel]", "zh_def": "規模", "en_def": "the degree or size of something in comparison with similar things", "examples": [["KYMCO manufactures scooters and motorbikes on an extremely large scale, producing more than 500,000 vehicles every year.", "光陽極大規模地製造機車和打檔機車，每年生產超過五十萬輛車。"]], "collocations": ["on a large scale", "on an extremely large scale"], "derivatives": [], "note": ""}, {"id": 27, "word": "comprehensive", "pos": "adj.", "phonetic": "[ˏkɑmprɪ`hɛnsɪv]", "zh_def": "詳盡的；全面的", "en_def": "including all the necessary facts, details, or problems that may be involved", "examples": [["Since the team of researchers interviewed more than five thousand people for their survey, it was the most comprehensive study ever conducted.", "由於這個研究團隊為他們的調查採訪了五千多人，這可說是有史以來最全面的研究。"]], "collocations": ["comprehensive study", "comprehensive survey"], "derivatives": [], "note": ""}], "collocations": [{"id": "col_01", "word_id": 1, "headword": "primitive", "left_part": "primitive", "right_part": "humans", "full_phrase": "primitive humans", "zh_meaning": "原始人", "example_en": "Thousands of years ago, primitive humans made tools out of wood and stones.", "example_zh": "幾千年前，原始人用木頭和石頭製作工具。"}, {"id": "col_02", "word_id": 2, "headword": "fiber", "left_part": "natural", "right_part": "fibers", "full_phrase": "natural fibers", "zh_meaning": "天然纖維", "example_en": "Clothing made of natural fibers like cotton or wool is better for the environment.", "example_zh": "用棉花或羊毛等天然纖維製作的衣服對環境是比較好的。"}, {"id": "col_03", "word_id": 3, "headword": "tissue", "left_part": "muscle", "right_part": "tissue", "full_phrase": "muscle tissue", "zh_meaning": "肌肉組織", "example_en": "In the car accident, Mary suffered minor damage to some of her muscle tissue.", "example_zh": "在這場車禍裡，Mary的一些肌肉組織受到輕微的損傷。"}, {"id": "col_04", "word_id": 4, "headword": "provoke", "left_part": "provoke", "right_part": "arguments", "full_phrase": "provoke arguments", "zh_meaning": "引起爭執", "example_en": "David often says things to annoy other people because he enjoys provoking arguments.", "example_zh": "David常常會說一些話來讓別人生氣，因為他喜歡引起爭執。"}, {"id": "col_05", "word_id": 5, "headword": "recent", "left_part": "recent", "right_part": "visit", "full_phrase": "recent visit", "zh_meaning": "最近一次的造訪／就診", "example_en": "John's recent visit to the doctor's office has led him to start exercising more.", "example_zh": "John最近一次去看醫生使得他開始更常運動。"}, {"id": "col_06", "word_id": 6, "headword": "substantial", "left_part": "of substantial", "right_part": "value", "full_phrase": "of substantial value", "zh_meaning": "有重大價值的", "example_en": "Gold and diamonds are two materials that are both of substantial value.", "example_zh": "黃金和鑽石是兩種有重大價值的材料。"}, {"id": "col_07", "word_id": 7, "headword": "unethical", "left_part": "highly", "right_part": "unethical", "full_phrase": "highly unethical", "zh_meaning": "極度不道德的", "example_en": "It is highly unethical to perform medical experiments on humans without their permission.", "example_zh": "沒有經過他們允許就在人身上進行醫學實驗是極度不道德的。"}, {"id": "col_08", "word_id": 7, "headword": "ethical", "left_part": "high ethical", "right_part": "standards", "full_phrase": "high ethical standards", "zh_meaning": "很高的道德標準", "example_en": "This company has high ethical standards to ensure that its male and female employees are paid equally.", "example_zh": "這家公司有很高的道德標準來確保它的男性和女性員工有平等的薪資。"}, {"id": "col_09", "word_id": 7, "headword": "ethics", "left_part": "professional", "right_part": "ethics", "full_phrase": "professional ethics", "zh_meaning": "職業道德", "example_en": "Many people question the professional ethics of having a relationship with someone you work with.", "example_zh": "很多人質疑跟共事的人交往的職業道德。"}, {"id": "col_10", "word_id": 8, "headword": "torment", "left_part": "sink to one's knees", "right_part": "in torment", "full_phrase": "sink to one's knees in torment", "zh_meaning": "痛苦地跪倒在地", "example_en": "During his father's funeral, John started to cry, sinking to his knees in torment.", "example_zh": "在他父親的葬禮上，John開始哭泣，痛苦地跪倒在地。"}, {"id": "col_11", "word_id": 9, "headword": "livestock", "left_part": "livestock", "right_part": "market", "full_phrase": "livestock market", "zh_meaning": "牲畜市場", "example_en": "The agricultural fair has a livestock market where farmers can buy and sell animals.", "example_zh": "這個農業博覽會有一個農夫可以買賣動物的牲畜市場。"}, {"id": "col_12", "word_id": 10, "headword": "toll", "left_part": "exact death", "right_part": "toll", "full_phrase": "exact death toll", "zh_meaning": "確切的死亡人數", "example_en": "After the earthquake, it took the government several days to figure out the exact death toll.", "example_zh": "這場地震之後，政府花了數天的時間來釐清確切的死亡人數。"}, {"id": "col_13", "word_id": 11, "headword": "estimate", "left_part": "a rough", "right_part": "estimate", "full_phrase": "a rough estimate", "zh_meaning": "大概的估算", "example_en": "We won't know the final cost until the building is completed, but the builders gave us a rough estimate.", "example_zh": "我們在建築完成後才會知道最後的成本，但是營造商給了我們一個大概的估算。"}, {"id": "col_14", "word_id": 11, "headword": "underestimate", "left_part": "can never be", "right_part": "underestimated", "full_phrase": "can never be underestimated", "zh_meaning": "千萬不能被低估", "example_en": "The importance of education can never be underestimated.", "example_zh": "教育的重要千萬不能被低估。"}, {"id": "col_15", "word_id": 12, "headword": "switch", "left_part": "switch ... to", "right_part": "silent mode", "full_phrase": "switch ... to silent mode", "zh_meaning": "將……切換到靜音模式", "example_en": "When the lights went out, Tom switched his cellphone to silent mode so it wouldn't wake the baby up.", "example_zh": "關燈之後，Tom將他的手機轉到靜音才不會將寶寶吵醒。"}, {"id": "col_16", "word_id": 12, "headword": "switch", "left_part": "light", "right_part": "switches", "full_phrase": "light switches", "zh_meaning": "電燈開關", "example_en": "In most modern houses, the light switches are in convenient positions on the walls.", "example_zh": "在大部分現代的房子裡，燈的開關都在牆壁上方便的位置。"}, {"id": "col_17", "word_id": 13, "headword": "vitamin", "left_part": "vitamins for", "right_part": "human vision", "full_phrase": "vitamins for human vision", "zh_meaning": "對人類視力重要的維他命", "example_en": "One of the most important vitamins for human vision is vitamin A.", "example_zh": "對人的視力最重要的維他命之一是維他命A。"}, {"id": "col_18", "word_id": 14, "headword": "mineral", "left_part": "rich in", "right_part": "minerals", "full_phrase": "rich in minerals", "zh_meaning": "富含礦物質", "example_en": "A lot of water rich in minerals can be found in the hot springs here.", "example_zh": "這裡許多的溫泉水有豐富的礦物質。"}, {"id": "col_19", "word_id": 15, "headword": "concern", "left_part": "no cause for", "right_part": "concern", "full_phrase": "no cause for concern", "zh_meaning": "不用擔心／無須憂慮", "example_en": "There is no cause for concern; your son's accident was not as serious as you thought.", "example_zh": "不用擔心，你兒子的意外並沒有你想像中那麼嚴重。"}, {"id": "col_20", "word_id": 15, "headword": "concerning", "left_part": "information", "right_part": "concerning ...", "full_phrase": "information concerning ...", "zh_meaning": "關於……的資訊", "example_en": "The police have asked the public for any information concerning the missing boy.", "example_zh": "警方已向大眾請求任何關於那名失蹤男孩的資訊。"}, {"id": "col_21", "word_id": 16, "headword": "infrastructure", "left_part": "spending on", "right_part": "infrastructure", "full_phrase": "spending on infrastructure", "zh_meaning": "基礎設施支出", "example_en": "Raising spending on infrastructure often helps to boost the local economy.", "example_zh": "增加基礎設施支出通常有助於提振地方經濟。"}, {"id": "col_22", "word_id": 17, "headword": "quantity", "left_part": "in large", "right_part": "quantities", "full_phrase": "in large quantities", "zh_meaning": "大量地；大批地", "example_en": "I like shopping at Costco, where I can buy groceries in large quantities at a lower price.", "example_zh": "我喜歡在好市多購物，在那裡我可以用較低的價錢買大批的食品雜貨。"}, {"id": "col_23", "word_id": 18, "headword": "genetically", "left_part": "genetically", "right_part": "determined", "full_phrase": "genetically determined", "zh_meaning": "由基因決定的", "example_en": "A person's physical appearance is genetically determined even before he or she was born.", "example_zh": "一個人的外表甚至在他或她出生之前就由基因決定了。"}, {"id": "col_24", "word_id": 18, "headword": "genetic", "left_part": "genetic and environmental", "right_part": "factors", "full_phrase": "genetic and environmental factors", "zh_meaning": "基因與環境因素", "example_en": "Diseases are the result of many complex genetic and environmental factors.", "example_zh": "疾病是許多複雜的基因跟環境因素所造成的結果。"}, {"id": "col_25", "word_id": 19, "headword": "latter", "left_part": "take the", "right_part": "latter one", "full_phrase": "take the latter one", "zh_meaning": "搭／選後者", "example_en": "There is a train in the morning and one in the afternoon. Taking the latter one would allow us to sleep in.", "example_zh": "早上跟下午各有一班火車；搭後者我們就可以睡晚一點。"}, {"id": "col_26", "word_id": 20, "headword": "induce", "left_part": "induce", "right_part": "sleep", "full_phrase": "induce sleep", "zh_meaning": "助眠；誘發睡眠", "example_en": "Some people drink herbal tea late at night to induce sleep.", "example_zh": "有些人會在深夜喝草本茶來助眠。"}, {"id": "col_27", "word_id": 21, "headword": "allergic", "left_part": "be allergic", "right_part": "to nuts", "full_phrase": "be allergic to nuts", "zh_meaning": "對堅果過敏", "example_en": "People who are allergic to nuts may experience a runny nose and itchy, red skin.", "example_zh": "對堅果過敏的人可能會流鼻水和皮膚發癢、發紅。"}, {"id": "col_28", "word_id": 22, "headword": "reaction", "left_part": "an allergic", "right_part": "reaction", "full_phrase": "an allergic reaction", "zh_meaning": "過敏反應", "example_en": "It appeared that she'd had an allergic reaction to her new shampoo.", "example_zh": "看來好像她對她的新洗髮精產生了過敏反應。"}, {"id": "col_29", "word_id": 22, "headword": "react", "left_part": "react to the situation", "right_part": "calmly", "full_phrase": "react to the situation calmly", "zh_meaning": "冷靜應對此情況", "example_en": "When the frying pan caught fire, Frances reacted to the situation calmly.", "example_zh": "當炒鍋起火時，Frances冷靜應對此情況。"}, {"id": "col_30", "word_id": 23, "headword": "somewhat", "left_part": "feel somewhat", "right_part": "guilty", "full_phrase": "feel somewhat guilty", "zh_meaning": "感到有點內疚", "example_en": "She still felt somewhat guilty about being so angry with him.", "example_zh": "她還是對於向他生這麼大的氣感到有點內疚。"}, {"id": "col_31", "word_id": 24, "headword": "alter", "left_part": "alter with", "right_part": "the times", "full_phrase": "alter with the times", "zh_meaning": "隨著時代改變", "example_en": "Just as fashion trends change, people's tastes in clothes alter with the times.", "example_zh": "就像時尚潮流的改變，人們對於服裝的品味也隨著時間而改變。"}, {"id": "col_32", "word_id": 25, "headword": "suit", "left_part": "work from home", "right_part": "suits someone", "full_phrase": "working from home suits someone", "zh_meaning": "在家工作適合某人", "example_en": "Working from home suits Frank because it enables him to keep a flexible schedule.", "example_zh": "在家工作適合Frank，因為這讓他可以保有彈性的時間表。"}, {"id": "col_33", "word_id": 26, "headword": "scale", "left_part": "on a large", "right_part": "scale", "full_phrase": "on a large scale", "zh_meaning": "大規模地", "example_en": "KYMCO manufactures scooters and motorbikes on an extremely large scale.", "example_zh": "光陽極大規模地製造機車和打檔機車。"}, {"id": "col_34", "word_id": 27, "headword": "comprehensive", "left_part": "comprehensive", "right_part": "study", "full_phrase": "comprehensive study", "zh_meaning": "全面的研究", "example_en": "It was the most comprehensive study ever conducted.", "example_zh": "這可說是有史以來最全面的研究。"}], "cloze": [{"id": "clz_01", "word_id": 1, "headword": "primitive", "answer": "primitive", "accepted_answers": ["primitive"], "pos": "adj.", "phonetic": "[`prɪmətɪv]", "sentence_blank": "Thousands of years ago, _____ humans made tools out of wood and stones.", "sentence_full": "Thousands of years ago, primitive humans made tools out of wood and stones.", "zh_translation": "幾千年前，原始人用木頭和石頭製作工具。", "collocation_hint": "_____ humans（原始人）", "explanation": "primitive (adj.) 原始的；早期的。常見搭配：primitive humans。"}, {"id": "clz_02", "word_id": 2, "headword": "fiber", "answer": "fibers", "accepted_answers": ["fibers", "fibres"], "pos": "n. [C]", "phonetic": "[`faɪbɚ]", "sentence_blank": "Clothing made of natural _____ like cotton or wool is better for the environment.", "sentence_full": "Clothing made of natural fibers like cotton or wool is better for the environment.", "zh_translation": "用棉花或羊毛等天然纖維製作的衣服對環境是比較好的。", "collocation_hint": "natural _____（天然纖維，注意複數）", "explanation": "fiber/fibre (n.) 纖維。此處指多種天然纖維，用複數 fibers（英式 fibres 亦正確）。"}, {"id": "clz_03", "word_id": 3, "headword": "tissue", "answer": "tissue", "accepted_answers": ["tissue"], "pos": "n. [U]", "phonetic": "[`tɪʃʊ]", "sentence_blank": "In the car accident, Mary suffered minor damage to some of her muscle _____.", "sentence_full": "In the car accident, Mary suffered minor damage to some of her muscle tissue.", "zh_translation": "在這場車禍裡，Mary的一些肌肉組織受到輕微的損傷。", "collocation_hint": "muscle _____（肌肉組織，不可數）", "explanation": "tissue 表示生物「組織」時為不可數名詞；表示「面紙」時可數（a box of tissues）。"}, {"id": "clz_04", "word_id": 4, "headword": "provoke", "answer": "provoking", "accepted_answers": ["provoking"], "pos": "vt.", "phonetic": "[prə`vok]", "sentence_blank": "David often says things to annoy other people because he enjoys _____ arguments.", "sentence_full": "David often says things to annoy other people because he enjoys provoking arguments.", "zh_translation": "David常常會說一些話來讓別人生氣，因為他喜歡引起爭執。", "collocation_hint": "enjoy + V-ing / _____ arguments（引起爭執）", "explanation": "provoke (vt.) 激起；引起。enjoy 後面接動名詞，故填 provoking。"}, {"id": "clz_05", "word_id": 5, "headword": "recent", "answer": "recent", "accepted_answers": ["recent"], "pos": "adj.", "phonetic": "[`risṇt]", "sentence_blank": "John's _____ visit to the doctor's office has led him to start exercising more.", "sentence_full": "John's recent visit to the doctor's office has led him to start exercising more.", "zh_translation": "John最近一次去看醫生使得他開始更常運動。", "collocation_hint": "_____ visit（最近一次的造訪／就診）", "explanation": "recent (adj.) 最近的；近來的。"}, {"id": "clz_06", "word_id": 6, "headword": "substantial", "answer": "substantial", "accepted_answers": ["substantial"], "pos": "adj.", "phonetic": "[səb`stænʃəl]", "sentence_blank": "Gold and diamonds are two materials that are both of _____ value.", "sentence_full": "Gold and diamonds are two materials that are both of substantial value.", "zh_translation": "黃金和鑽石是兩種有重大價值的材料。", "collocation_hint": "of _____ value（有重大價值的）", "explanation": "substantial (adj.) 大量的；重大的。of substantial value 為高頻書面搭配。"}, {"id": "clz_07", "word_id": 7, "headword": "unethical", "answer": "unethical", "accepted_answers": ["unethical"], "pos": "adj.", "phonetic": "[ʌn`ɛθɪkḷ]", "sentence_blank": "It is highly _____ to perform medical experiments on humans without their permission.", "sentence_full": "It is highly unethical to perform medical experiments on humans without their permission.", "zh_translation": "沒有經過他們允許就在人身上進行醫學實驗是極度不道德的。", "collocation_hint": "highly _____（極度不道德的）", "explanation": "unethical (adj.) 不道德的。衍生詞：ethical (adj. 道德的)、ethics (n. pl. 倫理標準)。"}, {"id": "clz_08", "word_id": 7, "headword": "ethics", "answer": "ethics", "accepted_answers": ["ethics"], "pos": "n. pl.", "phonetic": "[`ɛθɪks]", "sentence_blank": "Many people question the professional _____ of having a relationship with someone you work with.", "sentence_full": "Many people question the professional ethics of having a relationship with someone you work with.", "zh_translation": "很多人質疑跟共事的人交往的職業道德。", "collocation_hint": "professional _____（職業道德）", "explanation": "ethics (n. pl.) 道德準則；倫理標準。常見搭配：professional ethics。"}, {"id": "clz_09", "word_id": 8, "headword": "torment", "answer": "torment", "accepted_answers": ["torment"], "pos": "n. [U]", "phonetic": "[`tɔrmɛnt]", "sentence_blank": "During his father's funeral, John started to cry, sinking to his knees in _____.", "sentence_full": "During his father's funeral, John started to cry, sinking to his knees in torment.", "zh_translation": "在他父親的葬禮上，John開始哭泣，痛苦地跪倒在地。", "collocation_hint": "in _____（處於極度痛苦中）", "explanation": "torment (n. [U]) 折磨；痛苦。常見片語：in torment。"}, {"id": "clz_10", "word_id": 9, "headword": "livestock", "answer": "livestock", "accepted_answers": ["livestock"], "pos": "n. [U]", "phonetic": "[`laɪvˏstɑk]", "sentence_blank": "The agricultural fair has a _____ market where farmers can buy and sell animals.", "sentence_full": "The agricultural fair has a livestock market where farmers can buy and sell animals.", "zh_translation": "這個農業博覽會有一個農夫可以買賣動物的牲畜市場。", "collocation_hint": "_____ market（牲畜市場）", "explanation": "livestock (n. [U]) 牲畜；家畜，集合名詞不加 s。"}, {"id": "clz_11", "word_id": 10, "headword": "toll", "answer": "toll", "accepted_answers": ["toll"], "pos": "n. [C]", "phonetic": "[tol]", "sentence_blank": "After the earthquake, it took the government several days to figure out the exact death _____.", "sentence_full": "After the earthquake, it took the government several days to figure out the exact death toll.", "zh_translation": "這場地震之後，政府花了數天的時間來釐清確切的死亡人數。", "collocation_hint": "death _____（死亡人數）", "explanation": "toll (n.) 傷亡人數；毀壞。death toll 是新聞英文極常見的搭配詞。"}, {"id": "clz_12", "word_id": 11, "headword": "estimate", "answer": "estimate", "accepted_answers": ["estimate"], "pos": "n. [C]", "phonetic": "[`ɛstəmɪt]", "sentence_blank": "We won't know the final cost until the building is completed, but the builders gave us a rough _____.", "sentence_full": "We won't know the final cost until the building is completed, but the builders gave us a rough estimate.", "zh_translation": "我們在建築完成後才會知道最後的成本，但是營造商給了我們一個大概的估算。", "collocation_hint": "a rough _____（大概的估算）", "explanation": "estimate 作名詞時意為「估計；估價」，常見搭配 a rough estimate。"}, {"id": "clz_13", "word_id": 11, "headword": "underestimate", "answer": "underestimated", "accepted_answers": ["underestimated"], "pos": "vt.", "phonetic": "[ˏʌndɚ`ɛstəmet]", "sentence_blank": "The importance of education can never be _____. A good education can change your life.", "sentence_full": "The importance of education can never be underestimated. A good education can change your life.", "zh_translation": "教育的重要千萬不能被低估。好的教育能夠改變你的人生。", "collocation_hint": "can never be _____（千萬不能被低估，注意被動語態）", "explanation": "underestimate (vt.) 低估。be + p.p. 被動語態，故填 underestimated。"}, {"id": "clz_14", "word_id": 12, "headword": "switch", "answer": "switched", "accepted_answers": ["switched"], "pos": "vt.", "phonetic": "[swɪtʃ]", "sentence_blank": "When the lights went out, Tom _____ his cellphone to silent mode so it wouldn't wake the baby up.", "sentence_full": "When the lights went out, Tom switched his cellphone to silent mode so it wouldn't wake the baby up.", "zh_translation": "關燈之後，Tom將他的手機轉到靜音才不會將寶寶吵醒。", "collocation_hint": "_____ ... to silent mode（切換至靜音模式，注意過去式）", "explanation": "switch (vt.) 轉變；切換。配合前句過去式 went out，填 switched。"}, {"id": "clz_15", "word_id": 13, "headword": "vitamin", "answer": "vitamins", "accepted_answers": ["vitamins"], "pos": "n. [C]", "phonetic": "[`vaɪtəmɪn]", "sentence_blank": "One of the most important _____ for human vision is vitamin A, which is found in eggs and green vegetables.", "sentence_full": "One of the most important vitamins for human vision is vitamin A, which is found in eggs and green vegetables.", "zh_translation": "對人的視力最重要的維他命之一是維他命A，它可以在蛋類和許多綠色蔬菜中找到。", "collocation_hint": "one of the + 最高級 + 複數名詞", "explanation": "vitamin (n. [C]) 維他命。one of the most important 後接複數名詞 vitamins。"}, {"id": "clz_16", "word_id": 14, "headword": "mineral", "answer": "minerals", "accepted_answers": ["minerals"], "pos": "n. [C]", "phonetic": "[`mɪnərəl]", "sentence_blank": "Although there are no lakes in this area, a lot of water rich in _____ can be found in the hot springs here.", "sentence_full": "Although there are no lakes in this area, a lot of water rich in minerals can be found in the hot springs here.", "zh_translation": "雖然這個地區沒有湖泊，但是這裡許多的溫泉水有豐富的礦物質。", "collocation_hint": "rich in _____（富含礦物質）", "explanation": "mineral (n. [C]) 礦物質。搭配 rich in minerals 表示「富含礦物質」。"}, {"id": "clz_17", "word_id": 15, "headword": "concern", "answer": "concern", "accepted_answers": ["concern"], "pos": "n. [U]", "phonetic": "[kən`sɝn]", "sentence_blank": "There is no cause for _____; your son's accident was not as serious as you thought.", "sentence_full": "There is no cause for concern; your son's accident was not as serious as you thought.", "zh_translation": "不用擔心，你兒子的意外並沒有你想像中那麼嚴重。", "collocation_hint": "no cause for _____（無須擔心）", "explanation": "concern (n.) 憂慮；擔心。固定搭配：there is no cause for concern。"}, {"id": "clz_18", "word_id": 15, "headword": "concerning", "answer": "concerning", "accepted_answers": ["concerning"], "pos": "prep.", "phonetic": "[kən`sɝnɪŋ]", "sentence_blank": "The police have asked the public for any information _____ the missing boy.", "sentence_full": "The police have asked the public for any information concerning the missing boy.", "zh_translation": "警方已向大眾請求任何關於那名失蹤男孩的資訊。", "collocation_hint": "information _____ ...（關於……的資訊）", "explanation": "concerning (prep.) 關於；涉及，相當於 about / regarding。"}, {"id": "clz_19", "word_id": 16, "headword": "infrastructure", "answer": "infrastructure", "accepted_answers": ["infrastructure"], "pos": "n. [U]", "phonetic": "[`ɪnfrə͵strʌktʃɚ]", "sentence_blank": "Raising spending on _____ often helps to boost the local economy, so a new metro system might well be built here.", "sentence_full": "Raising spending on infrastructure often helps to boost the local economy, so a new metro system might well be built here.", "zh_translation": "增加基礎設施支出通常有助於提振地方經濟，因此這裡很可能會建造新的地鐵系統。", "collocation_hint": "spending on _____（基礎設施支出）", "explanation": "infrastructure (n. [U]) 基礎建設，不可數名詞。"}, {"id": "clz_20", "word_id": 17, "headword": "quantity", "answer": "quantities", "accepted_answers": ["quantities"], "pos": "n. [C]", "phonetic": "[`kwɑntətɪ]", "sentence_blank": "I like shopping at Costco, where I can buy groceries in large _____ at a lower price.", "sentence_full": "I like shopping at Costco, where I can buy groceries in large quantities at a lower price.", "zh_translation": "我喜歡在好市多購物，在那裡我可以用較低的價錢買大批的食品雜貨。", "collocation_hint": "in large _____（大批地；大量地）", "explanation": "quantity (n. [C]) 數量。片語 in large quantities 用複數 quantities。"}, {"id": "clz_21", "word_id": 18, "headword": "genetically", "answer": "genetically", "accepted_answers": ["genetically"], "pos": "adv.", "phonetic": "[dʒə`nɛtɪkḷɪ]", "sentence_blank": "A person's physical appearance is _____ determined even before he or she was born.", "sentence_full": "A person's physical appearance is genetically determined even before he or she was born.", "zh_translation": "一個人的外表甚至在他或她出生之前就由基因決定了。", "collocation_hint": "_____ determined（由基因決定的）", "explanation": "genetically (adv.) 由基因決定地，修飾過去分詞 determined。"}, {"id": "clz_22", "word_id": 19, "headword": "latter", "answer": "latter", "accepted_answers": ["latter"], "pos": "n.", "phonetic": "[`lætɚ]", "sentence_blank": "Both a balanced diet and exercise are necessary to stay healthy, and the _____ is especially important for office workers.", "sentence_full": "Both a balanced diet and exercise are necessary to stay healthy, and the latter is especially important for office workers.", "zh_translation": "均衡的飲食和運動兩者對於維持健康都很重要，而且後者對辦公室員工尤其重要。", "collocation_hint": "the _____（後者）", "explanation": "the latter 指前述兩者中的「後者」（此處指 exercise）。"}, {"id": "clz_23", "word_id": 20, "headword": "induce", "answer": "induce", "accepted_answers": ["induce"], "pos": "vt.", "phonetic": "[ɪn`djus]", "sentence_blank": "Some people drink herbal tea late at night to _____ sleep.", "sentence_full": "Some people drink herbal tea late at night to induce sleep.", "zh_translation": "有些人會在深夜喝草本茶來助眠。", "collocation_hint": "_____ sleep（助眠；誘發睡眠）", "explanation": "induce (vt.) 引起；導致。to 後面接原形動詞 induce。"}, {"id": "clz_24", "word_id": 21, "headword": "allergic", "answer": "allergic", "accepted_answers": ["allergic"], "pos": "adj.", "phonetic": "[ə`lɝdʒɪk]", "sentence_blank": "People who are _____ to nuts may experience a runny nose and itchy, red skin even from eating a small amount.", "sentence_full": "People who are allergic to nuts may experience a runny nose and itchy, red skin even from eating a small amount.", "zh_translation": "對堅果過敏的人即使吃一點點都可能會流鼻水和皮膚發癢、發紅。", "collocation_hint": "be _____ to（對……過敏）", "explanation": "allergic (adj.) 過敏的。固定搭配：be allergic to + N。"}, {"id": "clz_25", "word_id": 22, "headword": "reaction", "answer": "reaction", "accepted_answers": ["reaction"], "pos": "n. [C]", "phonetic": "[rɪ`ækʃən]", "sentence_blank": "Jane's scalp wouldn't stop itching. It appeared that she'd had an allergic _____ to her new shampoo.", "sentence_full": "Jane's scalp wouldn't stop itching. It appeared that she'd had an allergic reaction to her new shampoo.", "zh_translation": "Jane的頭皮一直很癢。看來好像她對她的新洗髮精產生了過敏反應。", "collocation_hint": "an allergic _____ to（對……的過敏反應）", "explanation": "reaction (n. [C]) 生理反應；副作用。搭配：an allergic reaction to。"}, {"id": "clz_26", "word_id": 23, "headword": "somewhat", "answer": "somewhat", "accepted_answers": ["somewhat"], "pos": "adv.", "phonetic": "[`sʌmˏhwɑt]", "sentence_blank": "Although James shouldn't have lied to Mary, she still felt _____ guilty about being so angry with him.", "sentence_full": "Although James shouldn't have lied to Mary, she still felt somewhat guilty about being so angry with him.", "zh_translation": "雖然James不應該對Mary說謊，但是她還是對於向他生這麼大的氣感到有點內疚。", "collocation_hint": "feel _____ guilty（感到有點內疚）", "explanation": "somewhat (adv.) 有點；有幾分，用來修飾形容詞 guilty。"}, {"id": "clz_27", "word_id": 24, "headword": "alter", "answer": "alters", "accepted_answers": ["alters"], "pos": "vt.", "phonetic": "[`ɔltɚ]", "sentence_blank": "David usually _____ his hairstyle once every three months when he gets bored with it.", "sentence_full": "David usually alters his hairstyle once every three months when he gets bored with it.", "zh_translation": "David通常每三個月就會對髮型厭倦而換一次髮型。", "collocation_hint": "_____ one's hairstyle（改變髮型，注意第三人稱單數）", "explanation": "alter (vt.) 改變；更動。主詞為第三人稱單數 David，現在式加 s 填 alters。"}, {"id": "clz_28", "word_id": 25, "headword": "suit", "answer": "suits", "accepted_answers": ["suits"], "pos": "vt.", "phonetic": "[sut]", "sentence_blank": "Working from home _____ Frank because it enables him to keep a flexible schedule.", "sentence_full": "Working from home suits Frank because it enables him to keep a flexible schedule.", "zh_translation": "在家工作適合Frank，因為這讓他可以保有彈性的時間表。", "collocation_hint": "動名詞主詞 + 單數動詞", "explanation": "suit (vt.) 滿足需要；適合。動名詞片語 Working from home 作主詞視為單數，填 suits。"}, {"id": "clz_29", "word_id": 25, "headword": "suitable", "answer": "suitable", "accepted_answers": ["suitable"], "pos": "adj.", "phonetic": "[`sutəbḷ]", "sentence_blank": "Wearing jeans and a T-shirt is not _____ when you are attending a wedding.", "sentence_full": "Wearing jeans and a T-shirt is not suitable when you are attending a wedding.", "zh_translation": "參加婚禮的時候穿牛仔褲跟T恤是不適合的。", "collocation_hint": "be not _____（不合適的）", "explanation": "suitable (adj.) 合適的；適宜的。"}, {"id": "clz_30", "word_id": 26, "headword": "scale", "answer": "scale", "accepted_answers": ["scale"], "pos": "n. [C]", "phonetic": "[skel]", "sentence_blank": "KYMCO manufactures scooters and motorbikes on an extremely large _____, producing more than 500,000 vehicles every year.", "sentence_full": "KYMCO manufactures scooters and motorbikes on an extremely large scale, producing more than 500,000 vehicles every year.", "zh_translation": "光陽極大規模地製造機車和打檔機車，每年生產超過五十萬輛車。", "collocation_hint": "on a(n) ... large _____（大規模地）", "explanation": "scale (n. [C]) 規模。高頻搭配：on a large scale。"}, {"id": "clz_31", "word_id": 27, "headword": "comprehensive", "answer": "comprehensive", "accepted_answers": ["comprehensive"], "pos": "adj.", "phonetic": "[ˏkɑmprɪ`hɛnsɪv]", "sentence_blank": "Since the team of researchers interviewed more than five thousand people for their survey, it was the most _____ study ever conducted.", "sentence_full": "Since the team of researchers interviewed more than five thousand people for their survey, it was the most comprehensive study ever conducted.", "zh_translation": "由於這個研究團隊為他們的調查採訪了五千多人，這可說是有史以來最全面的研究。", "collocation_hint": "the most _____ study（最全面的研究）", "explanation": "comprehensive (adj.) 詳盡的；全面的。"}]};
 
+// ---------- Web Audio API Sound Effects Engine (Zero external files) ----------
+const SFX_STORAGE_KEY = "vocab_collocate_sfx_enabled_v1";
+const SFX = {
+  enabled: true,
+  ctx: null,
+  init() {
+    try {
+      const saved = localStorage.getItem(SFX_STORAGE_KEY);
+      if (saved !== null) this.enabled = saved === "1";
+    } catch (_) {}
+    this.updateButton();
+  },
+  ensureCtx() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) this.ctx = new AudioCtx();
+    }
+    if (this.ctx && this.ctx.state === "suspended") {
+      this.ctx.resume().catch(() => {});
+    }
+    return this.ctx;
+  },
+  toggle() {
+    this.enabled = !this.enabled;
+    try { localStorage.setItem(SFX_STORAGE_KEY, this.enabled ? "1" : "0"); } catch (_) {}
+    this.updateButton();
+    if (this.enabled) this.select();
+  },
+  updateButton() {
+    const btn = document.getElementById("sfx-toggle-btn");
+    if (btn) btn.textContent = this.enabled ? "🔊 互動音效：開啟" : "🔇 互動音效：靜音";
+  },
+  tone(freq, startOffset, duration, type = "sine", peakGain = 0.14) {
+    if (!this.enabled) return;
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime + startOffset;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  },
+  select() {
+    this.tone(540, 0, 0.06, "sine", 0.09);
+    this.tone(680, 0.03, 0.05, "sine", 0.07);
+  },
+  correct() {
+    this.tone(523.25, 0, 0.11, "triangle", 0.14);
+    this.tone(659.25, 0.07, 0.13, "triangle", 0.15);
+    this.tone(783.99, 0.14, 0.18, "sine", 0.14);
+  },
+  warn() {
+    this.tone(440, 0, 0.1, "triangle", 0.12);
+    this.tone(392, 0.11, 0.14, "triangle", 0.12);
+  },
+  wrong() {
+    this.tone(240, 0, 0.12, "sawtooth", 0.07);
+    this.tone(185, 0.1, 0.18, "triangle", 0.11);
+  },
+  fanfare() {
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((f, idx) => this.tone(f, idx * 0.085, 0.28, "triangle", 0.15));
+  }
+};
+
+document.getElementById("sfx-toggle-btn").addEventListener("click", () => SFX.toggle());
+
+// ---------- Floating Feedback Toast & Confetti Celebration ----------
+function showFloatToast(text, isStreak = false) {
+  const el = document.createElement("div");
+  el.className = "float-toast " + (isStreak ? "streak" : "ok");
+  el.textContent = text;
+  el.style.left = "50%";
+  el.style.top = "22%";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 920);
+}
+
+function launchConfetti() {
+  const canvas = document.getElementById("confetti-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ["#4F46E5", "#16A34A", "#F59E0B", "#EC4899", "#06B6D4", "#8B5CF6"];
+  const pieces = Array.from({ length: 95 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 140,
+    w: 7 + Math.random() * 6,
+    h: 5 + Math.random() * 8,
+    vx: (Math.random() - 0.5) * 4.5,
+    vy: 3 + Math.random() * 4.5,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.22,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    alpha: 1
+  }));
+
+  let frame = 0;
+  function tick() {
+    frame += 1;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    for (const p of pieces) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.08;
+      p.rot += p.vrot;
+      if (frame > 75) p.alpha = Math.max(0, p.alpha - 0.025);
+      if (p.alpha > 0 && p.y < canvas.height + 40) {
+        alive = true;
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+    }
+    if (alive && frame < 150) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  requestAnimationFrame(tick);
+}
+
 // ---------- Speech helper (Browser Web Speech API, zero login/API key) ----------
 function speak(text) {
   if (!("speechSynthesis" in window) || !text) return;
@@ -760,7 +1008,7 @@ const progress = {
       this.currentStreak = 0;
     }
     this.save();
-    updateSidebarStats();
+    updateSidebarStats(ok);
   },
   reset() {
     this.totalCorrect = 0;
@@ -769,7 +1017,7 @@ const progress = {
     this.bestStreak = 0;
     this.wordStats = {};
     this.save();
-    updateSidebarStats();
+    updateSidebarStats(false);
   },
   isMastered(wordId) {
     const st = this.wordStats[String(wordId)];
@@ -799,11 +1047,17 @@ const progress = {
   }
 };
 
-function updateSidebarStats() {
+function updateSidebarStats(bump = false) {
   document.getElementById("sb-mastered").textContent = `${progress.getMasteredCount()}/${DATA.vocab.length}`;
   document.getElementById("sb-accuracy").textContent = `${progress.getAccuracy()}%`;
-  document.getElementById("sb-streak").textContent = String(progress.currentStreak);
+  const streakEl = document.getElementById("sb-streak");
+  streakEl.textContent = String(progress.currentStreak);
   document.getElementById("sb-mistakes").textContent = String(progress.getMistakeIds().length);
+  if (bump && progress.currentStreak > 0) {
+    streakEl.classList.remove("stat-bump");
+    void streakEl.offsetWidth;
+    streakEl.classList.add("stat-bump");
+  }
 }
 
 // ---------- Navigation ----------
@@ -880,26 +1134,31 @@ function startMatchingRound(forceMistakes) {
     lastExample: ""
   };
 
-  renderMatchingBoard();
+  renderMatchingBoard(true);
   setMatchFeedback("neutral", "新的一輪開始！請點選左右卡片配對搭配詞", "完成每一組配對後，這裡會顯示完整搭配詞與課本例句。");
   document.getElementById("match-next-round-btn").style.display = "none";
   document.getElementById("match-speak-btn").style.display = "none";
 }
 
-function renderMatchingBoard() {
+function renderMatchingBoard(animateEnter = false, justMatchedId = null) {
   const showZh = document.getElementById("match-zh-hint").checked;
   const leftCol = document.getElementById("match-left-col");
   const rightCol = document.getElementById("match-right-col");
   leftCol.innerHTML = "";
   rightCol.innerHTML = "";
 
-  matchState.leftOrder.forEach(item => {
+  matchState.leftOrder.forEach((item, idx) => {
     const btn = document.createElement("button");
     btn.className = "match-card";
+    if (animateEnter) {
+      btn.classList.add("enter");
+      btn.style.animationDelay = `${idx * 45}ms`;
+    }
     btn.dataset.id = item.id;
     btn.textContent = item.left_part;
     if (matchState.matchedIds.has(item.id)) {
       btn.classList.add("matched");
+      if (item.id === justMatchedId) btn.classList.add("just-matched");
       btn.disabled = true;
     } else if (matchState.selectedLeft === item.id) {
       btn.classList.add("selected");
@@ -908,14 +1167,19 @@ function renderMatchingBoard() {
     leftCol.appendChild(btn);
   });
 
-  matchState.rightOrder.forEach(item => {
+  matchState.rightOrder.forEach((item, idx) => {
     const btn = document.createElement("button");
     btn.className = "match-card";
+    if (animateEnter) {
+      btn.classList.add("enter");
+      btn.style.animationDelay = `${idx * 45 + 30}ms`;
+    }
     btn.dataset.id = item.id;
     btn.innerHTML = `<span>${escapeHtml(item.right_part)}</span>` +
       (showZh ? `<span class="zh-sub">(${escapeHtml(item.zh_meaning)})</span>` : "");
     if (matchState.matchedIds.has(item.id)) {
       btn.classList.add("matched");
+      if (item.id === justMatchedId) btn.classList.add("just-matched");
       btn.disabled = true;
     } else if (matchState.selectedRight === item.id) {
       btn.classList.add("selected");
@@ -930,12 +1194,13 @@ function renderMatchingBoard() {
 
 function onMatchClick(side, id) {
   if (matchState.locked || matchState.matchedIds.has(id)) return;
+  SFX.select();
   if (side === "left") {
     matchState.selectedLeft = matchState.selectedLeft === id ? null : id;
   } else {
     matchState.selectedRight = matchState.selectedRight === id ? null : id;
   }
-  renderMatchingBoard();
+  renderMatchingBoard(false);
 
   if (matchState.selectedLeft && matchState.selectedRight) {
     const lid = matchState.selectedLeft;
@@ -950,12 +1215,15 @@ function onMatchClick(side, id) {
       matchState.selectedLeft = null;
       matchState.selectedRight = null;
       matchState.lastExample = leftItem.example_en;
-      renderMatchingBoard();
+      renderMatchingBoard(false, lid);
 
       const speakBtn = document.getElementById("match-speak-btn");
       speakBtn.style.display = "inline-flex";
 
       if (matchState.matchedIds.size === matchState.items.length) {
+        SFX.fanfare();
+        launchConfetti();
+        showFloatToast("🎉 本輪全數過關！", true);
         const msg = matchState.mistakes === 0
           ? "太棒了！本輪零失誤全數配對完成！"
           : `本輪完成！共失誤 ${matchState.mistakes} 次，繼續保持！`;
@@ -966,6 +1234,12 @@ function onMatchClick(side, id) {
         );
         document.getElementById("match-next-round-btn").style.display = "inline-flex";
       } else {
+        SFX.correct();
+        if (progress.currentStreak >= 3) {
+          showFloatToast(`🔥 ${progress.currentStreak} 連勝！`, true);
+        } else {
+          showFloatToast("✓ 配對成功 +1", false);
+        }
         setMatchFeedback(
           "correct",
           `✓ 配對成功：${leftItem.full_phrase}（${leftItem.zh_meaning}）`,
@@ -973,6 +1247,7 @@ function onMatchClick(side, id) {
         );
       }
     } else {
+      SFX.wrong();
       matchState.mistakes += 1;
       matchState.locked = true;
       const lEl = document.querySelector(`#match-left-col .match-card[data-id="${lid}"]`);
@@ -988,7 +1263,7 @@ function onMatchClick(side, id) {
         matchState.selectedLeft = null;
         matchState.selectedRight = null;
         matchState.locked = false;
-        renderMatchingBoard();
+        renderMatchingBoard(false);
       }, 520);
     }
   }
@@ -1065,6 +1340,8 @@ function loadClozeQuestion() {
 
   const total = clozeState.items.length;
   if (clozeState.index >= total) {
+    SFX.fanfare();
+    launchConfetti();
     const pct = total ? Math.round((clozeState.correctCount / total) * 100) : 0;
     document.getElementById("cloze-badge").textContent = `已完成 ${total} / ${total} 題`;
     document.getElementById("cloze-progress-fill").style.width = "100%";
@@ -1148,12 +1425,17 @@ function gradeCloze(item, rawInput) {
   const fb = document.getElementById("cloze-feedback");
   fb.style.display = "flex";
   if (isCorrect) {
+    SFX.correct();
+    if (progress.currentStreak >= 3) showFloatToast(`🔥 ${progress.currentStreak} 連勝！`, true);
+    else showFloatToast("✓ 答對了 +1", false);
     fb.className = "feedback correct";
     document.getElementById("cloze-fb-title").textContent = "✓ 答對了！";
   } else if (isInflection) {
+    SFX.warn();
     fb.className = "feedback warn";
     document.getElementById("cloze-fb-title").textContent = `⚠ 字義正確，但詞形變化需留意！正確答案：${item.answer}`;
   } else {
+    SFX.wrong();
     fb.className = "feedback wrong";
     document.getElementById("cloze-fb-title").textContent = `✗ 答錯了，正確答案是：${item.answer}`;
   }
@@ -1404,6 +1686,7 @@ document.getElementById("reset-stats-btn").addEventListener("click", () => {
 });
 
 // ---------- Init ----------
+SFX.init();
 progress.load();
 updateSidebarStats();
 startMatchingRound();

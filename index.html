@@ -660,8 +660,8 @@
     </nav>
 
     <div class="header-actions">
-      <select class="pill-btn" id="voice-select" title="選擇最像真人的英文語音" style="max-width:155px; background:#4A3121; color:#FFF3D4;">
-        <option value="AUTO">🎙️ 自動真人語音</option>
+      <select class="pill-btn" id="voice-select" title="選擇英式真人語音" style="max-width:165px; background:#4A3121; color:#FFF3D4;">
+        <option value="AUTO">🇬🇧 自動英式真人音</option>
       </select>
       <button class="pill-btn" id="sfx-toggle-btn">🎵 魔法音效：開</button>
       <a class="pill-btn" href="./junior.html">🌿 13歲版</a>
@@ -1067,21 +1067,27 @@ const HumanVoice = {
     const lang = (v.lang || "").toLowerCase();
     if (!lang.startsWith("en")) return -100;
     let score = 0;
-    if (lang === "en-us") score += 20;
-    else if (lang === "en-gb") score += 16;
-    else score += 8;
 
-    // Highest priority: Edge Azure Neural / Natural voices (indistinguishable from real human)
-    if (name.includes("natural") || name.includes("neural")) score += 120;
-    if (name.includes("aria") || name.includes("jenny") || name.includes("emma") || name.includes("ava") || name.includes("andrew") || name.includes("guy") || name.includes("sonia")) score += 45;
-    // Chrome Wavenet-quality Google voices
-    if (name.includes("google us english")) score += 95;
-    if (name.includes("google uk english")) score += 88;
-    // Apple high-quality voices
-    if (name.includes("premium") || name.includes("enhanced")) score += 80;
-    if (name.includes("samantha") || name.includes("karen") || name.includes("daniel") || name.includes("allison")) score += 55;
+    // Strongly prioritize British English (en-GB)
+    if (lang === "en-gb" || name.includes("uk english") || name.includes("united kingdom") || name.includes("british")) {
+      score += 140;
+    } else if (lang === "en-au" || lang === "en-ie") {
+      score += 30;
+    } else if (lang === "en-us") {
+      score += 10;
+    }
+
+    // Highest quality British Neural / Natural voices (Edge Azure Neural: Sonia, Libby, Ryan, Maisie, Thomas)
+    if (name.includes("natural") || name.includes("neural")) score += 110;
+    if (name.includes("sonia") || name.includes("libby") || name.includes("ryan") || name.includes("maisie") || name.includes("thomas")) score += 55;
+    // Chrome Wavenet British voices
+    if (name.includes("google uk english female")) score += 95;
+    if (name.includes("google uk english male")) score += 90;
+    // Apple British voices
+    if (name.includes("premium") || name.includes("enhanced")) score += 75;
+    if (name.includes("serena") || name.includes("daniel") || name.includes("kate") || name.includes("martha") || name.includes("arthur")) score += 60;
     // Deprioritize older robotic desktop SAPI voices
-    if (name.includes("david") || name.includes("zira") || name.includes("mark")) score -= 35;
+    if (name.includes("hazel") || name.includes("george") || name.includes("david") || name.includes("zira")) score -= 25;
     return score;
   },
 
@@ -1100,10 +1106,12 @@ const HumanVoice = {
     const sel = document.getElementById("voice-select");
     if (!sel) return;
     const topVoices = this.voices.slice(0, 12);
-    sel.innerHTML = `<option value="AUTO">🎙️ 自動最佳真人音</option>` +
+    sel.innerHTML = `<option value="AUTO">🇬🇧 自動英式真人音</option>` +
       topVoices.map(v => {
+        const isUk = (v.lang || "").toLowerCase() === "en-gb" || (v.name || "").toLowerCase().includes("uk");
+        const flag = isUk ? "🇬🇧" : "🎙️";
         const clean = v.name.replace(/Microsoft |Google /g, "").replace(/ Online \(Natural\)/g, " ★自然音");
-        return `<option value="${escapeHtml(v.name)}">🎙️ ${escapeHtml(clean)}</option>`;
+        return `<option value="${escapeHtml(v.name)}">${flag} ${escapeHtml(clean)}</option>`;
       }).join("");
     if (this.selectedName !== "AUTO" && topVoices.some(v => v.name === this.selectedName)) {
       sel.value = this.selectedName;
@@ -1144,11 +1152,11 @@ const HumanVoice = {
         for (const entry of json) {
           for (const ph of (entry.phonetics || [])) {
             if (ph.audio && ph.audio.startsWith("http")) {
-              if (ph.audio.includes("-us.mp3") || !audioUrl) audioUrl = ph.audio;
-              if (ph.audio.includes("-us.mp3")) break;
+              if (ph.audio.includes("-uk.mp3") || !audioUrl) audioUrl = ph.audio;
+              if (ph.audio.includes("-uk.mp3")) break;
             }
           }
-          if (audioUrl && audioUrl.includes("-us.mp3")) break;
+          if (audioUrl && audioUrl.includes("-uk.mp3")) break;
         }
       }
       this.audioCache.set(key, audioUrl);
@@ -1168,7 +1176,7 @@ const HumanVoice = {
       u.voice = voice;
       u.lang = voice.lang;
     } else {
-      u.lang = "en-US";
+      u.lang = "en-GB";
     }
     u.rate = 0.94;
     u.pitch = 1.0;

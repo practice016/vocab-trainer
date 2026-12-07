@@ -660,6 +660,9 @@
     </nav>
 
     <div class="header-actions">
+      <select class="pill-btn" id="voice-select" title="選擇最像真人的英文語音" style="max-width:155px; background:#4A3121; color:#FFF3D4;">
+        <option value="AUTO">🎙️ 自動真人語音</option>
+      </select>
       <button class="pill-btn" id="sfx-toggle-btn">🎵 魔法音效：開</button>
       <a class="pill-btn" href="./junior.html">🌿 13歲版</a>
     </div>
@@ -1049,13 +1052,164 @@ function showToast(text, kind = "magic") {
   setTimeout(() => el.remove(), 1180);
 }
 
+// =====================================================================
+// 2.5 REAL-HUMAN & NEURAL VOICE ENGINE (Studio MP3 + Best Natural TTS)
+// =====================================================================
+const VOICE_KEY = "fairytale_wordle_voice_v1";
+const HumanVoice = {
+  voices: [],
+  selectedName: "AUTO",
+  audioCache: new Map(),
+  currentAudio: null,
+
+  scoreVoice(v) {
+    const name = (v.name || "").toLowerCase();
+    const lang = (v.lang || "").toLowerCase();
+    if (!lang.startsWith("en")) return -100;
+    let score = 0;
+    if (lang === "en-us") score += 20;
+    else if (lang === "en-gb") score += 16;
+    else score += 8;
+
+    // Highest priority: Edge Azure Neural / Natural voices (indistinguishable from real human)
+    if (name.includes("natural") || name.includes("neural")) score += 120;
+    if (name.includes("aria") || name.includes("jenny") || name.includes("emma") || name.includes("ava") || name.includes("andrew") || name.includes("guy") || name.includes("sonia")) score += 45;
+    // Chrome Wavenet-quality Google voices
+    if (name.includes("google us english")) score += 95;
+    if (name.includes("google uk english")) score += 88;
+    // Apple high-quality voices
+    if (name.includes("premium") || name.includes("enhanced")) score += 80;
+    if (name.includes("samantha") || name.includes("karen") || name.includes("daniel") || name.includes("allison")) score += 55;
+    // Deprioritize older robotic desktop SAPI voices
+    if (name.includes("david") || name.includes("zira") || name.includes("mark")) score -= 35;
+    return score;
+  },
+
+  loadVoices() {
+    if (!("speechSynthesis" in window)) return;
+    const all = window.speechSynthesis.getVoices() || [];
+    this.voices = all
+      .filter(v => (v.lang || "").toLowerCase().startsWith("en"))
+      .sort((a, b) => this.scoreVoice(b) - this.scoreVoice(a));
+
+    try {
+      const saved = localStorage.getItem(VOICE_KEY);
+      if (saved) this.selectedName = saved;
+    } catch (_) {}
+
+    const sel = document.getElementById("voice-select");
+    if (!sel) return;
+    const topVoices = this.voices.slice(0, 12);
+    sel.innerHTML = `<option value="AUTO">🎙️ 自動最佳真人音</option>` +
+      topVoices.map(v => {
+        const clean = v.name.replace(/Microsoft |Google /g, "").replace(/ Online \(Natural\)/g, " ★自然音");
+        return `<option value="${escapeHtml(v.name)}">🎙️ ${escapeHtml(clean)}</option>`;
+      }).join("");
+    if (this.selectedName !== "AUTO" && topVoices.some(v => v.name === this.selectedName)) {
+      sel.value = this.selectedName;
+    } else {
+      sel.value = "AUTO";
+    }
+  },
+
+  pickBestVoice() {
+    if (!this.voices.length) this.loadVoices();
+    if (this.selectedName !== "AUTO") {
+      const found = this.voices.find(v => v.name === this.selectedName);
+      if (found) return found;
+    }
+    return this.voices[0] || null;
+  },
+
+  stop() {
+    if (this.currentAudio) {
+      try { this.currentAudio.pause(); this.currentAudio.currentTime = 0; } catch (_) {}
+      this.currentAudio = null;
+    }
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  },
+
+  async fetchHumanWordAudio(word) {
+    const key = word.toLowerCase();
+    if (this.audioCache.has(key)) return this.audioCache.get(key);
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 1600);
+      const resp = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(key)}`, { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!resp.ok) { this.audioCache.set(key, null); return null; }
+      const json = await resp.json();
+      let audioUrl = null;
+      if (Array.isArray(json)) {
+        for (const entry of json) {
+          for (const ph of (entry.phonetics || [])) {
+            if (ph.audio && ph.audio.startsWith("http")) {
+              if (ph.audio.includes("-us.mp3") || !audioUrl) audioUrl = ph.audio;
+              if (ph.audio.includes("-us.mp3")) break;
+            }
+          }
+          if (audioUrl && audioUrl.includes("-us.mp3")) break;
+        }
+      }
+      this.audioCache.set(key, audioUrl);
+      return audioUrl;
+    } catch (_) {
+      this.audioCache.set(key, null);
+      return null;
+    }
+  },
+
+  speakTTS(text) {
+    if (!("speechSynthesis" in window) || !text) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const voice = this.pickBestVoice();
+    if (voice) {
+      u.voice = voice;
+      u.lang = voice.lang;
+    } else {
+      u.lang = "en-US";
+    }
+    u.rate = 0.94;
+    u.pitch = 1.0;
+    u.volume = 1.0;
+    window.speechSynthesis.speak(u);
+  },
+
+  async speak(text) {
+    const trimmed = String(text || "").trim();
+    if (!trimmed) return;
+    this.stop();
+
+    // For single English words, prefer real human studio recording MP3 first!
+    if (/^[a-zA-Z-]+$/.test(trimmed)) {
+      const url = await this.fetchHumanWordAudio(trimmed);
+      if (url) {
+        try {
+          const audio = new Audio(url);
+          this.currentAudio = audio;
+          await audio.play();
+          return;
+        } catch (_) {
+          // Fall back seamlessly to Neural TTS
+        }
+      }
+    }
+    this.speakTTS(trimmed);
+  }
+};
+
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = () => HumanVoice.loadVoices();
+}
+document.getElementById("voice-select").addEventListener("change", e => {
+  HumanVoice.selectedName = e.target.value;
+  try { localStorage.setItem(VOICE_KEY, HumanVoice.selectedName); } catch (_) {}
+  HumanVoice.speakTTS("Welcome to the Fairytale Cottage!");
+});
+
 function speak(text) {
-  if (!("speechSynthesis" in window) || !text) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-US";
-  u.rate = 0.94;
-  window.speechSynthesis.speak(u);
+  HumanVoice.speak(text);
 }
 
 function escapeHtml(s) {
@@ -1767,6 +1921,7 @@ document.getElementById("reset-stats-btn").addEventListener("click", () => {
 
 // Init
 FairySFX.init();
+HumanVoice.loadVoices();
 progress.load();
 updateRibbon();
 buildKeyboard();
